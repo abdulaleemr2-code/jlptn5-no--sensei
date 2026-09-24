@@ -1,0 +1,192 @@
+[
+  {
+    "user_id": "usr_n5_8f3d1e9",
+    "email": "learner@jlptn5.app",
+    "password": "password123",
+    "name": "Kenji Tanaka",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [
+        "k_n5_001",
+        "k_n5_002",
+        "k_n5_003"
+      ],
+      "mastered_vocab": [
+        "v_n5_001",
+        "v_n5_002"
+      ],
+      "completed_grammar": [
+        "g_n5_001"
+      ],
+      "dokkai_scores": {
+        "d_n5_001": {
+          "score": 2,
+          "total": 2,
+          "date": "2026-09-24"
+        }
+      }
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_7mc8qnkw0y9mufiu2il",
+    "created_at": "2026-09-24T11:25:36.150Z"
+  },
+  {
+    "user_id": "usr_n5_h6ln262",
+    "email": "newstudent@tokyo.jp",
+    "password": "mypassword",
+    "name": "Tokyo Student",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [],
+      "mastered_vocab": [],
+      "completed_grammar": [],
+      "dokkai_scores": {}
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_418jvuiztszmufg45j4",
+    "created_at": "2026-09-24T11:25:40.480Z"
+  },
+  {
+    "user_id": "usr_n5_umeyn0h",
+    "email": "learner@gmail.com",
+    "password": "1233445",
+    "name": "tanaka",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [],
+      "mastered_vocab": [
+        "v_n5_001"
+      ],
+      "completed_grammar": [],
+      "dokkai_scores": {}
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "",
+    "created_at": "2026-09-24T11:26:46.030Z"
+  },
+  {
+    "user_id": "usr_n5_1ns1fbn",
+    "email": "user_test_1790252434937@example.com",
+    "password": "password123",
+    "name": "Kenji User",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [],
+      "mastered_vocab": [],
+      "completed_grammar": [],
+      "dokkai_scores": {}
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_oowqbhjeq6emufi2rpr",
+    "created_at": "2026-09-24T12:20:35.151Z"
+  },
+  {
+    "user_id": "usr_n5_hpwxbiu",
+    "email": "user_test_1790252451273@example.com",
+    "password": "password123",
+    "name": "Kenji User",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [
+        "k_n5_001",
+        "k_n5_002"
+      ],
+      "mastered_vocab": [
+        "v_n5_001"
+      ],
+      "completed_grammar": [
+        "g_n5_001"
+      ],
+      "dokkai_scores": {
+        "dokkai_01": 100
+      }
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_gqgg9o73qxmufi34ae",
+    "created_at": "2026-09-24T12:20:51.414Z"
+  },
+  {
+    "user_id": "usr_n5_uj0bmzn",
+    "email": "learner@jlptn5.jp",
+    "password": "password123",
+    "name": "Kenji",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [],
+      "mastered_vocab": [],
+      "completed_grammar": [],
+      "dokkai_scores": {}
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_bx0lm56m6h5mufikq6q",
+    "created_at": "2026-09-24T12:34:32.962Z"
+  },
+  {
+    "user_id": "usr_n5_tvt85xp",
+    "email": "tester1790253276557@jlpt.jp",
+    "password": "password123",
+    "name": "Hiroshi",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [],
+      "mastered_vocab": [],
+      "completed_grammar": [],
+      "dokkai_scores": {}
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_lnc7lj6bj8mufikt1d",
+    "created_at": "2026-09-24T12:34:36.673Z"
+  },
+  {
+    "user_id": "usr_n5_ev80u2e",
+    "email": "tester1790253283759@jlpt.jp",
+    "password": "password123",
+    "name": "Hiroshi",
+    "jlpt_level": "N5",
+    "progress_tracker": {
+      "mastered_kanji": [
+        "k_n5_001"
+      ],
+      "mastered_vocab": [
+        "v_n5_001",
+        "v_n5_002"
+      ],
+      "completed_grammar": [
+        "g_n5_001"
+      ],
+      "dokkai_scores": {
+        "d_01": {
+          "score": 2,
+          "total": 2,
+          "pct": 100
+        }
+      },
+      "listening_scores": {
+        "c_n5_001": {
+          "score": 1,
+          "total": 1,
+          "pct": 100
+        }
+      }
+    },
+    "streak_count": 1,
+    "last_active_date": "2026-09-24",
+    "auth_provider": "email",
+    "token": "tok_tfji318mhqmufikyli",
+    "created_at": "2026-09-24T12:34:43.878Z"
+  }
+]

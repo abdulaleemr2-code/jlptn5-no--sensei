@@ -1,0 +1,6 @@
+{
+  "name": "JLPT N5 Master",
+  "description": "Specialized pedagogical master application and AI engine for Japanese Language Proficiency Test N5 fluency, featuring Kanji, Vocabulary, Grammar, Reading (Dokkai), Pitch Accent, and deterministic JSON schemas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
