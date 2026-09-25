@@ -28,7 +28,7 @@ const MainAppLayout: React.FC = () => {
   // 1. Initial loading state while verifying stored session at backend
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-stone-900 flex flex-col items-center justify-center p-6 text-center select-none">
+      <div className="min-h-screen h-full w-full bg-stone-900 flex flex-col items-center justify-center p-6 text-center select-none overflow-x-hidden">
         <div className="relative">
           <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-rose-600 to-red-500 flex items-center justify-center text-white text-4xl font-extrabold shadow-2xl shadow-rose-900/50 animate-pulse border border-rose-400/30">
             五
@@ -53,7 +53,7 @@ const MainAppLayout: React.FC = () => {
 
   // 3. User authenticated: show full application dashboard with active theme
   return (
-    <div className={`min-h-screen ${theme.bgClass} ${theme.textPrimary} font-sans flex flex-col selection:bg-rose-500 selection:text-white transition-colors duration-300`}>
+    <div className={`min-h-screen h-full w-full min-w-full ${theme.bgClass} ${theme.textPrimary} font-sans flex flex-col selection:bg-rose-500 selection:text-white transition-colors duration-300 overflow-x-hidden`}>
       {/* Navigation Header */}
       <Header
         activeTab={activeTab}
@@ -81,7 +81,7 @@ const MainAppLayout: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className={`border-t mt-12 py-8 transition-colors duration-300 ${theme.cardClass} ${theme.borderClass}`}>
+      <footer className={`border-t mt-12 py-8 transition-colors duration-300 w-full ${theme.cardClass} ${theme.borderClass}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
           <div className="flex items-center gap-2">
             <span className="w-5 h-5 rounded-md bg-rose-600 text-white font-bold flex items-center justify-center text-[10px]">

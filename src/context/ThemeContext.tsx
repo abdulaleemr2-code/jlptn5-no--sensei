@@ -104,6 +104,15 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   },
 };
 
+export const THEME_BG_HEX: Record<ThemeId, string> = {
+  washi: '#FBF9F5',
+  stone: '#F5F5F4',
+  sakura: '#FFF6F7',
+  matcha: '#F2F7F2',
+  indigo: '#0B1329',
+  sumi: '#121214',
+};
+
 interface ThemeContextType {
   themeId: ThemeId;
   theme: ThemeConfig;
@@ -126,6 +135,46 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const theme = THEMES[themeId] || THEMES.washi;
+
+  // Dynamically sync HTML, body, and #root background colors and dark mode classes
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const body = document.body;
+    const rootElement = document.getElementById('root');
+    const bgHex = THEME_BG_HEX[themeId] || '#FBF9F5';
+
+    // 1. Color scheme and dark mode class
+    if (theme.isDark) {
+      root.classList.add('dark');
+      root.style.colorScheme = 'dark';
+    } else {
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+    }
+
+    // 2. Direct style background color ensures zero unstyled white leakage
+    root.style.backgroundColor = bgHex;
+    body.style.backgroundColor = bgHex;
+    if (rootElement) {
+      rootElement.style.backgroundColor = bgHex;
+    }
+
+    // 3. Keep Tailwind background classes on html, body, and #root
+    Object.values(THEMES).forEach((t) => {
+      root.classList.remove(t.bgClass);
+      body.classList.remove(t.bgClass);
+      if (rootElement) {
+        rootElement.classList.remove(t.bgClass);
+      }
+    });
+
+    root.classList.add(theme.bgClass);
+    body.classList.add(theme.bgClass);
+    if (rootElement) {
+      rootElement.classList.add(theme.bgClass);
+    }
+  }, [themeId, theme]);
 
   return (
     <ThemeContext.Provider value={{ themeId, theme, setThemeId }}>

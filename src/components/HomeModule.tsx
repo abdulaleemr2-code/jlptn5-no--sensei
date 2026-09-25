@@ -81,8 +81,8 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
           日本語
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 relative z-10">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-2">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20">
                 JLPT N5 Fluency Engine
@@ -100,54 +100,10 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
             <p className={`mt-2 text-sm sm:text-base max-w-2xl leading-relaxed ${theme.textSecondary}`}>
               Welcome to your dedicated JLPT N5 Master training ground. Master all 103 Kanji, 800 core vocabulary words with pitch accents, 85 grammar points with pitfall explanations, and interactive reading exercises.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 mt-5">
-              <button
-                onClick={() => onNavigate('mock_test')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white shadow-md shadow-rose-600/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <Award className="w-4 h-4" />
-                <span>Mock Tests & Drills</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={() => onNavigate('kanji')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] ${
-                  theme.isDark
-                    ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
-                    : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
-                }`}
-              >
-                <span>Kanji (103)</span>
-              </button>
-
-              <button
-                onClick={() => onNavigate('vocab')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] ${
-                  theme.isDark
-                    ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
-                    : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
-                }`}
-              >
-                <span>Vocab (800)</span>
-              </button>
-
-              <button
-                onClick={() => onNavigate('grammar')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] ${
-                  theme.isDark
-                    ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
-                    : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
-                }`}
-              >
-                <span>Grammar (85)</span>
-              </button>
-            </div>
           </div>
 
           {/* Quick Streak & Overall Stats Pill */}
-          <div className="flex sm:flex-col gap-3 min-w-[200px]">
+          <div className="flex flex-row sm:flex-col gap-3 w-full sm:w-auto shrink-0">
             <div className="grow p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0">
                 <Flame className="w-6 h-6 text-amber-500 fill-amber-500 animate-bounce" />
@@ -172,6 +128,96 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Main Dashboard Action Cards Grid (6 Core JLPT N5 Sections) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-6 relative z-10">
+          {/* Mock Tests & Drills */}
+          <button
+            onClick={() => onNavigate('mock_test')}
+            className="inline-flex items-center justify-between gap-2 px-4 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white shadow-md shadow-rose-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] w-full"
+          >
+            <div className="flex items-center gap-2.5">
+              <Award className="w-4 h-4 shrink-0" />
+              <span>Mock Tests & Drills</span>
+            </div>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </button>
+
+          {/* Kanji (103) */}
+          <button
+            onClick={() => onNavigate('kanji')}
+            className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] w-full ${
+              theme.isDark
+                ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Layers className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>Kanji (103)</span>
+            </div>
+          </button>
+
+          {/* Vocab (800) */}
+          <button
+            onClick={() => onNavigate('vocab')}
+            className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] w-full ${
+              theme.isDark
+                ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <BookOpen className="w-4 h-4 text-blue-500 shrink-0" />
+              <span>Vocab (800)</span>
+            </div>
+          </button>
+
+          {/* Grammar (85) */}
+          <button
+            onClick={() => onNavigate('grammar')}
+            className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] w-full ${
+              theme.isDark
+                ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Languages className="w-4 h-4 text-amber-500 shrink-0" />
+              <span>Grammar (85)</span>
+            </div>
+          </button>
+
+          {/* Reading (読解 / Dokkai) */}
+          <button
+            onClick={() => onNavigate('dokkai')}
+            className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] w-full ${
+              theme.isDark
+                ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <FileText className="w-4 h-4 text-purple-500 shrink-0" />
+              <span>Reading (読解 / Dokkai)</span>
+            </div>
+          </button>
+
+          {/* Listening (聴解 / Chōkai) */}
+          <button
+            onClick={() => onNavigate('listening')}
+            className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] w-full ${
+              theme.isDark
+                ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Headphones className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span>Listening (聴解 / Chōkai)</span>
+            </div>
+          </button>
         </div>
       </section>
 
