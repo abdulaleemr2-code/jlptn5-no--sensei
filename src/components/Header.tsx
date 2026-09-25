@@ -14,10 +14,11 @@ import {
   Palette,
   Check,
   Award,
-  Headphones
+  Headphones,
+  SpellCheck
 } from 'lucide-react';
 
-export type ActiveTab = 'home' | 'kanji' | 'vocab' | 'grammar' | 'dokkai' | 'listening' | 'mock_test' | 'ai_engine' | 'profile';
+export type ActiveTab = 'home' | 'kana' | 'kanji' | 'vocab' | 'grammar' | 'dokkai' | 'listening' | 'mock_test' | 'ai_engine' | 'profile';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -36,6 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navItems = [
     { id: 'home' as const, label: 'Home', jpLabel: 'ホーム', icon: Home },
+    { id: 'kana' as const, label: 'Kana', jpLabel: '仮名', icon: SpellCheck, count: '104' },
     { id: 'kanji' as const, label: 'Kanji', jpLabel: '漢字', icon: Layers, count: '103' },
     { id: 'vocab' as const, label: 'Vocab', jpLabel: '語彙', icon: BookOpen, count: '800' },
     { id: 'grammar' as const, label: 'Grammar', jpLabel: '文法', icon: Languages, count: '85' },

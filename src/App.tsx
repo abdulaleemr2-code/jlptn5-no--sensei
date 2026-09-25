@@ -10,6 +10,7 @@ import { Header, ActiveTab } from './components/Header';
 import { AuthModal } from './components/AuthModal';
 import { AuthScreen } from './components/AuthScreen';
 import { HomeModule } from './components/HomeModule';
+import { KanaModule } from './components/KanaModule';
 import { KanjiModule } from './components/KanjiModule';
 import { VocabModule } from './components/VocabModule';
 import { GrammarModule } from './components/GrammarModule';
@@ -66,6 +67,7 @@ const MainAppLayout: React.FC = () => {
         {activeTab === 'home' && (
           <HomeModule onNavigate={(tab) => setActiveTab(tab)} />
         )}
+        {activeTab === 'kana' && <KanaModule />}
         {activeTab === 'kanji' && <KanjiModule />}
         {activeTab === 'vocab' && <VocabModule />}
         {activeTab === 'grammar' && <GrammarModule />}

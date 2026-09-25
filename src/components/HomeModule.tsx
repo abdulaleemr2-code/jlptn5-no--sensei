@@ -25,7 +25,8 @@ import {
   Zap,
   Volume2,
   Award,
-  Headphones
+  Headphones,
+  SpellCheck
 } from 'lucide-react';
 
 interface HomeModuleProps {
@@ -130,7 +131,7 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Main Dashboard Action Cards Grid (6 Core JLPT N5 Sections) */}
+        {/* Main Dashboard Action Cards Grid (Core JLPT N5 Sections) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-6 relative z-10">
           {/* Mock Tests & Drills */}
           <button
@@ -142,6 +143,21 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
               <span>Mock Tests & Drills</span>
             </div>
             <ArrowRight className="w-4 h-4 shrink-0" />
+          </button>
+
+          {/* Kana (104) */}
+          <button
+            onClick={() => onNavigate('kana')}
+            className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-bold text-sm border transition-all hover:scale-[1.02] active:scale-[0.98] w-full ${
+              theme.isDark
+                ? 'bg-stone-800 text-white border-stone-700 hover:bg-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <SpellCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>Kana (仮名 / 104)</span>
+            </div>
           </button>
 
           {/* Kanji (103) */}
