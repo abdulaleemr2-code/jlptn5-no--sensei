@@ -34,6 +34,18 @@ export const AIEngineModule: React.FC = () => {
 
   const presets = [
     {
+      title: 'Grammar Particle Quiz (文法 [ ? ])',
+      prompt: 'Generate an authentic JLPT N5 grammar fill-in question testing particles with [ ? ] slot and matching particle distractors',
+      module: 'quiz_grammar',
+      count: 1,
+    },
+    {
+      title: 'Vocab Meaning Quiz (語彙問題)',
+      prompt: 'Generate an authentic JLPT N5 vocabulary meaning question for a clean target word with legitimate N5 distractors',
+      module: 'quiz_vocab',
+      count: 1,
+    },
+    {
       title: 'Store Purchase Listening (聴解)',
       prompt: 'Generate an official JLPT N5 listening exercise with SSML dialogue script for shopping at a department store',
       module: 'listening_chokai',
@@ -52,21 +64,9 @@ export const AIEngineModule: React.FC = () => {
       count: 1,
     },
     {
-      title: 'Rain & Weather Kanji',
-      prompt: 'Generate Kanji flashcard for rain and weather',
-      module: 'kanji_flashcard',
-      count: 1,
-    },
-    {
       title: 'Negative Request Grammar',
       prompt: 'Generate Grammar lesson for ~ないでください',
       module: 'grammar_lesson',
-      count: 1,
-    },
-    {
-      title: 'Weekend Routine Dokkai',
-      prompt: 'Create a mid-length Dokkai passage about weekend shopping',
-      module: 'reading_dokkai',
       count: 1,
     }
   ];
@@ -197,6 +197,8 @@ export const AIEngineModule: React.FC = () => {
               onChange={(e) => setSelectedModule(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-medium text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
             >
+              <option value="quiz_grammar">Schema 6: Grammar Fill-in Quiz (文法 [ ? ])</option>
+              <option value="quiz_vocab">Schema 7: Vocab Meaning Quiz (語彙問題)</option>
               <option value="listening_chokai">Schema 5: Listening Chōkai (聴解)</option>
               <option value="vocab_flashcard">Schema 2: Vocab Flashcard (語彙)</option>
               <option value="reading_dokkai">Schema 4: Reading Dokkai (読解)</option>
@@ -386,6 +388,154 @@ const PayloadRenderer: React.FC<{ payload: any }> = ({ payload }) => {
 const SingleItemRenderer: React.FC<{ item: any }> = ({ item }) => {
   const moduleType = item?.module;
   const data = item?.data || item;
+  const quizType = item?.quiz_type || data?.quiz_type;
+
+  // Render Module 1: Grammar Fill-in Quiz
+  if (quizType === 'grammar' || moduleType === 'quiz_grammar') {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-200">
+            JLPT N5 Grammar Drill • [ ? ] Slot
+          </span>
+          <button
+            onClick={() => speakJapanese(data.question.replace(/\[\s*\?\s*\]/g, ''))}
+            className="p-1.5 rounded-lg bg-white border border-stone-200 hover:bg-stone-100"
+            title="Pronounce sentence"
+          >
+            <Volume2 className="w-4 h-4 text-blue-600" />
+          </button>
+        </div>
+
+        {/* Question Text */}
+        <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-2xs">
+          <div className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">Question:</div>
+          <div className="text-lg font-jp font-bold text-stone-900 leading-relaxed">
+            {data.question.split(/(\[\s*\?\s*\])/).map((part: string, idx: number) => {
+              if (part.includes('?')) {
+                return (
+                  <span
+                    key={idx}
+                    className="inline-block px-3 py-0.5 mx-1 bg-purple-100 text-purple-900 border border-purple-300 font-mono font-bold rounded-lg shadow-2xs"
+                  >
+                    [ ? ]
+                  </span>
+                );
+              }
+              return <span key={idx}>{part}</span>;
+            })}
+          </div>
+        </div>
+
+        {/* Options Grid */}
+        <div className="space-y-1.5">
+          <div className="text-xs font-bold text-stone-600 uppercase tracking-wider">Grammar Options:</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {data.options?.map((opt: string, oIdx: number) => {
+              const isCorrect = opt === data.correct_answer;
+              return (
+                <div
+                  key={oIdx}
+                  className={`p-3 rounded-xl border text-sm font-jp font-semibold flex items-center justify-between transition-all ${
+                    isCorrect
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold shadow-2xs'
+                      : 'bg-white border-stone-200 text-stone-800'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs opacity-50">{String.fromCharCode(65 + oIdx)}.</span>
+                    <span>{opt}</span>
+                  </div>
+                  {isCorrect && (
+                    <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <Check className="w-3.5 h-3.5" /> 正解 (Correct)
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Linguistic Explanation */}
+        {data.explanation && (
+          <div className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1">
+            <div className="font-bold text-blue-900 flex items-center gap-1.5">
+              <span>Linguistic Explanation:</span>
+            </div>
+            <p className="text-stone-700">{data.explanation}</p>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Render Module 2: Vocabulary Meaning Quiz
+  if (quizType === 'vocab' || moduleType === 'quiz_vocab') {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">
+            JLPT N5 Vocabulary Meaning Quiz
+          </span>
+          <button
+            onClick={() => speakJapanese(data.question)}
+            className="p-1.5 rounded-lg bg-white border border-stone-200 hover:bg-stone-100"
+            title="Pronounce word"
+          >
+            <Volume2 className="w-4 h-4 text-amber-600" />
+          </button>
+        </div>
+
+        {/* Target Word */}
+        <div className="text-center py-4 bg-white rounded-2xl border border-stone-200 shadow-2xs">
+          <div className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Target Word:</div>
+          <div className="text-4xl font-jp font-bold text-stone-900 tracking-tight">{data.question}</div>
+          <p className="text-xs text-stone-500 mt-1">Select the correct English definition below</p>
+        </div>
+
+        {/* Options Grid */}
+        <div className="space-y-1.5">
+          <div className="text-xs font-bold text-stone-600 uppercase tracking-wider">Meaning Options:</div>
+          <div className="grid grid-cols-1 gap-2">
+            {data.options?.map((opt: string, oIdx: number) => {
+              const isCorrect = opt === data.correct_answer;
+              return (
+                <div
+                  key={oIdx}
+                  className={`p-3 rounded-xl border text-sm font-semibold flex items-center justify-between transition-all ${
+                    isCorrect
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold shadow-2xs'
+                      : 'bg-white border-stone-200 text-stone-800'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono text-xs opacity-50">{String.fromCharCode(65 + oIdx)}.</span>
+                    <span>{opt}</span>
+                  </div>
+                  {isCorrect && (
+                    <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <Check className="w-3.5 h-3.5" /> Correct Meaning
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Linguistic Explanation */}
+        {data.explanation && (
+          <div className="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200 text-xs text-amber-950 leading-relaxed space-y-1">
+            <div className="font-bold text-amber-900 flex items-center gap-1.5">
+              <span>Linguistic Explanation:</span>
+            </div>
+            <p className="text-stone-700">{data.explanation}</p>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   if (moduleType === 'vocab_flashcard' || data?.word) {
     return (

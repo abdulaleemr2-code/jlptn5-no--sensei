@@ -330,6 +330,34 @@ Schema 5 (Listening Practice - 聴解 Chōkai):
   }
 }
 
+Schema 6 (Grammar Fill-in-the-Blank Quiz - quiz_grammar):
+{
+  "quiz_type": "grammar",
+  "question": "わたしは 毎朝七時 [ ? ] 起きます。",
+  "options": [
+    "に",
+    "で",
+    "を",
+    "へ"
+  ],
+  "correct_answer": "に",
+  "explanation": "The particle 'に' (ni) marks a specific point in time at which an action takes place ('七時に' = at 7 o'clock). Distractors MUST strictly belong to the exact same grammatical category (particles) and never mix pronouns or other parts of speech."
+}
+
+Schema 7 (Vocabulary Meaning Quiz - quiz_vocab):
+{
+  "quiz_type": "vocab",
+  "question": "言葉",
+  "options": [
+    "word, language, phrase",
+    "umbrella, parasol",
+    "bicycle",
+    "library"
+  ],
+  "correct_answer": "word, language, phrase",
+  "explanation": "「言葉」（ことば / kotoba）means 'word, language, phrase'. In JLPT N5, every target word is a clean Japanese word (no # tags, internal IDs, or metadata), and distractors are legitimate distinct N5 definitions."
+}
+
 If the user asks for multiple items (e.g. 'Generate 5 Vocab flashcards...'), return a JSON array containing each item matching the schema. If requesting a single item, return the single JSON object matching the schema.`;
 
 async function startServer() {
@@ -704,6 +732,151 @@ Reminder: Enforce JLPT N5 vocabulary, kanji, and grammar strictly. Output ONLY v
 
 function generateDeterministicN5Fallback(moduleType: string | undefined, prompt: string, count: number) {
   const pLower = (prompt || '').toLowerCase();
+
+  // Strict Module 1: Grammar Quiz Generation
+  if (moduleType === 'quiz_grammar' || (pLower.includes('grammar') && (pLower.includes('quiz') || pLower.includes('question')))) {
+    const grammarPool = [
+      {
+        quiz_type: "grammar",
+        question: "わたしは 毎朝七時 [ ? ] 起きます。",
+        options: ["に", "で", "を", "へ"],
+        correct_answer: "に",
+        explanation: "The particle 「に」 (ni) marks a specific point in time at which an action takes place ('七時に' = at 7 o'clock). Distractors are identical grammatical category (particles): 'で' marks action location, 'を' marks direct object, and 'へ' indicates direction of motion."
+      },
+      {
+        quiz_type: "grammar",
+        question: "図書館 [ ? ] 本を 三冊 借りました。",
+        options: ["で", "に", "を", "へ"],
+        correct_answer: "で",
+        explanation: "The particle 「で」 (de) marks the physical location where an active event ('借りる' / borrow) takes place. 'に' denotes static existence location, 'を' marks the direct object, and 'へ' marks destination."
+      },
+      {
+        quiz_type: "grammar",
+        question: "明日 友達と 新宿 [ ? ] 行きます。",
+        options: ["へ", "を", "で", "から"],
+        correct_answer: "へ",
+        explanation: "The particle 「へ」 (he, pronounced 'e') indicates the direction or destination of motion with motion verbs like 行く (to go) and 来る (to come)."
+      },
+      {
+        quiz_type: "grammar",
+        question: "毎朝 パン [ ? ] 卵を 食べます。",
+        options: ["と", "や", "も", "に"],
+        correct_answer: "と",
+        explanation: "The particle 「と」 (to) exhaustively joins nouns together in an 'A and B' complete list. 'や' indicates an incomplete list ('and things like'), and 'も' means 'also'."
+      },
+      {
+        quiz_type: "grammar",
+        question: "駅 [ ? ] 学校まで 歩いて 十五分です。",
+        options: ["から", "まで", "より", "へ"],
+        correct_answer: "から",
+        explanation: "The particle pair 「から〜まで」 indicates the starting point ('from') and ending point ('to/until'). Here, 「駅から」 marks the starting point of the walk."
+      },
+      {
+        quiz_type: "grammar",
+        question: "すみません、窓を [ ? ] ください。",
+        options: ["開けて", "開けないで", "開ける", "開きます"],
+        correct_answer: "開けて",
+        explanation: "To make a polite affirmative request asking someone to perform an action, attach 「〜てください」 to the verb's Te-form. 開ける (Group 2 Ichidan) conjugates to 「開けて」."
+      },
+      {
+        quiz_type: "grammar",
+        question: "ここで 写真を [ ? ] ください。",
+        options: ["撮らないで", "撮って", "撮る", "撮ります"],
+        correct_answer: "撮らないで",
+        explanation: "The negative polite request pattern 「〜ないでください」 ('please do not do') attaches to the plain negative Nai-form of the verb. 撮る (Group 1 Godan) conjugates to 「撮らないで」."
+      },
+      {
+        quiz_type: "grammar",
+        question: "日本へ 旅行に [ ? ] たいです。",
+        options: ["行き", "行って", "行く", "行かない"],
+        correct_answer: "行き",
+        explanation: "The desire pattern 「〜たいです」 ('want to do') attaches directly to the Masu-stem of verbs. 行く -> 行きます -> Masu-stem is 「行き」."
+      },
+      {
+        quiz_type: "grammar",
+        question: "昨日は 天気が とても [ ? ] です。",
+        options: ["よかったです", "いいです", "よくないです", "よくなかったです"],
+        correct_answer: "よかったです",
+        explanation: "The past affirmative polite form of the irregular i-adjective いい (良い / yoi) is 「よかったです」 ('it was good'). The past time indicator 「昨日」 requires past affirmative tense."
+      }
+    ];
+
+    if (count > 1) {
+      return grammarPool.slice(0, count);
+    }
+    return grammarPool[0];
+  }
+
+  // Strict Module 2: Vocabulary Quiz Generation
+  if (moduleType === 'quiz_vocab' || (pLower.includes('vocab') && (pLower.includes('quiz') || pLower.includes('question')))) {
+    const vocabPool = [
+      {
+        quiz_type: "vocab",
+        question: "言葉",
+        options: [
+          "word, language, phrase",
+          "umbrella, parasol",
+          "bicycle",
+          "library"
+        ],
+        correct_answer: "word, language, phrase",
+        explanation: "「言葉」（ことば / kotoba）means 'word, language, phrase'. In JLPT N5, every target word is a clean Japanese word without tags, and distractors are distinct legitimate N5 meanings."
+      },
+      {
+        quiz_type: "vocab",
+        question: "友達",
+        options: [
+          "friend, companion",
+          "teacher, master",
+          "doctor, physician",
+          "student, pupil"
+        ],
+        correct_answer: "friend, companion",
+        explanation: "「友達」（ともだち / tomodachi）means 'friend, companion'. In N5 sentences, it refers to friends or peers."
+      },
+      {
+        quiz_type: "vocab",
+        question: "図書館",
+        options: [
+          "library",
+          "movie theater, cinema",
+          "post office",
+          "train station"
+        ],
+        correct_answer: "library",
+        explanation: "「図書館」（としょかん / toshokan）means 'library' (a public building for reading and borrowing books)."
+      },
+      {
+        quiz_type: "vocab",
+        question: "食べる",
+        options: [
+          "to eat",
+          "to drink",
+          "to speak, to converse",
+          "to read"
+        ],
+        correct_answer: "to eat",
+        explanation: "「食べる」（たべる / taberu）is a Group 2 Ichidan verb meaning 'to eat'."
+      },
+      {
+        quiz_type: "vocab",
+        question: "大きい",
+        options: [
+          "big, large",
+          "small, little",
+          "expensive, high",
+          "cheap, inexpensive"
+        ],
+        correct_answer: "big, large",
+        explanation: "「大きい」（おおきい / ookii）is an i-adjective meaning 'big, large'."
+      }
+    ];
+
+    if (count > 1) {
+      return vocabPool.slice(0, count);
+    }
+    return vocabPool[0];
+  }
 
   if (moduleType === 'vocab_flashcard' || pLower.includes('vocab') || pLower.includes('direction')) {
     const directionItems = [

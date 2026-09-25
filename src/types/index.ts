@@ -208,13 +208,24 @@ export interface UserProfile {
   auth_provider: "email" | "google" | "apple";
 }
 
+// Standard JLPT N5 Quiz Schema (Grammar & Vocab)
+export interface JLPTQuizPayload {
+  quiz_type: "grammar" | "vocab";
+  question: string;
+  options: string[];
+  correct_answer: string;
+  explanation: string;
+}
+
 // AI Engine Generation Request & Response Types
 export type SupportedModuleType =
   | "kanji_flashcard"
   | "vocab_flashcard"
   | "grammar_lesson"
   | "reading_dokkai"
-  | "listening_chokai";
+  | "listening_chokai"
+  | "quiz_grammar"
+  | "quiz_vocab";
 
 export interface GeneratePayloadRequest {
   module: SupportedModuleType | "auto";
@@ -227,7 +238,8 @@ export type GeneratedPayload =
   | VocabFlashcardPayload
   | GrammarLessonPayload
   | ReadingDokkaiPayload
-  | ListeningChokaiPayload;
+  | ListeningChokaiPayload
+  | JLPTQuizPayload;
 
 // Mock Tests & Drills Schema
 export type TestCategory = 'all' | 'kanji' | 'vocab' | 'grammar' | 'dokkai' | 'listening';
