@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme, THEMES, ThemeId } from '../context/ThemeContext';
 import { useFurigana, FuriganaMode } from '../context/FuriganaContext';
+import { PWAInstallButton } from './PWAInstallButton';
 import { 
   Home,
   BookOpen, 
@@ -164,8 +165,8 @@ export const Header: React.FC<HeaderProps> = ({
                     className="fixed inset-0 z-40"
                     onClick={() => setIsThemePickerOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xl p-2 z-50 animate-in fade-in zoom-in-95">
-                    <div className="text-[11px] font-bold text-stone-500 dark:text-stone-400 px-2 py-1 uppercase tracking-wider">
+                  <div className={`absolute right-0 mt-2 w-56 rounded-2xl border shadow-xl p-2 z-50 animate-in fade-in zoom-in-95 ${theme.cardClass} ${theme.borderClass}`}>
+                    <div className={`text-[11px] font-bold px-2 py-1 uppercase tracking-wider ${theme.isDark ? 'text-slate-400' : 'text-stone-500'}`}>
                       Background Theme
                     </div>
                     <div className="space-y-1 mt-1">
@@ -182,7 +183,11 @@ export const Header: React.FC<HeaderProps> = ({
                             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                               isSelected
                                 ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                                : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+                                : theme.id === 'indigo'
+                                ? 'text-slate-200 hover:bg-[#1E305C]/70'
+                                : theme.isDark
+                                ? 'text-stone-300 hover:bg-stone-800'
+                                : 'text-stone-700 hover:bg-stone-100'
                             }`}
                           >
                             <div className="flex items-center gap-2">
@@ -204,6 +209,9 @@ export const Header: React.FC<HeaderProps> = ({
                 </>
               )}
             </div>
+
+            {/* In-App PWA Install Button */}
+            <PWAInstallButton />
 
             {/* Daily Streak */}
             <div 

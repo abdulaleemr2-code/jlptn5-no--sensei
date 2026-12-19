@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 
 export const KanjiModule: React.FC = () => {
-  const { user, toggleKanjiMastered } = useAuth();
+  const { user, toggleKanjiMastered, queueMissedItem, reviewSrsItem } = useAuth();
   const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
   const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -108,8 +108,14 @@ export const KanjiModule: React.FC = () => {
     if (quizAnswered) return;
     setSelectedOption(optionIndex);
     setQuizAnswered(true);
-    if (optionIndex === quizQuestions[quizQuestionIndex].correctIndex) {
+    const currentItem = quizQuestions[quizQuestionIndex];
+    if (optionIndex === currentItem.correctIndex) {
       setQuizScore((prev) => prev + 1);
+      if (user.progress_tracker.srsQueue?.[`kanji:${currentItem.kanji.kanji_id}`]) {
+        reviewSrsItem('kanji', currentItem.kanji.kanji_id, 4);
+      }
+    } else {
+      queueMissedItem(currentItem.kanji.kanji_id, 'kanji');
     }
     updateSessionProgress(quizQuestionIndex + 1, 0);
   };

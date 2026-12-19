@@ -4,6 +4,23 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import {
+  clearSessionCookie,
+  extractSessionToken,
+  hashPassword,
+  isTrustedCookieMutation,
+  revokeSessionToken,
+  setSessionCookie,
+  signSessionToken,
+  verifyPassword,
+  verifySessionToken,
+} from './server/authCrypto.ts';
+import {
+  JsonFileUserRepository,
+  StoredUserRecord,
+  updateDailyStreak,
+  UserRepository,
+} from './server/userRepository.ts';
 
 dotenv.config();
 
@@ -12,148 +29,27 @@ const __dirname = path.dirname(__filename);
 const isProd = process.env.NODE_ENV === 'production';
 const PORT = 3000;
 
-// Persistent User Database Storage
+// Swappable user persistence repository (currently backed by server_data/users.json).
 const DATA_DIR = path.resolve(__dirname, 'server_data');
-const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const userRepository: UserRepository = new JsonFileUserRepository(DATA_DIR);
 
-interface StoredUser {
-  user_id: string;
-  email: string;
-  password?: string;
-  name: string;
-  jlpt_level: string;
-  progress_tracker: {
-    mastered_kanji: string[];
-    mastered_vocab: string[];
-    completed_grammar: string[];
-    dokkai_scores: Record<string, { score: number; total: number; date: string }>;
-  };
-  streak_count: number;
-  last_active_date: string;
-  auth_provider: 'email' | 'google' | 'apple';
-  token: string;
-  created_at: string;
-}
+// Run automatic one-time migration on server startup (hashes any legacy plaintext passwords & strips static tokens).
+userRepository.listAll();
 
-function initDataStore(): StoredUser[] {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+function getAuthenticatedSession(
+  req: Request,
+  options: { requireCsrfCheck?: boolean } = {}
+): { user: StoredUserRecord; token: string } | null {
+  const { token, fromCookie } = extractSessionToken(req);
+  if (!token) return null;
+  if (fromCookie && options.requireCsrfCheck && !isTrustedCookieMutation(req)) {
+    return null;
   }
-  if (!fs.existsSync(USERS_FILE)) {
-    const today = new Date().toISOString().split('T')[0];
-    const initialUsers: StoredUser[] = [
-      {
-        user_id: 'usr_n5_8f3d1e9',
-        email: 'learner@jlptn5.app',
-        password: 'password123',
-        name: 'Kenji Tanaka',
-        jlpt_level: 'N5',
-        progress_tracker: {
-          mastered_kanji: ['k_n5_001', 'k_n5_015', 'k_n5_023'],
-          mastered_vocab: ['v_n5_001', 'v_n5_011', 'v_n5_021'],
-          completed_grammar: ['g_n5_001', 'g_n5_003'],
-          dokkai_scores: {
-            'd_n5_001': { score: 2, total: 2, date: today },
-          },
-        },
-        streak_count: 1, // Fixed: Day 1 learner begins with 1-day active streak
-        last_active_date: today,
-        auth_provider: 'email',
-        token: 'tok_demo_learner_8f3d1e9',
-        created_at: new Date().toISOString(),
-      },
-    ];
-    fs.writeFileSync(USERS_FILE, JSON.stringify(initialUsers, null, 2), 'utf-8');
-    return initialUsers;
-  }
-  try {
-    const content = fs.readFileSync(USERS_FILE, 'utf-8');
-    const users: StoredUser[] = JSON.parse(content) || [];
-    const today = new Date().toISOString().split('T')[0];
-
-    // Sanitize any existing users that have inflated streak counts on day 1
-    let needsSave = false;
-    for (const u of users) {
-      const createdDateStr = u.created_at ? u.created_at.split('T')[0] : (u.last_active_date || today);
-      const createdDate = new Date(createdDateStr);
-      const currDate = new Date(today);
-      const accountAgeDays = Math.max(0, Math.round((currDate.getTime() - createdDate.getTime()) / (1000 * 3600 * 24)));
-      const maxStreak = Math.max(1, accountAgeDays + 1);
-
-      if (typeof u.streak_count !== 'number' || u.streak_count < 1) {
-        u.streak_count = 1;
-        needsSave = true;
-      } else if (u.streak_count > maxStreak) {
-        u.streak_count = maxStreak;
-        needsSave = true;
-      }
-    }
-
-    if (needsSave) {
-      fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), 'utf-8');
-    }
-    return users;
-  } catch (err) {
-    console.error('Failed to read users file, resetting:', err);
-    return [];
-  }
-}
-
-function saveUsers(users: StoredUser[]) {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), 'utf-8');
-}
-
-function updateDailyStreak(user: StoredUser): boolean {
-  const today = new Date().toISOString().split('T')[0];
-  
-  // Calculate maximum realistic streak based on account age
-  const createdDateStr = user.created_at ? user.created_at.split('T')[0] : today;
-  const createdDate = new Date(createdDateStr);
-  const currDate = new Date(today);
-  const accountAgeDays = Math.max(0, Math.round((currDate.getTime() - createdDate.getTime()) / (1000 * 3600 * 24)));
-  const maxPossibleStreak = Math.max(1, accountAgeDays + 1);
-
-  let updated = false;
-
-  // Initialize or clamp streak_count
-  if (typeof user.streak_count !== 'number' || user.streak_count < 1) {
-    user.streak_count = 1;
-    updated = true;
-  } else if (user.streak_count > maxPossibleStreak) {
-    user.streak_count = maxPossibleStreak;
-    updated = true;
-  }
-
-  // If no last active date recorded, set to today with streak 1
-  if (!user.last_active_date) {
-    user.last_active_date = today;
-    user.streak_count = 1;
-    return true;
-  }
-
-  // If already active today, no further day-increment needed
-  if (user.last_active_date === today) {
-    return updated;
-  }
-
-  const lastDate = new Date(user.last_active_date);
-  const diffDays = Math.round((currDate.getTime() - lastDate.getTime()) / (1000 * 3600 * 24));
-
-  if (diffDays === 1) {
-    // Consecutive day activity: increment streak by 1, capped by account age
-    user.streak_count = Math.min((user.streak_count || 1) + 1, maxPossibleStreak);
-    updated = true;
-  } else if (diffDays > 1) {
-    // Missed one or more days: streak resets to 1
-    user.streak_count = 1;
-    updated = true;
-  }
-
-  user.last_active_date = today;
-  return true;
+  const payload = verifySessionToken(token);
+  if (!payload) return null;
+  const user = userRepository.findById(payload.sub);
+  if (!user) return null;
+  return { user, token };
 }
 
 // Initialize Gemini SDK with User-Agent header
@@ -532,27 +428,26 @@ async function startServer() {
   // Auth: Register User
   app.post('/api/auth/register', (req: Request, res: Response) => {
     try {
-      const { email, password, name, auth_provider = 'email' } = req.body;
-      if (!email || !email.includes('@')) {
+      const { email, password, name, auth_provider = 'email' } = req.body || {};
+      if (!email || typeof email !== 'string' || !email.includes('@')) {
         return res.status(400).json({ error: 'Valid email address is required.' });
       }
-      if (auth_provider === 'email' && (!password || password.length < 4)) {
+      if (auth_provider === 'email' && (typeof password !== 'string' || password.length < 4)) {
         return res.status(400).json({ error: 'Password must be at least 4 characters long.' });
       }
 
-      const users = initDataStore();
-      const existing = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
-      if (existing) {
+      const normalizedEmail = email.trim().toLowerCase();
+      if (userRepository.findByEmail(normalizedEmail)) {
         return res.status(409).json({ error: 'An account with this email already exists. Please log in.' });
       }
 
       const today = new Date().toISOString().split('T')[0];
-      const token = `tok_${Math.random().toString(36).substring(2)}${Date.now().toString(36)}`;
-      const newUser: StoredUser = {
-        user_id: `usr_n5_${Math.random().toString(36).substring(2, 9)}`,
-        email: email.trim().toLowerCase(),
-        password: password || '',
-        name: name?.trim() || email.split('@')[0],
+      const userId = `usr_n5_${Math.random().toString(36).substring(2, 9)}`;
+      const newUser = userRepository.create({
+        user_id: userId,
+        email: normalizedEmail,
+        passwordHash: auth_provider === 'email' && password ? hashPassword(password) : undefined,
+        name: (typeof name === 'string' && name.trim()) || normalizedEmail.split('@')[0],
         jlpt_level: 'N5',
         progress_tracker: {
           mastered_kanji: [],
@@ -562,19 +457,17 @@ async function startServer() {
         },
         streak_count: 1,
         last_active_date: today,
-        auth_provider,
-        token,
+        auth_provider: auth_provider === 'google' || auth_provider === 'apple' ? auth_provider : 'email',
         created_at: new Date().toISOString(),
-      };
+      });
 
-      users.push(newUser);
-      saveUsers(users);
+      const token = signSessionToken(newUser.user_id, newUser.email);
+      setSessionCookie(res, token);
 
-      const { password: _, ...safeUser } = newUser;
       return res.status(201).json({
         success: true,
         token,
-        user: safeUser,
+        user: userRepository.toSafeUser(newUser),
       });
     } catch (err: any) {
       console.error('Register error:', err);
@@ -585,24 +478,21 @@ async function startServer() {
   // Auth: Login User
   app.post('/api/auth/login', (req: Request, res: Response) => {
     try {
-      const { email, password, auth_provider = 'email', name } = req.body;
-      if (!email || !email.includes('@')) {
+      const { email, password, auth_provider = 'email', name } = req.body || {};
+      if (!email || typeof email !== 'string' || !email.includes('@')) {
         return res.status(400).json({ error: 'Valid email is required.' });
       }
 
-      const users = initDataStore();
       const normalizedEmail = email.trim().toLowerCase();
-      let user = users.find((u) => u.email.toLowerCase() === normalizedEmail);
+      let user = userRepository.findByEmail(normalizedEmail);
 
-      // Social OAuth login auto-provisions account if first time
+      // Social login auto-provisions account on first sign-in (preserves existing UX)
       if ((auth_provider === 'google' || auth_provider === 'apple') && !user) {
         const today = new Date().toISOString().split('T')[0];
-        const token = `tok_${Math.random().toString(36).substring(2)}${Date.now().toString(36)}`;
-        user = {
+        user = userRepository.create({
           user_id: `usr_n5_${Math.random().toString(36).substring(2, 9)}`,
           email: normalizedEmail,
-          password: '',
-          name: name || (auth_provider === 'google' ? 'Google Learner' : 'Apple Learner'),
+          name: (typeof name === 'string' && name.trim()) || (auth_provider === 'google' ? 'Google Learner' : 'Apple Learner'),
           jlpt_level: 'N5',
           progress_tracker: {
             mastered_kanji: ['k_n5_001', 'k_n5_015'],
@@ -613,36 +503,36 @@ async function startServer() {
           streak_count: 1,
           last_active_date: today,
           auth_provider,
-          token,
           created_at: new Date().toISOString(),
-        };
-        users.push(user);
-        saveUsers(users);
+        });
 
-        const { password: _, ...safeUser } = user;
-        return res.json({ success: true, token, user: safeUser });
+        const token = signSessionToken(user.user_id, user.email);
+        setSessionCookie(res, token);
+        return res.json({ success: true, token, user: userRepository.toSafeUser(user) });
       }
 
       if (!user) {
         return res.status(404).json({ error: 'No account found with this email. Please sign up first.' });
       }
 
-      // Check password for standard email login
-      if (auth_provider === 'email' && user.password && user.password !== password) {
-        return res.status(401).json({ error: 'Incorrect password. Please try again.' });
+      // Constant-time salted scrypt verification for email/password accounts
+      if (auth_provider === 'email') {
+        if (!user.passwordHash || typeof password !== 'string' || !verifyPassword(password, user.passwordHash)) {
+          return res.status(401).json({ error: 'Incorrect password. Please try again.' });
+        }
       }
 
-      // Generate or keep token and update streak
-      const token = `tok_${Math.random().toString(36).substring(2)}${Date.now().toString(36)}`;
-      user.token = token;
-      updateDailyStreak(user);
-      saveUsers(users);
+      const updatedUser = userRepository.update(user.user_id, (record) => {
+        updateDailyStreak(record);
+      }) || user;
 
-      const { password: _, ...safeUser } = user;
+      const token = signSessionToken(updatedUser.user_id, updatedUser.email);
+      setSessionCookie(res, token);
+
       return res.json({
         success: true,
         token,
-        user: safeUser,
+        user: userRepository.toSafeUser(updatedUser),
       });
     } catch (err: any) {
       console.error('Login error:', err);
@@ -650,32 +540,22 @@ async function startServer() {
     }
   });
 
-  // Auth: Get Current User (Auto-login on app reload)
+  // Auth: Get Current User (Auto-login on app reload via HttpOnly cookie or Bearer token)
   app.get('/api/auth/me', (req: Request, res: Response) => {
     try {
-      const authHeader = req.headers.authorization;
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'No session token provided.' });
-      }
-
-      const token = authHeader.split(' ')[1];
-      const users = initDataStore();
-      const user = users.find((u) => u.token === token);
-
-      if (!user) {
+      const session = getAuthenticatedSession(req);
+      if (!session) {
         return res.status(401).json({ error: 'Invalid or expired session token.' });
       }
 
-      // Update streak if day changed
-      const streakUpdated = updateDailyStreak(user);
-      if (streakUpdated) {
-        saveUsers(users);
-      }
+      const updatedUser = userRepository.update(session.user.user_id, (record) => {
+        updateDailyStreak(record);
+      }) || session.user;
 
-      const { password: _, ...safeUser } = user;
       return res.json({
         success: true,
-        user: safeUser,
+        token: session.token,
+        user: userRepository.toSafeUser(updatedUser),
       });
     } catch (err: any) {
       console.error('Auth check error:', err);
@@ -686,41 +566,37 @@ async function startServer() {
   // Auth: Sync Progress Data to Backend Storage
   app.post('/api/auth/sync', (req: Request, res: Response) => {
     try {
-      const authHeader = req.headers.authorization;
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'No session token provided.' });
-      }
-
-      const token = authHeader.split(' ')[1];
-      const users = initDataStore();
-      const user = users.find((u) => u.token === token);
-
-      if (!user) {
+      const session = getAuthenticatedSession(req, { requireCsrfCheck: true });
+      if (!session) {
         return res.status(401).json({ error: 'Unauthorized user session.' });
       }
 
-      const { progress_tracker, streak_count } = req.body;
+      const { progress_tracker, streak_count } = req.body || {};
       const today = new Date().toISOString().split('T')[0];
-      const createdDateStr = user.created_at ? user.created_at.split('T')[0] : today;
-      const createdDate = new Date(createdDateStr);
-      const currDate = new Date(today);
-      const accountAgeDays = Math.max(0, Math.round((currDate.getTime() - createdDate.getTime()) / (1000 * 3600 * 24)));
-      const maxPossibleStreak = Math.max(1, accountAgeDays + 1);
 
-      if (progress_tracker) {
-        user.progress_tracker = progress_tracker;
+      const updatedUser = userRepository.update(session.user.user_id, (record) => {
+        const createdDateStr = record.created_at ? record.created_at.split('T')[0] : today;
+        const createdDate = new Date(createdDateStr);
+        const currDate = new Date(today);
+        const accountAgeDays = Math.max(0, Math.round((currDate.getTime() - createdDate.getTime()) / (1000 * 3600 * 24)));
+        const maxPossibleStreak = Math.max(1, accountAgeDays + 1);
+
+        if (progress_tracker && typeof progress_tracker === 'object') {
+          record.progress_tracker = progress_tracker;
+        }
+        if (typeof streak_count === 'number' && Number.isFinite(streak_count)) {
+          record.streak_count = Math.max(1, Math.min(Math.round(streak_count), maxPossibleStreak));
+        }
+        record.last_active_date = today;
+      });
+
+      if (!updatedUser) {
+        return res.status(401).json({ error: 'Unauthorized user session.' });
       }
-      if (typeof streak_count === 'number') {
-        user.streak_count = Math.max(1, Math.min(streak_count, maxPossibleStreak));
-      }
-      user.last_active_date = today;
 
-      saveUsers(users);
-
-      const { password: _, ...safeUser } = user;
       return res.json({
         success: true,
-        user: safeUser,
+        user: userRepository.toSafeUser(updatedUser),
       });
     } catch (err: any) {
       console.error('Sync error:', err);
@@ -731,38 +607,35 @@ async function startServer() {
   // Auth: Explicitly Reset / Calibrate Streak to Day 1
   app.post('/api/auth/reset-streak', (req: Request, res: Response) => {
     try {
-      const authHeader = req.headers.authorization;
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'No session token provided.' });
-      }
-
-      const token = authHeader.split(' ')[1];
-      const users = initDataStore();
-      const user = users.find((u) => u.token === token);
-
-      if (!user) {
+      const session = getAuthenticatedSession(req, { requireCsrfCheck: true });
+      if (!session) {
         return res.status(401).json({ error: 'Unauthorized user session.' });
       }
 
       const today = new Date().toISOString().split('T')[0];
-      const createdDateStr = user.created_at ? user.created_at.split('T')[0] : today;
-      const createdDate = new Date(createdDateStr);
-      const currDate = new Date(today);
-      const accountAgeDays = Math.max(0, Math.round((currDate.getTime() - createdDate.getTime()) / (1000 * 3600 * 24)));
-      const maxPossibleStreak = Math.max(1, accountAgeDays + 1);
+      const updatedUser = userRepository.update(session.user.user_id, (record) => {
+        const createdDateStr = record.created_at ? record.created_at.split('T')[0] : today;
+        const createdDate = new Date(createdDateStr);
+        const currDate = new Date(today);
+        const accountAgeDays = Math.max(0, Math.round((currDate.getTime() - createdDate.getTime()) / (1000 * 3600 * 24)));
+        const maxPossibleStreak = Math.max(1, accountAgeDays + 1);
 
-      const targetStreak = typeof req.body.streak_count === 'number' 
-        ? Math.max(1, Math.min(req.body.streak_count, maxPossibleStreak))
-        : 1;
+        const targetStreak =
+          typeof req.body?.streak_count === 'number' && Number.isFinite(req.body.streak_count)
+            ? Math.max(1, Math.min(Math.round(req.body.streak_count), maxPossibleStreak))
+            : 1;
 
-      user.streak_count = targetStreak;
-      user.last_active_date = today;
-      saveUsers(users);
+        record.streak_count = targetStreak;
+        record.last_active_date = today;
+      });
 
-      const { password: _, ...safeUser } = user;
+      if (!updatedUser) {
+        return res.status(401).json({ error: 'Unauthorized user session.' });
+      }
+
       return res.json({
         success: true,
-        user: safeUser,
+        user: userRepository.toSafeUser(updatedUser),
       });
     } catch (err: any) {
       console.error('Reset streak error:', err);
@@ -770,19 +643,14 @@ async function startServer() {
     }
   });
 
-  // Auth: Logout
+  // Auth: Logout (revokes signed session token and clears HttpOnly cookie)
   app.post('/api/auth/logout', (req: Request, res: Response) => {
     try {
-      const authHeader = req.headers.authorization;
-      if (authHeader && authHeader.startsWith('Bearer ')) {
-        const token = authHeader.split(' ')[1];
-        const users = initDataStore();
-        const user = users.find((u) => u.token === token);
-        if (user) {
-          user.token = '';
-          saveUsers(users);
-        }
+      const { token } = extractSessionToken(req);
+      if (token) {
+        revokeSessionToken(token);
       }
+      clearSessionCookie(res);
       return res.json({ success: true, message: 'Logged out successfully.' });
     } catch (err: any) {
       console.error('Logout error:', err);

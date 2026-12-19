@@ -49,7 +49,7 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
   initialCategory = 'all',
   onNavigateHome,
 }) => {
-  const { user, toggleKanjiMastered, toggleVocabMastered, toggleGrammarCompleted, recordDokkaiScore } = useAuth();
+  const { user, toggleKanjiMastered, toggleVocabMastered, toggleGrammarCompleted, recordDokkaiScore, recordListeningScore, recordMockTestResult, queueMissedItem } = useAuth();
   const { theme } = useTheme();
   const { furiganaMode, setFuriganaMode } = useFurigana();
   const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
@@ -111,33 +111,31 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
     }
   }, []);
 
-  // Timer Effect
+  // Timer Effect (pure state updaters only)
   useEffect(() => {
-    let timer: any = null;
-    if (testState === 'taking' && !isPaused) {
-      timer = setInterval(() => {
-        setElapsedSeconds((prev) => {
-          const next = prev + 1;
-          updateSessionProgress(Object.keys(userAnswers).length, next);
-          return next;
-        });
+    if (testState !== 'taking' || isPaused) return;
+    const timer = setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+      if (isTimed) {
+        setTimeRemainingSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [testState, isPaused, isTimed]);
 
-        if (isTimed) {
-          setTimeRemainingSeconds((prev) => {
-            if (prev <= 1) {
-              clearInterval(timer);
-              handleSubmitTest();
-              return 0;
-            }
-            return prev - 1;
-          });
-        }
-      }, 1000);
+  // Sync session guard progress after render instead of inside a state updater
+  useEffect(() => {
+    if (testState === 'taking' && !isPaused) {
+      updateSessionProgress(Object.keys(userAnswers).length, elapsedSeconds);
     }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [testState, isPaused, isTimed, userAnswers, updateSessionProgress]);
+  }, [testState, isPaused, elapsedSeconds, userAnswers, updateSessionProgress]);
+
+  // Auto-submit when countdown hits zero
+  useEffect(() => {
+    if (testState === 'taking' && isTimed && !isPaused && timeRemainingSeconds === 0 && elapsedSeconds > 0) {
+      handleSubmitTest();
+    }
+  }, [testState, isTimed, isPaused, timeRemainingSeconds, elapsedSeconds]);
 
   // Start a new test or drill
   const handleStartTest = (category: TestCategory) => {
@@ -371,6 +369,25 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
       );
     }
 
+    // Record listening score to user tracker if listening was tested
+    if (sectionCounts.listening.total > 0) {
+      recordListeningScore(
+        `mock_listening_${Date.now()}`,
+        sectionCounts.listening.score,
+        sectionCounts.listening.total
+      );
+    }
+
+    // Automatically queue missed Vocab, Kanji, and Grammar items into SM-2 SRS queue
+    questions.forEach((q, idx) => {
+      if (userAnswers[idx] !== q.correctOptionIndex && q.relatedItemId) {
+        if (q.category === 'vocab' || q.category === 'kanji' || q.category === 'grammar') {
+          queueMissedItem(q.relatedItemId, q.category);
+        }
+      }
+    });
+
+    const nowIso = new Date().toISOString();
     const resultRecord: TestResultRecord = {
       id: `tr_${Date.now()}`,
       date: new Date().toLocaleDateString('en-US', {
@@ -387,6 +404,21 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
       timeSpentSeconds: elapsedSeconds,
       sectionBreakdown,
     };
+
+    // Persist full attempt to user profile mockTestHistory[]
+    recordMockTestResult({
+      id: resultRecord.id,
+      timestamp: nowIso,
+      date: resultRecord.date,
+      modeTitle: testTitle,
+      category: selectedCategory,
+      sectionScores: sectionBreakdown,
+      totalScore: totalCorrect,
+      totalQuestions,
+      percentage,
+      passed,
+      durationSeconds: elapsedSeconds,
+    });
 
     setTestResult(resultRecord);
     setTestState('result');
@@ -464,7 +496,11 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
             </div>
 
             {/* Test Configuration Controls */}
-            <div className="flex flex-wrap sm:flex-col gap-2.5 shrink-0 bg-stone-50 dark:bg-stone-800/60 p-3 rounded-2xl border border-stone-200 dark:border-stone-700 text-xs">
+            <div className={`flex flex-wrap sm:flex-col gap-2.5 shrink-0 p-3 rounded-2xl border text-xs ${
+              theme.id === 'indigo'
+                ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200 dark:border-stone-700'
+            }`}>
               <label className="flex items-center justify-between gap-4 cursor-pointer">
                 <span className="font-semibold text-stone-700 dark:text-stone-300">Exam Timer:</span>
                 <input
@@ -475,16 +511,18 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                 />
               </label>
 
-              <div className="flex items-center justify-between gap-2 pt-1 border-t border-stone-200 dark:border-stone-700">
+              <div className={`flex items-center justify-between gap-2 pt-1 border-t ${theme.id === 'indigo' ? 'border-[#1E305C]' : 'border-stone-200 dark:border-stone-700'}`}>
                 <span className="font-semibold text-stone-700 dark:text-stone-300">Furigana:</span>
-                <div className="flex items-center gap-1 bg-stone-200 dark:bg-stone-700 p-0.5 rounded-lg text-[10px]">
+                <div className={`flex items-center gap-1 p-0.5 rounded-lg text-[10px] ${theme.id === 'indigo' ? 'bg-[#131F3F]' : 'bg-stone-200 dark:bg-stone-700'}`}>
                   {(['always', 'hover', 'hide'] as const).map((mode) => (
                     <button
                       key={mode}
                       onClick={() => setFuriganaMode(mode)}
                       className={`px-2 py-0.5 rounded capitalize font-bold transition-all ${
                         furiganaMode === mode
-                          ? 'bg-white dark:bg-stone-900 text-rose-600 shadow-2xs'
+                          ? `${theme.id === 'indigo' ? 'bg-[#1E305C] text-rose-300' : 'bg-white dark:bg-stone-900 text-rose-600'} shadow-2xs`
+                          : theme.id === 'indigo'
+                          ? 'text-slate-300 hover:text-white'
                           : 'text-stone-500 hover:text-stone-900'
                       }`}
                     >
@@ -978,7 +1016,11 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
             </div>
 
             {currentQ.subPrompt && (
-              <div className="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 font-jp text-sm text-stone-700 dark:text-stone-300">
+              <div className={`p-3 rounded-xl border font-jp text-sm ${
+                theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/70 border-[#1E305C] text-slate-200'
+                  : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300'
+              }`}>
                 <FuriganaText
                   text={currentQ.subPromptFurigana || currentQ.subPrompt}
                   japanese={currentQ.subPrompt}
@@ -1006,6 +1048,8 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                       className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs font-mono transition-colors ${
                         isSelected
                           ? 'bg-rose-600 text-white'
+                          : theme.id === 'indigo'
+                          ? 'bg-[#1E305C] text-slate-200 group-hover:bg-[#283E73]'
                           : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 group-hover:bg-stone-200'
                       }`}
                     >
@@ -1102,7 +1146,11 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
             </div>
 
             {/* Big Score Callout */}
-            <div className="p-6 rounded-2xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 flex flex-wrap items-center justify-center gap-8 text-center min-w-[280px]">
+            <div className={`p-6 rounded-2xl border flex flex-wrap items-center justify-center gap-8 text-center min-w-[280px] ${
+              theme.id === 'indigo'
+                ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                : 'bg-stone-50 dark:bg-stone-800/80 border-stone-200 dark:border-stone-700'
+            }`}>
               <div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-stone-100">
                   {testResult.totalScore} / {testResult.totalQuestions}
@@ -1247,12 +1295,18 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 self-start sm:self-auto text-xs">
+            <div className={`flex items-center gap-1 p-1 rounded-xl border self-start sm:self-auto text-xs ${
+              theme.id === 'indigo'
+                ? 'bg-[#0B1329]/80 border-[#1E305C]'
+                : 'bg-stone-100 dark:bg-stone-800 border-stone-200 dark:border-stone-700'
+            }`}>
               <button
                 onClick={() => setReviewFilter('all')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
                   reviewFilter === 'all'
-                    ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-2xs'
+                    ? `${theme.cardClass} ${theme.textPrimary} shadow-2xs`
+                    : theme.id === 'indigo'
+                    ? 'text-slate-300 hover:text-white'
                     : 'text-stone-500 hover:text-stone-900'
                 }`}
               >
@@ -1314,7 +1368,11 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                     {q.audioText && (
                       <button
                         onClick={() => speakJapanese(q.audioText || '')}
-                        className="p-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-700 dark:text-stone-300"
+                        className={`p-1.5 rounded-lg transition-colors ${
+                          theme.id === 'indigo'
+                            ? 'bg-[#1E305C] hover:bg-[#283E73] text-slate-200'
+                            : 'bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-700 dark:text-stone-300'
+                        }`}
                         title="Listen to pronunciation"
                       >
                         <Volume2 className="w-3.5 h-3.5 text-rose-600" />
@@ -1324,7 +1382,11 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
 
                   {/* Passage if Dokkai */}
                   {q.passageText && (
-                    <div className="p-3 my-2 rounded-xl bg-white dark:bg-stone-900 border border-purple-100 dark:border-purple-900 text-xs font-jp leading-relaxed">
+                    <div className={`p-3 my-2 rounded-xl border text-xs font-jp leading-relaxed ${
+                      theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/80 border-purple-800/70'
+                        : 'bg-white dark:bg-stone-900 border-purple-100 dark:border-purple-900'
+                    }`}>
                       {q.passageText}
                     </div>
                   )}
@@ -1344,7 +1406,9 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                       const isCorrectOpt = optIdx === q.correctOptionIndex;
                       const isUserChosen = optIdx === chosen;
 
-                      let optClass = 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300';
+                      let optClass = theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/60 border-[#1E305C] text-slate-200'
+                        : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300';
                       if (isCorrectOpt) {
                         optClass = 'bg-emerald-100/90 dark:bg-emerald-950/60 border-emerald-400 text-emerald-900 dark:text-emerald-100 font-bold';
                       } else if (isUserChosen && !isCorrect) {
@@ -1378,7 +1442,11 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                   </div>
 
                   {/* Detailed Explanation */}
-                  <div className="mt-3 p-3 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-300 leading-relaxed space-y-1">
+                  <div className={`mt-3 p-3 rounded-xl border text-xs leading-relaxed space-y-1 ${
+                    theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/80 border-[#1E305C] text-slate-200'
+                      : 'bg-white/80 dark:bg-stone-900/80 border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300'
+                  }`}>
                     <div className="font-bold text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                       <span>Pedagogical Explanation:</span>

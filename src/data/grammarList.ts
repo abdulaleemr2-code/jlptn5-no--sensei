@@ -342,7 +342,7 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
       },
       {
         "japanese": "レストランで昼ご飯を食べました。",
-        "furigana": "レストランで昼(ひる)ご飲(はん)を食(た)べました。",
+        "furigana": "レストランで昼(ひる)ご飯(はん)を食(た)べました。",
         "english": "I ate lunch at a restaurant."
       },
       {
@@ -369,7 +369,7 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
       },
       {
         "japanese": "はしでご飯を食べます。",
-        "furigana": "はしでご飲(はん)を食(た)べます。",
+        "furigana": "はしでご飯(はん)を食(た)べます。",
         "english": "I eat rice with chopsticks."
       },
       {
@@ -477,7 +477,7 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
       },
       {
         "japanese": "朝ご飯を食べました。",
-        "furigana": "朝(あさ)ご飲(はん)を食(た)べました。",
+        "furigana": "朝(あさ)ご飯(はん)を食(た)べました。",
         "english": "I ate breakfast."
       },
       {
@@ -563,7 +563,7 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
       },
       {
         "japanese": "昨日夜十二時まで勉強しました。",
-        "furigana": "昨(きのう)夜(よる)十(じゅう)二(に)時(じ)まで勉(べん)強(きょう)しました。",
+        "furigana": "昨日(きのう)夜(よる)十(じゅう)二(に)時(じ)まで勉(べん)強(きょう)しました。",
         "english": "I studied until midnight yesterday."
       }
     ]
@@ -634,12 +634,12 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "昨日たくさん歩きました。",
-        "furigana": "昨(きのう)日(たくさん)歩(ある)きました。",
+        "furigana": "昨日(きのう)たくさん歩(ある)きました。",
         "english": "I walked a lot yesterday."
       },
       {
         "japanese": "朝ご飯を食べませんでした。",
-        "furigana": "朝(あさ)ご飲(はん)を食(た)べませんでした。",
+        "furigana": "朝(あさ)ご飯(はん)を食(た)べませんでした。",
         "english": "I did not eat breakfast."
       },
       {
@@ -823,17 +823,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "ここでたばこを吸ってはいけません。",
-        "furigana": "ここでたばこを吸ってはいけません。",
+        "furigana": "ここでたばこを吸(す)ってはいけません。",
         "english": "Example sentence for You must not do ~ (Prohibition)."
       },
       {
         "japanese": "毎日ここでたばこを吸ってはいけません。",
-        "furigana": "毎日ここでたばこを吸ってはいけません。",
+        "furigana": "毎(まい)日(にち)ここでたばこを吸(す)ってはいけません。",
         "english": "Daily application of You must not do ~ (Prohibition)."
       },
       {
         "japanese": "ぜひここでたばこを吸ってはいけません。",
-        "furigana": "ぜひここでたばこを吸ってはいけません。",
+        "furigana": "ぜひここでたばこを吸(す)ってはいけません。",
         "english": "Polite communicative use of You must not do ~ (Prohibition)."
       }
     ]
@@ -850,17 +850,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "手を洗ってからご飯を食べます。",
-        "furigana": "手を洗ってからご飯を食べます。",
+        "furigana": "手(て)を洗(あら)ってからご飯(はん)を食(た)べます。",
         "english": "Example sentence for After doing ~."
       },
       {
         "japanese": "毎日手を洗ってからご飯を食べます。",
-        "furigana": "毎日手を洗ってからご飯を食べます。",
+        "furigana": "毎(まい)日(にち)手(て)を洗(あら)ってからご飯(はん)を食(た)べます。",
         "english": "Daily application of After doing ~."
       },
       {
         "japanese": "ぜひ手を洗ってからご飯を食べます。",
-        "furigana": "ぜひ手を洗ってからご飯を食べます。",
+        "furigana": "ぜひ手(て)を洗(あら)ってからご飯(はん)を食(た)べます。",
         "english": "Polite communicative use of After doing ~."
       }
     ]
@@ -877,17 +877,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "ここで写真を撮らないでください。",
-        "furigana": "ここで写真を撮らないでください。",
+        "furigana": "ここで写(しゃ)真(しん)を撮(と)らないでください。",
         "english": "Example sentence for Please do not do ~."
       },
       {
         "japanese": "毎日ここで写真を撮らないでください。",
-        "furigana": "毎日ここで写真を撮らないでください。",
+        "furigana": "毎(まい)日(にち)ここで写(しゃ)真(しん)を撮(と)らないでください。",
         "english": "Daily application of Please do not do ~."
       },
       {
         "japanese": "ぜひここで写真を撮らないでください。",
-        "furigana": "ぜひここで写真を撮らないでください。",
+        "furigana": "ぜひここで写(しゃ)真(しん)を撮(と)らないでください。",
         "english": "Polite communicative use of Please do not do ~."
       }
     ]
@@ -904,17 +904,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "毎日薬を飲まなければなりません。",
-        "furigana": "毎日薬を飲まなければなりません。",
+        "furigana": "毎(まい)日(にち)薬(くすり)を飲(の)まなければなりません。",
         "english": "Example sentence for Must do ~ (Obligation)."
       },
       {
         "japanese": "毎日毎日薬を飲まなければなりません。",
-        "furigana": "毎日毎日薬を飲まなければなりません。",
+        "furigana": "毎(まい)日(にち)毎(まい)日(にち)薬(くすり)を飲(の)まなければなりません。",
         "english": "Daily application of Must do ~ (Obligation)."
       },
       {
         "japanese": "ぜひ毎日薬を飲まなければなりません。",
-        "furigana": "ぜひ毎日薬を飲まなければなりません。",
+        "furigana": "ぜひ毎(まい)日(にち)薬(くすり)を飲(の)まなければなりません。",
         "english": "Polite communicative use of Must do ~ (Obligation)."
       }
     ]
@@ -931,17 +931,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "明日は早く起きなくてもいいです。",
-        "furigana": "明日は早く起きなくてもいいです。",
+        "furigana": "明日(あした)は早(はや)く起(お)きなくてもいいです。",
         "english": "Example sentence for Need not do ~ / Don't have to."
       },
       {
         "japanese": "毎日明日は早く起きなくてもいいです。",
-        "furigana": "毎日明日は早く起きなくてもいいです。",
+        "furigana": "毎(まい)日(にち)明日(あした)は早(はや)く起(お)きなくてもいいです。",
         "english": "Daily application of Need not do ~ / Don't have to."
       },
       {
         "japanese": "ぜひ明日は早く起きなくてもいいです。",
-        "furigana": "ぜひ明日は早く起きなくてもいいです。",
+        "furigana": "ぜひ明日(あした)は早(はや)く起(お)きなくてもいいです。",
         "english": "Polite communicative use of Need not do ~ / Don't have to."
       }
     ]
@@ -958,17 +958,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "日本へ行きたいです。",
-        "furigana": "日本へ行きたいです。",
+        "furigana": "日(に)本(ほん)へ行(い)きたいです。",
         "english": "Example sentence for Want to do ~ (Personal Desire)."
       },
       {
         "japanese": "毎日日本へ行きたいです。",
-        "furigana": "毎日日本へ行きたいです。",
+        "furigana": "毎(まい)日(にち)日(に)本(ほん)へ行(い)きたいです。",
         "english": "Daily application of Want to do ~ (Personal Desire)."
       },
       {
         "japanese": "ぜひ日本へ行きたいです。",
-        "furigana": "ぜひ日本へ行きたいです。",
+        "furigana": "ぜひ日(に)本(ほん)へ行(い)きたいです。",
         "english": "Polite communicative use of Want to do ~ (Personal Desire)."
       }
     ]
@@ -985,17 +985,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "辛い料理は食べたくないです。",
-        "furigana": "辛い料理は食べたくないです。",
+        "furigana": "辛(から)い料(りょう)理(り)は食(た)べたくないです。",
         "english": "Example sentence for Do not want to do ~."
       },
       {
         "japanese": "毎日辛い料理は食べたくないです。",
-        "furigana": "毎日辛い料理は食べたくないです。",
+        "furigana": "毎(まい)日(にち)辛(から)い料(りょう)理(り)は食(た)べたくないです。",
         "english": "Daily application of Do not want to do ~."
       },
       {
         "japanese": "ぜひ辛い料理は食べたくないです。",
-        "furigana": "ぜひ辛い料理は食べたくないです。",
+        "furigana": "ぜひ辛(から)い料(りょう)理(り)は食(た)べたくないです。",
         "english": "Polite communicative use of Do not want to do ~."
       }
     ]
@@ -1012,17 +1012,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "新しいパソコンがほしいです。",
-        "furigana": "新しいパソコンがほしいです。",
+        "furigana": "新(あたら)しいパソコンがほしいです。",
         "english": "Example sentence for Want [an object]."
       },
       {
         "japanese": "毎日新しいパソコンがほしいです。",
-        "furigana": "毎日新しいパソコンがほしいです。",
+        "furigana": "毎(まい)日(にち)新(あたら)しいパソコンがほしいです。",
         "english": "Daily application of Want [an object]."
       },
       {
         "japanese": "ぜひ新しいパソコンがほしいです。",
-        "furigana": "ぜひ新しいパソコンがほしいです。",
+        "furigana": "ぜひ新(あたら)しいパソコンがほしいです。",
         "english": "Polite communicative use of Want [an object]."
       }
     ]
@@ -1039,17 +1039,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "図書館へ本を借りに行きます。",
-        "furigana": "図書館へ本を借りに行きます。",
+        "furigana": "図(と)書(しょ)館(かん)へ本(ほん)を借(か)りに行(い)きます。",
         "english": "Example sentence for Go / Come in order to do ~."
       },
       {
         "japanese": "毎日図書館へ本を借りに行きます。",
-        "furigana": "毎日図書館へ本を借りに行きます。",
+        "furigana": "毎(まい)日(にち)図(と)書(しょ)館(かん)へ本(ほん)を借(か)りに行(い)きます。",
         "english": "Daily application of Go / Come in order to do ~."
       },
       {
         "japanese": "ぜひ図書館へ本を借りに行きます。",
-        "furigana": "ぜひ図書館へ本を借りに行きます。",
+        "furigana": "ぜひ図(と)書(しょ)館(かん)へ本(ほん)を借(か)りに行(い)きます。",
         "english": "Polite communicative use of Go / Come in order to do ~."
       }
     ]
@@ -1066,17 +1066,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "富士山に登ったことがあります。",
-        "furigana": "富士山に登ったことがあります。",
+        "furigana": "富(ふ)士(じ)山(さん)に登(のぼ)ったことがあります。",
         "english": "Example sentence for Have the experience of doing ~."
       },
       {
         "japanese": "毎日富士山に登ったことがあります。",
-        "furigana": "毎日富士山に登ったことがあります。",
+        "furigana": "毎(まい)日(にち)富(ふ)士(じ)山(さん)に登(のぼ)ったことがあります。",
         "english": "Daily application of Have the experience of doing ~."
       },
       {
         "japanese": "ぜひ富士山に登ったことがあります。",
-        "furigana": "ぜひ富士山に登ったことがあります。",
+        "furigana": "ぜひ富(ふ)士(じ)山(さん)に登(のぼ)ったことがあります。",
         "english": "Polite communicative use of Have the experience of doing ~."
       }
     ]
@@ -1093,17 +1093,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "休みの日は本を読んだり、散歩したりします。",
-        "furigana": "休みの日は本を読んだり、散歩したりします。",
+        "furigana": "休(やす)みの日(ひ)は本(ほん)を読(よ)んだり、散(さん)歩(ぽ)したりします。",
         "english": "Example sentence for Do things like A and B."
       },
       {
         "japanese": "毎日休みの日は本を読んだり、散歩したりします。",
-        "furigana": "毎日休みの日は本を読んだり、散歩したりします。",
+        "furigana": "毎(まい)日(にち)休(やす)みの日(ひ)は本(ほん)を読(よ)んだり、散(さん)歩(ぽ)したりします。",
         "english": "Daily application of Do things like A and B."
       },
       {
         "japanese": "ぜひ休みの日は本を読んだり、散歩したりします。",
-        "furigana": "ぜひ休みの日は本を読んだり、散歩したりします。",
+        "furigana": "ぜひ休(やす)みの日(ひ)は本(ほん)を読(よ)んだり、散(さん)歩(ぽ)したりします。",
         "english": "Polite communicative use of Do things like A and B."
       }
     ]
@@ -1120,17 +1120,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "この本は面白いです。高くないです。",
-        "furigana": "この本は面白いです。高くないです。",
+        "furigana": "この本(ほん)は面(おも)白(しろ)いです。高(たか)くないです。",
         "english": "Example sentence for i-Adjective Present Positive & Negative."
       },
       {
         "japanese": "毎日この本は面白いです。高くないです。",
-        "furigana": "毎日この本は面白いです。高くないです。",
+        "furigana": "毎(まい)日(にち)この本(ほん)は面(おも)白(しろ)いです。高(たか)くないです。",
         "english": "Daily application of i-Adjective Present Positive & Negative."
       },
       {
         "japanese": "ぜひこの本は面白いです。高くないです。",
-        "furigana": "ぜひこの本は面白いです。高くないです。",
+        "furigana": "ぜひこの本(ほん)は面(おも)白(しろ)いです。高(たか)くないです。",
         "english": "Polite communicative use of i-Adjective Present Positive & Negative."
       }
     ]
@@ -1147,17 +1147,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "昨日はとても寒かったです。",
-        "furigana": "昨日はとても寒かったです。",
+        "furigana": "昨日(きのう)はとても寒(さむ)かったです。",
         "english": "Example sentence for i-Adjective Past Positive & Negative."
       },
       {
         "japanese": "毎日昨日はとても寒かったです。",
-        "furigana": "毎日昨日はとても寒かったです。",
+        "furigana": "毎(まい)日(にち)昨日(きのう)はとても寒(さむ)かったです。",
         "english": "Daily application of i-Adjective Past Positive & Negative."
       },
       {
         "japanese": "ぜひ昨日はとても寒かったです。",
-        "furigana": "ぜひ昨日はとても寒かったです。",
+        "furigana": "ぜひ昨日(きのう)はとても寒(さむ)かったです。",
         "english": "Polite communicative use of i-Adjective Past Positive & Negative."
       }
     ]
@@ -1174,17 +1174,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "この町は静かです。にぎやかじゃありません。",
-        "furigana": "この町は静かです。にぎやかじゃありません。",
+        "furigana": "この町(まち)は静(しず)かです。にぎやかじゃありません。",
         "english": "Example sentence for na-Adjective Present Positive & Negative."
       },
       {
         "japanese": "毎日この町は静かです。にぎやかじゃありません。",
-        "furigana": "毎日この町は静かです。にぎやかじゃありません。",
+        "furigana": "毎(まい)日(にち)この町(まち)は静(しず)かです。にぎやかじゃありません。",
         "english": "Daily application of na-Adjective Present Positive & Negative."
       },
       {
         "japanese": "ぜひこの町は静かです。にぎやかじゃありません。",
-        "furigana": "ぜひこの町は静かです。にぎやかじゃありません。",
+        "furigana": "ぜひこの町(まち)は静(しず)かです。にぎやかじゃありません。",
         "english": "Polite communicative use of na-Adjective Present Positive & Negative."
       }
     ]
@@ -1201,17 +1201,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "昨日は暇でした。有名じゃありませんでした。",
-        "furigana": "昨日は暇でした。有名じゃありませんでした。",
+        "furigana": "昨日(きのう)は暇(ひま)でした。有(ゆう)名(めい)じゃありませんでした。",
         "english": "Example sentence for na-Adjective Past Positive & Negative."
       },
       {
         "japanese": "毎日昨日は暇でした。有名じゃありませんでした。",
-        "furigana": "毎日昨日は暇でした。有名じゃありませんでした。",
+        "furigana": "毎(まい)日(にち)昨日(きのう)は暇(ひま)でした。有(ゆう)名(めい)じゃありませんでした。",
         "english": "Daily application of na-Adjective Past Positive & Negative."
       },
       {
         "japanese": "ぜひ昨日は暇でした。有名じゃありませんでした。",
-        "furigana": "ぜひ昨日は暇でした。有名じゃありませんでした。",
+        "furigana": "ぜひ昨日(きのう)は暇(ひま)でした。有(ゆう)名(めい)じゃありませんでした。",
         "english": "Polite communicative use of na-Adjective Past Positive & Negative."
       }
     ]
@@ -1228,17 +1228,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "安くて美味しい料理です。",
-        "furigana": "安くて美味しい料理です。",
+        "furigana": "安(やす)くて美味(おい)しい料(りょう)理(り)です。",
         "english": "Example sentence for Connecting i-Adjectives (and, so)."
       },
       {
         "japanese": "毎日安くて美味しい料理です。",
-        "furigana": "毎日安くて美味しい料理です。",
+        "furigana": "毎(まい)日(にち)安(やす)くて美味(おい)しい料(りょう)理(り)です。",
         "english": "Daily application of Connecting i-Adjectives (and, so)."
       },
       {
         "japanese": "ぜひ安くて美味しい料理です。",
-        "furigana": "ぜひ安くて美味しい料理です。",
+        "furigana": "ぜひ安(やす)くて美味(おい)しい料(りょう)理(り)です。",
         "english": "Polite communicative use of Connecting i-Adjectives (and, so)."
       }
     ]
@@ -1255,17 +1255,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "親切で優しい人です。",
-        "furigana": "親切で優しい人です。",
+        "furigana": "親(しん)切(せつ)で優(やさ)しい人(ひと)です。",
         "english": "Example sentence for Connecting na-Adjectives (and)."
       },
       {
         "japanese": "毎日親切で優しい人です。",
-        "furigana": "毎日親切で優しい人です。",
+        "furigana": "毎(まい)日(にち)親(しん)切(せつ)で優(やさ)しい人(ひと)です。",
         "english": "Daily application of Connecting na-Adjectives (and)."
       },
       {
         "japanese": "ぜひ親切で優しい人です。",
-        "furigana": "ぜひ親切で優しい人です。",
+        "furigana": "ぜひ親(しん)切(せつ)で優(やさ)しい人(ひと)です。",
         "english": "Polite communicative use of Connecting na-Adjectives (and)."
       }
     ]
@@ -1282,17 +1282,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "春になって、暖かくなりました。",
-        "furigana": "春になって、暖かくなりました。",
+        "furigana": "春(はる)になって、暖(あたた)かくなりました。",
         "english": "Example sentence for Becoming ~ (i-adjective change of state)."
       },
       {
         "japanese": "毎日春になって、暖かくなりました。",
-        "furigana": "毎日春になって、暖かくなりました。",
+        "furigana": "毎(まい)日(にち)春(はる)になって、暖(あたた)かくなりました。",
         "english": "Daily application of Becoming ~ (i-adjective change of state)."
       },
       {
         "japanese": "ぜひ春になって、暖かくなりました。",
-        "furigana": "ぜひ春になって、暖かくなりました。",
+        "furigana": "ぜひ春(はる)になって、暖(あたた)かくなりました。",
         "english": "Polite communicative use of Becoming ~ (i-adjective change of state)."
       }
     ]
@@ -1309,17 +1309,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "将来医者になりたいです。",
-        "furigana": "将来医者になりたいです。",
+        "furigana": "将(しょう)来(らい)医(い)者(しゃ)になりたいです。",
         "english": "Example sentence for Becoming ~ (na-adj / noun change of state)."
       },
       {
         "japanese": "毎日将来医者になりたいです。",
-        "furigana": "毎日将来医者になりたいです。",
+        "furigana": "毎(まい)日(にち)将(しょう)来(らい)医(い)者(しゃ)になりたいです。",
         "english": "Daily application of Becoming ~ (na-adj / noun change of state)."
       },
       {
         "japanese": "ぜひ将来医者になりたいです。",
-        "furigana": "ぜひ将来医者になりたいです。",
+        "furigana": "ぜひ将(しょう)来(らい)医(い)者(しゃ)になりたいです。",
         "english": "Polite communicative use of Becoming ~ (na-adj / noun change of state)."
       }
     ]
@@ -1336,17 +1336,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "わたしは猫が好きです。",
-        "furigana": "わたしは猫が好きです。",
+        "furigana": "わたしは猫(ねこ)が好(す)きです。",
         "english": "Example sentence for Like / Dislike [Noun]."
       },
       {
         "japanese": "毎日わたしは猫が好きです。",
-        "furigana": "毎日わたしは猫が好きです。",
+        "furigana": "毎(まい)日(にち)わたしは猫(ねこ)が好(す)きです。",
         "english": "Daily application of Like / Dislike [Noun]."
       },
       {
         "japanese": "ぜひわたしは猫が好きです。",
-        "furigana": "ぜひわたしは猫が好きです。",
+        "furigana": "ぜひわたしは猫(ねこ)が好(す)きです。",
         "english": "Polite communicative use of Like / Dislike [Noun]."
       }
     ]
@@ -1363,17 +1363,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "田中さんはテニスが上手です。",
-        "furigana": "田中さんはテニスが上手です。",
+        "furigana": "田(た)中(なか)さんはテニスが上(じょう)手(ず)です。",
         "english": "Example sentence for Skilled at / Poor at [Noun]."
       },
       {
         "japanese": "毎日田中さんはテニスが上手です。",
-        "furigana": "毎日田中さんはテニスが上手です。",
+        "furigana": "毎(まい)日(にち)田(た)中(なか)さんはテニスが上(じょう)手(ず)です。",
         "english": "Daily application of Skilled at / Poor at [Noun]."
       },
       {
         "japanese": "ぜひ田中さんはテニスが上手です。",
-        "furigana": "ぜひ田中さんはテニスが上手です。",
+        "furigana": "ぜひ田(た)中(なか)さんはテニスが上(じょう)手(ず)です。",
         "english": "Polite communicative use of Skilled at / Poor at [Noun]."
       }
     ]
@@ -1390,17 +1390,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "日本語が少しわかります。",
-        "furigana": "日本語が少しわかります。",
+        "furigana": "日(に)本(ほん)語(ご)が少(すこ)しわかります。",
         "english": "Example sentence for Understand / Can do [Noun]."
       },
       {
         "japanese": "毎日日本語が少しわかります。",
-        "furigana": "毎日日本語が少しわかります。",
+        "furigana": "毎(まい)日(にち)日(に)本(ほん)語(ご)が少(すこ)しわかります。",
         "english": "Daily application of Understand / Can do [Noun]."
       },
       {
         "japanese": "ぜひ日本語が少しわかります。",
-        "furigana": "ぜひ日本語が少しわかります。",
+        "furigana": "ぜひ日(に)本(ほん)語(ご)が少(すこ)しわかります。",
         "english": "Polite communicative use of Understand / Can do [Noun]."
       }
     ]
@@ -1417,17 +1417,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "電車より新幹線のほうが速いです。",
-        "furigana": "電車より新幹線のほうが速いです。",
+        "furigana": "電(でん)車(しゃ)より新(しん)幹(かん)線(せん)のほうが速(はや)いです。",
         "english": "Example sentence for A is more [Adj] than B (Comparison)."
       },
       {
         "japanese": "毎日電車より新幹線のほうが速いです。",
-        "furigana": "毎日電車より新幹線のほうが速いです。",
+        "furigana": "毎(まい)日(にち)電(でん)車(しゃ)より新(しん)幹(かん)線(せん)のほうが速(はや)いです。",
         "english": "Daily application of A is more [Adj] than B (Comparison)."
       },
       {
         "japanese": "ぜひ電車より新幹線のほうが速いです。",
-        "furigana": "ぜひ電車より新幹線のほうが速いです。",
+        "furigana": "ぜひ電(でん)車(しゃ)より新(しん)幹(かん)線(せん)のほうが速(はや)いです。",
         "english": "Polite communicative use of A is more [Adj] than B (Comparison)."
       }
     ]
@@ -1444,17 +1444,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "果物の中でりんごが一番好きです。",
-        "furigana": "果物の中でりんごが一番好きです。",
+        "furigana": "果物(くだもの)の中(なか)でりんごが一(いち)番(ばん)好(す)きです。",
         "english": "Example sentence for Among [Category], [Noun] is the most (Superlative)."
       },
       {
         "japanese": "毎日果物の中でりんごが一番好きです。",
-        "furigana": "毎日果物の中でりんごが一番好きです。",
+        "furigana": "毎(まい)日(にち)果物(くだもの)の中(なか)でりんごが一(いち)番(ばん)好(す)きです。",
         "english": "Daily application of Among [Category], [Noun] is the most (Superlative)."
       },
       {
         "japanese": "ぜひ果物の中でりんごが一番好きです。",
-        "furigana": "ぜひ果物の中でりんごが一番好きです。",
+        "furigana": "ぜひ果物(くだもの)の中(なか)でりんごが一(いち)番(ばん)好(す)きです。",
         "english": "Polite communicative use of Among [Category], [Noun] is the most (Superlative)."
       }
     ]
@@ -1471,17 +1471,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "肉と魚とどちらが好きですか。",
-        "furigana": "肉と魚とどちらが好きですか。",
+        "furigana": "肉(にく)と魚(さかな)とどちらが好(す)きですか。",
         "english": "Example sentence for Between A and B, which is more ~?."
       },
       {
         "japanese": "毎日肉と魚とどちらが好きですか。",
-        "furigana": "毎日肉と魚とどちらが好きですか。",
+        "furigana": "毎(まい)日(にち)肉(にく)と魚(さかな)とどちらが好(す)きですか。",
         "english": "Daily application of Between A and B, which is more ~?."
       },
       {
         "japanese": "ぜひ肉と魚とどちらが好きですか。",
-        "furigana": "ぜひ肉と魚とどちらが好きですか。",
+        "furigana": "ぜひ肉(にく)と魚(さかな)とどちらが好(す)きですか。",
         "english": "Polite communicative use of Between A and B, which is more ~?."
       }
     ]
@@ -1498,17 +1498,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "もう宿題を終わりました。",
-        "furigana": "もう宿題を終わりました。",
+        "furigana": "もう宿(しゅく)題(だい)を終(お)わりました。",
         "english": "Example sentence for Already done ~."
       },
       {
         "japanese": "毎日もう宿題を終わりました。",
-        "furigana": "毎日もう宿題を終わりました。",
+        "furigana": "毎(まい)日(にち)もう宿(しゅく)題(だい)を終(お)わりました。",
         "english": "Daily application of Already done ~."
       },
       {
         "japanese": "ぜひもう宿題を終わりました。",
-        "furigana": "ぜひもう宿題を終わりました。",
+        "furigana": "ぜひもう宿(しゅく)題(だい)を終(お)わりました。",
         "english": "Polite communicative use of Already done ~."
       }
     ]
@@ -1525,17 +1525,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "まだ昼ご飯を食べていません。",
-        "furigana": "まだ昼ご飯を食べていません。",
+        "furigana": "まだ昼(ひる)ご飯(はん)を食(た)べていません。",
         "english": "Example sentence for Have not yet done ~."
       },
       {
         "japanese": "毎日まだ昼ご飯を食べていません。",
-        "furigana": "毎日まだ昼ご飯を食べていません。",
+        "furigana": "毎(まい)日(にち)まだ昼(ひる)ご飯(はん)を食(た)べていません。",
         "english": "Daily application of Have not yet done ~."
       },
       {
         "japanese": "ぜひまだ昼ご飯を食べていません。",
-        "furigana": "ぜひまだ昼ご飯を食べていません。",
+        "furigana": "ぜひまだ昼(ひる)ご飯(はん)を食(た)べていません。",
         "english": "Polite communicative use of Have not yet done ~."
       }
     ]
@@ -1552,17 +1552,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "寝るまえに日記を書きます。",
-        "furigana": "寝るまえに日記を書きます。",
+        "furigana": "寝(ね)るまえに日(にっ)記(き)を書(か)きます。",
         "english": "Example sentence for Before doing [Verb] / Before [Noun]."
       },
       {
         "japanese": "毎日寝るまえに日記を書きます。",
-        "furigana": "毎日寝るまえに日記を書きます。",
+        "furigana": "毎(まい)日(にち)寝(ね)るまえに日(にっ)記(き)を書(か)きます。",
         "english": "Daily application of Before doing [Verb] / Before [Noun]."
       },
       {
         "japanese": "ぜひ寝るまえに日記を書きます。",
-        "furigana": "ぜひ寝るまえに日記を書きます。",
+        "furigana": "ぜひ寝(ね)るまえに日(にっ)記(き)を書(か)きます。",
         "english": "Polite communicative use of Before doing [Verb] / Before [Noun]."
       }
     ]
@@ -1579,17 +1579,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "ご飯を食べたあとで散歩します。",
-        "furigana": "ご飯を食べたあとで散歩します。",
+        "furigana": "ご飯(はん)を食(た)べたあとで散(さん)歩(ぽ)します。",
         "english": "Example sentence for After doing [Verb] / After [Noun]."
       },
       {
         "japanese": "毎日ご飯を食べたあとで散歩します。",
-        "furigana": "毎日ご飯を食べたあとで散歩します。",
+        "furigana": "毎(まい)日(にち)ご飯(はん)を食(た)べたあとで散(さん)歩(ぽ)します。",
         "english": "Daily application of After doing [Verb] / After [Noun]."
       },
       {
         "japanese": "ぜひご飯を食べたあとで散歩します。",
-        "furigana": "ぜひご飯を食べたあとで散歩します。",
+        "furigana": "ぜひご飯(はん)を食(た)べたあとで散(さん)歩(ぽ)します。",
         "english": "Polite communicative use of After doing [Verb] / After [Noun]."
       }
     ]
@@ -1606,17 +1606,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "暇なとき、音楽を聞きます。",
-        "furigana": "暇なとき、音楽を聞きます。",
+        "furigana": "暇(ひま)なとき、音(おん)楽(がく)を聞(き)きます。",
         "english": "Example sentence for When ~ / At the time when ~."
       },
       {
         "japanese": "毎日暇なとき、音楽を聞きます。",
-        "furigana": "毎日暇なとき、音楽を聞きます。",
+        "furigana": "毎(まい)日(にち)暇(ひま)なとき、音(おん)楽(がく)を聞(き)きます。",
         "english": "Daily application of When ~ / At the time when ~."
       },
       {
         "japanese": "ぜひ暇なとき、音楽を聞きます。",
-        "furigana": "ぜひ暇なとき、音楽を聞きます。",
+        "furigana": "ぜひ暇(ひま)なとき、音(おん)楽(がく)を聞(き)きます。",
         "english": "Polite communicative use of When ~ / At the time when ~."
       }
     ]
@@ -1633,17 +1633,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "時間がないから急ぎましょう。",
-        "furigana": "時間がないから急ぎましょう。",
+        "furigana": "時(じ)間(かん)がないから急(いそ)ぎましょう。",
         "english": "Example sentence for Because / Since (Subjective reason)."
       },
       {
         "japanese": "毎日時間がないから急ぎましょう。",
-        "furigana": "毎日時間がないから急ぎましょう。",
+        "furigana": "毎(まい)日(にち)時(じ)間(かん)がないから急(いそ)ぎましょう。",
         "english": "Daily application of Because / Since (Subjective reason)."
       },
       {
         "japanese": "ぜひ時間がないから急ぎましょう。",
-        "furigana": "ぜひ時間がないから急ぎましょう。",
+        "furigana": "ぜひ時(じ)間(かん)がないから急(いそ)ぎましょう。",
         "english": "Polite communicative use of Because / Since (Subjective reason)."
       }
     ]
@@ -1660,17 +1660,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "雨が降っているので傘を持っていきます。",
-        "furigana": "雨が降っているので傘を持っていきます。",
+        "furigana": "雨(あめ)が降(ふ)っているので傘(かさ)を持(も)っていきます。",
         "english": "Example sentence for Because / Since (Polite, objective reason)."
       },
       {
         "japanese": "毎日雨が降っているので傘を持っていきます。",
-        "furigana": "毎日雨が降っているので傘を持っていきます。",
+        "furigana": "毎(まい)日(にち)雨(あめ)が降(ふ)っているので傘(かさ)を持(も)っていきます。",
         "english": "Daily application of Because / Since (Polite, objective reason)."
       },
       {
         "japanese": "ぜひ雨が降っているので傘を持っていきます。",
-        "furigana": "ぜひ雨が降っているので傘を持っていきます。",
+        "furigana": "ぜひ雨(あめ)が降(ふ)っているので傘(かさ)を持(も)っていきます。",
         "english": "Polite communicative use of Because / Since (Polite, objective reason)."
       }
     ]
@@ -1687,17 +1687,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "日本の食べ物は美味しいですが、高いです。",
-        "furigana": "日本の食べ物は美味しいですが、高いです。",
+        "furigana": "日(に)本(ほん)の食(た)べ物(もの)は美味(おい)しいですが、高(たか)いです。",
         "english": "Example sentence for But, however (Formal / Polite)."
       },
       {
         "japanese": "毎日日本の食べ物は美味しいですが、高いです。",
-        "furigana": "毎日日本の食べ物は美味しいですが、高いです。",
+        "furigana": "毎(まい)日(にち)日(に)本(ほん)の食(た)べ物(もの)は美味(おい)しいですが、高(たか)いです。",
         "english": "Daily application of But, however (Formal / Polite)."
       },
       {
         "japanese": "ぜひ日本の食べ物は美味しいですが、高いです。",
-        "furigana": "ぜひ日本の食べ物は美味しいですが、高いです。",
+        "furigana": "ぜひ日(に)本(ほん)の食(た)べ物(もの)は美味(おい)しいですが、高(たか)いです。",
         "english": "Polite communicative use of But, however (Formal / Polite)."
       }
     ]
@@ -1714,17 +1714,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "行きたいですけど、忙しいです。",
-        "furigana": "行きたいですけど、忙しいです。",
+        "furigana": "行(い)きたいですけど、忙(いそが)しいです。",
         "english": "Example sentence for Although / But (Conversational)."
       },
       {
         "japanese": "毎日行きたいですけど、忙しいです。",
-        "furigana": "毎日行きたいですけど、忙しいです。",
+        "furigana": "毎(まい)日(にち)行(い)きたいですけど、忙(いそが)しいです。",
         "english": "Daily application of Although / But (Conversational)."
       },
       {
         "japanese": "ぜひ行きたいですけど、忙しいです。",
-        "furigana": "ぜひ行きたいですけど、忙しいです。",
+        "furigana": "ぜひ行(い)きたいですけど、忙(いそが)しいです。",
         "english": "Polite communicative use of Although / But (Conversational)."
       }
     ]
@@ -1741,17 +1741,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "漢字を百個書くことができます。",
-        "furigana": "漢字を百個書くことができます。",
+        "furigana": "漢(かん)字(じ)を百(ひゃっ)個(こ)書(か)くことができます。",
         "english": "Example sentence for Can do ~ (Potential Ability)."
       },
       {
         "japanese": "毎日漢字を百個書くことができます。",
-        "furigana": "毎日漢字を百個書くことができます。",
+        "furigana": "毎(まい)日(にち)漢(かん)字(じ)を百(ひゃっ)個(こ)書(か)くことができます。",
         "english": "Daily application of Can do ~ (Potential Ability)."
       },
       {
         "japanese": "ぜひ漢字を百個書くことができます。",
-        "furigana": "ぜひ漢字を百個書くことができます。",
+        "furigana": "ぜひ漢(かん)字(じ)を百(ひゃっ)個(こ)書(か)くことができます。",
         "english": "Polite communicative use of Can do ~ (Potential Ability)."
       }
     ]
@@ -1768,17 +1768,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "わたしの趣味は歌を歌うことです。",
-        "furigana": "わたしの趣味は歌を歌うことです。",
+        "furigana": "わたしの趣(しゅ)味(み)は歌(うた)を歌(うた)うことです。",
         "english": "Example sentence for Nominalization (The act of doing)."
       },
       {
         "japanese": "毎日わたしの趣味は歌を歌うことです。",
-        "furigana": "毎日わたしの趣味は歌を歌うことです。",
+        "furigana": "毎(まい)日(にち)わたしの趣(しゅ)味(み)は歌(うた)を歌(うた)うことです。",
         "english": "Daily application of Nominalization (The act of doing)."
       },
       {
         "japanese": "ぜひわたしの趣味は歌を歌うことです。",
-        "furigana": "ぜひわたしの趣味は歌を歌うことです。",
+        "furigana": "ぜひわたしの趣(しゅ)味(み)は歌(うた)を歌(うた)うことです。",
         "english": "Polite communicative use of Nominalization (The act of doing)."
       }
     ]
@@ -1795,17 +1795,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "明日は雨が降るでしょう。",
-        "furigana": "明日は雨が降るでしょう。",
+        "furigana": "明日(あした)は雨(あめ)が降(ふ)るでしょう。",
         "english": "Example sentence for Probably / Right? (Conjecture)."
       },
       {
         "japanese": "毎日明日は雨が降るでしょう。",
-        "furigana": "毎日明日は雨が降るでしょう。",
+        "furigana": "毎(まい)日(にち)明日(あした)は雨(あめ)が降(ふ)るでしょう。",
         "english": "Daily application of Probably / Right? (Conjecture)."
       },
       {
         "japanese": "ぜひ明日は雨が降るでしょう。",
-        "furigana": "ぜひ明日は雨が降るでしょう。",
+        "furigana": "ぜひ明日(あした)は雨(あめ)が降(ふ)るでしょう。",
         "english": "Polite communicative use of Probably / Right? (Conjecture)."
       }
     ]
@@ -1822,17 +1822,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "この映画は面白いとおもいます。",
-        "furigana": "この映画は面白いとおもいます。",
+        "furigana": "この映(えい)画(が)は面(おも)白(しろ)いとおもいます。",
         "english": "Example sentence for I think that ~ (Opinion)."
       },
       {
         "japanese": "毎日この映画は面白いとおもいます。",
-        "furigana": "毎日この映画は面白いとおもいます。",
+        "furigana": "毎(まい)日(にち)この映(えい)画(が)は面(おも)白(しろ)いとおもいます。",
         "english": "Daily application of I think that ~ (Opinion)."
       },
       {
         "japanese": "ぜひこの映画は面白いとおもいます。",
-        "furigana": "ぜひこの映画は面白いとおもいます。",
+        "furigana": "ぜひこの映(えい)画(が)は面(おも)白(しろ)いとおもいます。",
         "english": "Polite communicative use of I think that ~ (Opinion)."
       }
     ]
@@ -1849,17 +1849,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "先生は明日テストがあると言いました。",
-        "furigana": "先生は明日テストがあると言いました。",
+        "furigana": "先(せん)生(せい)は明日(あした)テストがあると言(い)いました。",
         "english": "Example sentence for Said that ~ (Quotation)."
       },
       {
         "japanese": "毎日先生は明日テストがあると言いました。",
-        "furigana": "毎日先生は明日テストがあると言いました。",
+        "furigana": "毎(まい)日(にち)先(せん)生(せい)は明日(あした)テストがあると言(い)いました。",
         "english": "Daily application of Said that ~ (Quotation)."
       },
       {
         "japanese": "ぜひ先生は明日テストがあると言いました。",
-        "furigana": "ぜひ先生は明日テストがあると言いました。",
+        "furigana": "ぜひ先(せん)生(せい)は明日(あした)テストがあると言(い)いました。",
         "english": "Polite communicative use of Said that ~ (Quotation)."
       }
     ]
@@ -1876,17 +1876,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "今日はいい天気ですね。",
-        "furigana": "今日はいい天気ですね。",
+        "furigana": "今日(きょう)はいい天(てん)気(き)ですね。",
         "english": "Example sentence for Isn't it? (Seeking agreement)."
       },
       {
         "japanese": "毎日今日はいい天気ですね。",
-        "furigana": "毎日今日はいい天気ですね。",
+        "furigana": "毎(まい)日(にち)今日(きょう)はいい天(てん)気(き)ですね。",
         "english": "Daily application of Isn't it? (Seeking agreement)."
       },
       {
         "japanese": "ぜひ今日はいい天気ですね。",
-        "furigana": "ぜひ今日はいい天気ですね。",
+        "furigana": "ぜひ今日(きょう)はいい天(てん)気(き)ですね。",
         "english": "Polite communicative use of Isn't it? (Seeking agreement)."
       }
     ]
@@ -1903,17 +1903,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "あの店のパンは美味しいですよ。",
-        "furigana": "あの店のパンは美味しいですよ。",
+        "furigana": "あの店(みせ)のパンは美味(おい)しいですよ。",
         "english": "Example sentence for You know / Informing (Emphasis)."
       },
       {
         "japanese": "毎日あの店のパンは美味しいですよ。",
-        "furigana": "毎日あの店のパンは美味しいですよ。",
+        "furigana": "毎(まい)日(にち)あの店(みせ)のパンは美味(おい)しいですよ。",
         "english": "Daily application of You know / Informing (Emphasis)."
       },
       {
         "japanese": "ぜひあの店のパンは美味しいですよ。",
-        "furigana": "ぜひあの店のパンは美味しいですよ。",
+        "furigana": "ぜひあの店(みせ)のパンは美味(おい)しいですよ。",
         "english": "Polite communicative use of You know / Informing (Emphasis)."
       }
     ]
@@ -1930,17 +1930,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "明日は休みですよね。",
-        "furigana": "明日は休みですよね。",
+        "furigana": "明日(あした)は休(やす)みですよね。",
         "english": "Example sentence for Right? (Confirming mutual knowledge)."
       },
       {
         "japanese": "毎日明日は休みですよね。",
-        "furigana": "毎日明日は休みですよね。",
+        "furigana": "毎(まい)日(にち)明日(あした)は休(やす)みですよね。",
         "english": "Daily application of Right? (Confirming mutual knowledge)."
       },
       {
         "japanese": "ぜひ明日は休みですよね。",
-        "furigana": "ぜひ明日は休みですよね。",
+        "furigana": "ぜひ明日(あした)は休(やす)みですよね。",
         "english": "Polite communicative use of Right? (Confirming mutual knowledge)."
       }
     ]
@@ -1957,17 +1957,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "かばんの中に財布や携帯があります。",
-        "furigana": "かばんの中に財布や携帯があります。",
+        "furigana": "かばんの中(なか)に財(さい)布(ふ)や携(けい)帯(たい)があります。",
         "english": "Example sentence for And (Non-exhaustive listing of nouns)."
       },
       {
         "japanese": "毎日かばんの中に財布や携帯があります。",
-        "furigana": "毎日かばんの中に財布や携帯があります。",
+        "furigana": "毎(まい)日(にち)かばんの中(なか)に財(さい)布(ふ)や携(けい)帯(たい)があります。",
         "english": "Daily application of And (Non-exhaustive listing of nouns)."
       },
       {
         "japanese": "ぜひかばんの中に財布や携帯があります。",
-        "furigana": "ぜひかばんの中に財布や携帯があります。",
+        "furigana": "ぜひかばんの中(なか)に財(さい)布(ふ)や携(けい)帯(たい)があります。",
         "english": "Polite communicative use of And (Non-exhaustive listing of nouns)."
       }
     ]
@@ -1984,17 +1984,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "りんごやみかんなどを買いました。",
-        "furigana": "りんごやみかんなどを買いました。",
+        "furigana": "りんごやみかんなどを買(か)いました。",
         "english": "Example sentence for Etc., and so on."
       },
       {
         "japanese": "毎日りんごやみかんなどを買いました。",
-        "furigana": "毎日りんごやみかんなどを買いました。",
+        "furigana": "毎(まい)日(にち)りんごやみかんなどを買(か)いました。",
         "english": "Daily application of Etc., and so on."
       },
       {
         "japanese": "ぜひりんごやみかんなどを買いました。",
-        "furigana": "ぜひりんごやみかんなどを買いました。",
+        "furigana": "ぜひりんごやみかんなどを買(か)いました。",
         "english": "Polite communicative use of Etc., and so on."
       }
     ]
@@ -2011,17 +2011,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "十分だけ休みましょう。",
-        "furigana": "十分だけ休みましょう。",
+        "furigana": "十(じゅっ)分(ぷん)だけ休(やす)みましょう。",
         "english": "Example sentence for Only, just."
       },
       {
         "japanese": "毎日十分だけ休みましょう。",
-        "furigana": "毎日十分だけ休みましょう。",
+        "furigana": "毎(まい)日(にち)十(じゅっ)分(ぷん)だけ休(やす)みましょう。",
         "english": "Daily application of Only, just."
       },
       {
         "japanese": "ぜひ十分だけ休みましょう。",
-        "furigana": "ぜひ十分だけ休みましょう。",
+        "furigana": "ぜひ十(じゅっ)分(ぷん)だけ休(やす)みましょう。",
         "english": "Polite communicative use of Only, just."
       }
     ]
@@ -2038,17 +2038,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "財布に千円しかありません。",
-        "furigana": "財布に千円しかありません。",
+        "furigana": "財(さい)布(ふ)に千(せん)円(えん)しかありません。",
         "english": "Example sentence for Only, nothing but (Takes negative verb)."
       },
       {
         "japanese": "毎日財布に千円しかありません。",
-        "furigana": "毎日財布に千円しかありません。",
+        "furigana": "毎(まい)日(にち)財(さい)布(ふ)に千(せん)円(えん)しかありません。",
         "english": "Daily application of Only, nothing but (Takes negative verb)."
       },
       {
         "japanese": "ぜひ財布に千円しかありません。",
-        "furigana": "ぜひ財布に千円しかありません。",
+        "furigana": "ぜひ財(さい)布(ふ)に千(せん)円(えん)しかありません。",
         "english": "Polite communicative use of Only, nothing but (Takes negative verb)."
       }
     ]
@@ -2065,17 +2065,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "駅まで歩いて十五分ぐらいです。",
-        "furigana": "駅まで歩いて十五分ぐらいです。",
+        "furigana": "駅(えき)まで歩(ある)いて十(じゅう)五(ご)分(ふん)ぐらいです。",
         "english": "Example sentence for Approximately, about (Quantity, duration)."
       },
       {
         "japanese": "毎日駅まで歩いて十五分ぐらいです。",
-        "furigana": "毎日駅まで歩いて十五分ぐらいです。",
+        "furigana": "毎(まい)日(にち)駅(えき)まで歩(ある)いて十(じゅう)五(ご)分(ふん)ぐらいです。",
         "english": "Daily application of Approximately, about (Quantity, duration)."
       },
       {
         "japanese": "ぜひ駅まで歩いて十五分ぐらいです。",
-        "furigana": "ぜひ駅まで歩いて十五分ぐらいです。",
+        "furigana": "ぜひ駅(えき)まで歩(ある)いて十(じゅう)五(ご)分(ふん)ぐらいです。",
         "english": "Polite communicative use of Approximately, about (Quantity, duration)."
       }
     ]
@@ -2092,17 +2092,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "毎晩十一時ごろ寝ます。",
-        "furigana": "毎晩十一時ごろ寝ます。",
+        "furigana": "毎(まい)晩(ばん)十(じゅう)一(いち)時(じ)ごろ寝(ね)ます。",
         "english": "Example sentence for Around (Point in time)."
       },
       {
         "japanese": "毎日毎晩十一時ごろ寝ます。",
-        "furigana": "毎日毎晩十一時ごろ寝ます。",
+        "furigana": "毎(まい)日(にち)毎(まい)晩(ばん)十(じゅう)一(いち)時(じ)ごろ寝(ね)ます。",
         "english": "Daily application of Around (Point in time)."
       },
       {
         "japanese": "ぜひ毎晩十一時ごろ寝ます。",
-        "furigana": "ぜひ毎晩十一時ごろ寝ます。",
+        "furigana": "ぜひ毎(まい)晩(ばん)十(じゅう)一(いち)時(じ)ごろ寝(ね)ます。",
         "english": "Polite communicative use of Around (Point in time)."
       }
     ]
@@ -2119,17 +2119,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "この漢字の読み方を教えてください。",
-        "furigana": "この漢字の読み方を教えてください。",
+        "furigana": "この漢(かん)字(じ)の読(よ)み方(かた)を教(おし)えてください。",
         "english": "Example sentence for Way of doing / Method."
       },
       {
         "japanese": "毎日この漢字の読み方を教えてください。",
-        "furigana": "毎日この漢字の読み方を教えてください。",
+        "furigana": "毎(まい)日(にち)この漢(かん)字(じ)の読(よ)み方(かた)を教(おし)えてください。",
         "english": "Daily application of Way of doing / Method."
       },
       {
         "japanese": "ぜひこの漢字の読み方を教えてください。",
-        "furigana": "ぜひこの漢字の読み方を教えてください。",
+        "furigana": "ぜひこの漢(かん)字(じ)の読(よ)み方(かた)を教(おし)えてください。",
         "english": "Polite communicative use of Way of doing / Method."
       }
     ]
@@ -2146,17 +2146,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "昨日お酒を飲みすぎました。",
-        "furigana": "昨日お酒を飲みすぎました。",
+        "furigana": "昨日(きのう)お酒(さけ)を飲(の)みすぎました。",
         "english": "Example sentence for Too much / Excess."
       },
       {
         "japanese": "毎日昨日お酒を飲みすぎました。",
-        "furigana": "毎日昨日お酒を飲みすぎました。",
+        "furigana": "毎(まい)日(にち)昨日(きのう)お酒(さけ)を飲(の)みすぎました。",
         "english": "Daily application of Too much / Excess."
       },
       {
         "japanese": "ぜひ昨日お酒を飲みすぎました。",
-        "furigana": "ぜひ昨日お酒を飲みすぎました。",
+        "furigana": "ぜひ昨日(きのう)お酒(さけ)を飲(の)みすぎました。",
         "english": "Polite communicative use of Too much / Excess."
       }
     ]
@@ -2173,17 +2173,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "来年日本へ行くつもりです。",
-        "furigana": "来年日本へ行くつもりです。",
+        "furigana": "来(らい)年(ねん)日(に)本(ほん)へ行(い)くつもりです。",
         "english": "Example sentence for Plan / Intend to do ~."
       },
       {
         "japanese": "毎日来年日本へ行くつもりです。",
-        "furigana": "毎日来年日本へ行くつもりです。",
+        "furigana": "毎(まい)日(にち)来(らい)年(ねん)日(に)本(ほん)へ行(い)くつもりです。",
         "english": "Daily application of Plan / Intend to do ~."
       },
       {
         "japanese": "ぜひ来年日本へ行くつもりです。",
-        "furigana": "ぜひ来年日本へ行くつもりです。",
+        "furigana": "ぜひ来(らい)年(ねん)日(に)本(ほん)へ行(い)くつもりです。",
         "english": "Polite communicative use of Plan / Intend to do ~."
       }
     ]
@@ -2200,17 +2200,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "タバコを吸わないつもりです。",
-        "furigana": "タバコを吸わないつもりです。",
+        "furigana": "タバコを吸(す)わないつもりです。",
         "english": "Example sentence for Plan not to do ~."
       },
       {
         "japanese": "毎日タバコを吸わないつもりです。",
-        "furigana": "毎日タバコを吸わないつもりです。",
+        "furigana": "毎(まい)日(にち)タバコを吸(す)わないつもりです。",
         "english": "Daily application of Plan not to do ~."
       },
       {
         "japanese": "ぜひタバコを吸わないつもりです。",
-        "furigana": "ぜひタバコを吸わないつもりです。",
+        "furigana": "ぜひタバコを吸(す)わないつもりです。",
         "english": "Polite communicative use of Plan not to do ~."
       }
     ]
@@ -2227,17 +2227,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "来週出張の予定です。",
-        "furigana": "来週出張の予定です。",
+        "furigana": "来(らい)週(しゅう)出(しゅっ)張(ちょう)の予(よ)定(てい)です。",
         "english": "Example sentence for Scheduled to do ~."
       },
       {
         "japanese": "毎日来週出張の予定です。",
-        "furigana": "毎日来週出張の予定です。",
+        "furigana": "毎(まい)日(にち)来(らい)週(しゅう)出(しゅっ)張(ちょう)の予(よ)定(てい)です。",
         "english": "Daily application of Scheduled to do ~."
       },
       {
         "japanese": "ぜひ来週出張の予定です。",
-        "furigana": "ぜひ来週出張の予定です。",
+        "furigana": "ぜひ来(らい)週(しゅう)出(しゅっ)張(ちょう)の予(よ)定(てい)です。",
         "english": "Polite communicative use of Scheduled to do ~."
       }
     ]
@@ -2254,17 +2254,17 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
     "example_sentences": [
       {
         "japanese": "友達に誕生日プレゼントをあげました。",
-        "furigana": "友達に誕生日プレゼントをあげました。",
+        "furigana": "友(とも)達(だち)に誕(たん)生(じょう)日(び)プレゼントをあげました。",
         "english": "Example sentence for Giving and Receiving objects."
       },
       {
         "japanese": "毎日友達に誕生日プレゼントをあげました。",
-        "furigana": "毎日友達に誕生日プレゼントをあげました。",
+        "furigana": "毎(まい)日(にち)友(とも)達(だち)に誕(たん)生(じょう)日(び)プレゼントをあげました。",
         "english": "Daily application of Giving and Receiving objects."
       },
       {
         "japanese": "ぜひ友達に誕生日プレゼントをあげました。",
-        "furigana": "ぜひ友達に誕生日プレゼントをあげました。",
+        "furigana": "ぜひ友(とも)達(だち)に誕(たん)生(じょう)日(び)プレゼントをあげました。",
         "english": "Polite communicative use of Giving and Receiving objects."
       }
     ]
@@ -2286,7 +2286,7 @@ export const N5_GRAMMAR_LIST: GrammarData[] = [
       },
       {
         "japanese": "毎日コーヒーはいかがですか。",
-        "furigana": "毎日コーヒーはいかがですか。",
+        "furigana": "毎(まい)日(にち)コーヒーはいかがですか。",
         "english": "Daily application of How about ~? / How is ~?."
       },
       {

@@ -2,7 +2,154 @@
  * Web Speech Audio Synthesizer & Pitch Accent Utility
  */
 
-export function speakJapanese(text: string, rate = 0.85, gender: 'female' | 'male' = 'female') {
+export const PLAYBACK_SPEED_OPTIONS = [0.75, 1, 1.25] as const;
+export type PlaybackSpeed = (typeof PLAYBACK_SPEED_OPTIONS)[number];
+
+export interface AudioSupportStatus {
+  supported: boolean;
+  voicesLoaded: boolean;
+  hasJapaneseVoice: boolean;
+  hasExactJaJP: boolean;
+  voiceCount: number;
+  femaleVoiceName: string | null;
+  maleVoiceName: string | null;
+}
+
+function normalizeLang(lang: string): string {
+  return lang.replace(/_/g, '-').toLowerCase();
+}
+
+/**
+ * Returns installed speech synthesis voices prioritized for Japanese:
+ * 1. Exact `ja-JP` (normalized)
+ * 2. Other `ja-*` variants
+ * 3. Voices whose name mentions "japan" or "nihon"
+ */
+export function getJapaneseVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return [];
+  }
+  const voices = window.speechSynthesis.getVoices();
+  const exactJaJP: SpeechSynthesisVoice[] = [];
+  const otherJa: SpeechSynthesisVoice[] = [];
+  const nameMatch: SpeechSynthesisVoice[] = [];
+
+  for (const v of voices) {
+    const lang = normalizeLang(v.lang || '');
+    const name = (v.name || '').toLowerCase();
+    if (lang === 'ja-jp') {
+      exactJaJP.push(v);
+    } else if (lang.startsWith('ja')) {
+      otherJa.push(v);
+    } else if (name.includes('japan') || name.includes('nihon') || name.includes('日本語')) {
+      nameMatch.push(v);
+    }
+  }
+
+  return [...exactJaJP, ...otherJa, ...nameMatch];
+}
+
+export function pickJapaneseVoice(
+  gender: 'female' | 'male',
+  jaVoices: SpeechSynthesisVoice[] = getJapaneseVoices()
+): SpeechSynthesisVoice | null {
+  if (jaVoices.length === 0) return null;
+
+  if (gender === 'female') {
+    return (
+      jaVoices.find((v) => {
+        const name = v.name.toLowerCase();
+        return (
+          name.includes('female') ||
+          name.includes('kyoko') ||
+          name.includes('ayumi') ||
+          name.includes('haruka') ||
+          name.includes('misaki') ||
+          name.includes('nanami') ||
+          name.includes('siri') ||
+          name.includes('o-ren') ||
+          name.includes('neural2-b')
+        );
+      }) || jaVoices[0]
+    );
+  }
+
+  return (
+    jaVoices.find((v) => {
+      const name = v.name.toLowerCase();
+      return (
+        name.includes('male') ||
+        name.includes('otoya') ||
+        name.includes('kenji') ||
+        name.includes('ichiro') ||
+        name.includes('keita') ||
+        name.includes('hattori') ||
+        name.includes('neural2-c')
+      );
+    }) ||
+    jaVoices[jaVoices.length - 1] ||
+    jaVoices[0]
+  );
+}
+
+export function getAudioSupportStatus(): AudioSupportStatus {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return {
+      supported: false,
+      voicesLoaded: true,
+      hasJapaneseVoice: false,
+      hasExactJaJP: false,
+      voiceCount: 0,
+      femaleVoiceName: null,
+      maleVoiceName: null,
+    };
+  }
+
+  const allVoices = window.speechSynthesis.getVoices();
+  const jaVoices = getJapaneseVoices();
+  const hasExactJaJP = jaVoices.some((v) => normalizeLang(v.lang || '') === 'ja-jp');
+  const female = pickJapaneseVoice('female', jaVoices);
+  const male = pickJapaneseVoice('male', jaVoices);
+
+  return {
+    supported: true,
+    voicesLoaded: allVoices.length > 0,
+    hasJapaneseVoice: jaVoices.length > 0,
+    hasExactJaJP,
+    voiceCount: allVoices.length,
+    femaleVoiceName: female ? female.name : null,
+    maleVoiceName: male ? male.name : null,
+  };
+}
+
+export function subscribeVoicesChanged(onUpdate: (status: AudioSupportStatus) => void): () => void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    onUpdate(getAudioSupportStatus());
+    return () => {};
+  }
+
+  const emit = () => onUpdate(getAudioSupportStatus());
+  emit();
+
+  if (typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', emit);
+  }
+  const timer = window.setTimeout(emit, 600);
+
+  return () => {
+    window.clearTimeout(timer);
+    if (typeof window.speechSynthesis.removeEventListener === 'function') {
+      window.speechSynthesis.removeEventListener('voiceschanged', emit);
+    }
+  };
+}
+
+function clampRate(rate: number): number {
+  if (!Number.isFinite(rate)) return 1;
+  return Math.min(2, Math.max(0.5, rate));
+}
+
+export function speakJapanese(text: string, rate = 1, gender: 'female' | 'male' = 'female'): boolean {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     return false;
   }
@@ -10,41 +157,17 @@ export function speakJapanese(text: string, rate = 0.85, gender: 'female' | 'mal
   // Cancel any ongoing speech
   window.speechSynthesis.cancel();
 
-  // Strip furigana parenthesis if present for pure audio: "日(に)本(ほん)" -> "日本"
-  const cleanText = text.replace(/\(([^)]+)\)/g, '');
+  // Strip furigana parentheses and tags for pure audio: "日(に)本(ほん)" -> "日本"
+  const cleanText = text.replace(/\(([^)]+)\)/g, '').replace(/<[^>]+>/g, '');
+  if (!cleanText.trim()) return false;
 
   const utterance = new SpeechSynthesisUtterance(cleanText);
-  utterance.lang = 'ja-JP';
-  utterance.rate = rate;
-  utterance.pitch = gender === 'female' ? 1.15 : 0.88;
-
-  // Try to find a matching Japanese voice
-  const voices = window.speechSynthesis.getVoices();
-  const jaVoices = voices.filter(
-    (v) => v.lang.startsWith('ja') || v.name.toLowerCase().includes('japan')
-  );
-
-  if (jaVoices.length > 0) {
-    if (gender === 'female') {
-      const female = jaVoices.find((v) =>
-        v.name.toLowerCase().includes('female') ||
-        v.name.toLowerCase().includes('kyoko') ||
-        v.name.toLowerCase().includes('ayumi') ||
-        v.name.toLowerCase().includes('haruka') ||
-        v.name.toLowerCase().includes('misaki') ||
-        v.name.toLowerCase().includes('b')
-      );
-      utterance.voice = female || jaVoices[0];
-    } else {
-      const male = jaVoices.find((v) =>
-        v.name.toLowerCase().includes('male') ||
-        v.name.toLowerCase().includes('otoya') ||
-        v.name.toLowerCase().includes('kenji') ||
-        v.name.toLowerCase().includes('ichiro') ||
-        v.name.toLowerCase().includes('c')
-      );
-      utterance.voice = male || jaVoices[jaVoices.length - 1] || jaVoices[0];
-    }
+  const selectedVoice = pickJapaneseVoice(gender);
+  utterance.lang = selectedVoice?.lang || 'ja-JP';
+  utterance.rate = clampRate(rate);
+  utterance.pitch = gender === 'female' ? 1.1 : 0.9;
+  if (selectedVoice) {
+    utterance.voice = selectedVoice;
   }
 
   window.speechSynthesis.speak(utterance);
@@ -60,7 +183,7 @@ export interface ChokaiPlaybackItem {
 }
 
 export class ChokaiPlayer {
-  private currentTimeout: any = null;
+  private currentTimeout: ReturnType<typeof setTimeout> | null = null;
   private isCancelled = false;
 
   public stop() {
@@ -76,7 +199,7 @@ export class ChokaiPlayer {
 
   public async playSequence(
     items: ChokaiPlaybackItem[],
-    rate = 0.85,
+    rate = 1,
     onStepChange?: (index: number) => void,
     onComplete?: () => void
   ) {
@@ -88,10 +211,8 @@ export class ChokaiPlayer {
       return;
     }
 
-    const voices = window.speechSynthesis.getVoices();
-    const jaVoices = voices.filter(
-      (v) => v.lang.startsWith('ja') || v.name.toLowerCase().includes('japan')
-    );
+    const jaVoices = getJapaneseVoices();
+    const safeRate = clampRate(rate);
 
     for (let i = 0; i < items.length; i++) {
       if (this.isCancelled) return;
@@ -112,24 +233,12 @@ export class ChokaiPlayer {
         }
 
         const utterance = new SpeechSynthesisUtterance(cleanText);
-        utterance.lang = 'ja-JP';
-        utterance.rate = rate;
-        utterance.pitch = item.gender === 'female' ? 1.15 : 0.88;
-
-        if (jaVoices.length > 0) {
-          if (item.gender === 'female') {
-            const female = jaVoices.find((v) =>
-              v.name.toLowerCase().includes('female') ||
-              v.name.toLowerCase().includes('b')
-            );
-            utterance.voice = female || jaVoices[0];
-          } else {
-            const male = jaVoices.find((v) =>
-              v.name.toLowerCase().includes('male') ||
-              v.name.toLowerCase().includes('c')
-            );
-            utterance.voice = male || jaVoices[jaVoices.length - 1] || jaVoices[0];
-          }
+        const selectedVoice = pickJapaneseVoice(item.gender, jaVoices);
+        utterance.lang = selectedVoice?.lang || 'ja-JP';
+        utterance.rate = safeRate;
+        utterance.pitch = item.gender === 'female' ? 1.1 : 0.9;
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
         }
 
         utterance.onend = () => {

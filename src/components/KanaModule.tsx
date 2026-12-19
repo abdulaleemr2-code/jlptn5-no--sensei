@@ -677,7 +677,11 @@ export const KanaModule: React.FC = () => {
               </span>
               <button
                 onClick={(e) => handlePlayAudio(currentFlashcard, e)}
-                className="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:text-rose-500 transition-colors"
+                className={`p-2 rounded-xl hover:text-rose-500 transition-colors ${
+                  theme.id === 'indigo'
+                    ? 'bg-[#1E305C] text-slate-200'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300'
+                }`}
                 title="Hear audio"
               >
                 <Volume2 className="w-5 h-5 text-rose-500" />
@@ -707,7 +711,11 @@ export const KanaModule: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-stone-100/70 dark:bg-stone-800/70 text-left border border-stone-200/60 dark:border-stone-700/60">
+                <div className={`p-3.5 rounded-2xl text-left border ${
+                  theme.id === 'indigo'
+                    ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                    : 'bg-stone-100/70 dark:bg-stone-800/70 border-stone-200/60 dark:border-stone-700/60'
+                }`}>
                   <div className="flex items-center gap-1.5 text-xs font-bold text-amber-500 mb-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     Memory Mnemonic:
@@ -1038,7 +1046,11 @@ export const KanaModule: React.FC = () => {
 
               <button
                 onClick={() => setSelectedChar(null)}
-                className="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-500 hover:text-stone-900 dark:hover:text-white"
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                  theme.id === 'indigo'
+                    ? 'bg-[#1E305C] text-slate-300 hover:text-white'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-500 hover:text-stone-900 dark:hover:text-white'
+                }`}
               >
                 ✕
               </button>
@@ -1083,12 +1095,20 @@ export const KanaModule: React.FC = () => {
 
             {/* Mnemonics */}
             <div className="mt-4 space-y-2.5">
-              <div className="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700/60 text-xs">
+              <div className={`p-3 rounded-2xl border text-xs ${
+                theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                  : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200/60 dark:border-stone-700/60'
+              }`}>
                 <span className="font-bold text-stone-400 block mb-0.5">Hiragana Mnemonic:</span>
                 <p className="text-stone-700 dark:text-stone-300">{selectedChar.mnemonic.hiragana}</p>
               </div>
 
-              <div className="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700/60 text-xs">
+              <div className={`p-3 rounded-2xl border text-xs ${
+                theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                  : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200/60 dark:border-stone-700/60'
+              }`}>
                 <span className="font-bold text-stone-400 block mb-0.5">Katakana Mnemonic:</span>
                 <p className="text-stone-700 dark:text-stone-300">{selectedChar.mnemonic.katakana}</p>
               </div>

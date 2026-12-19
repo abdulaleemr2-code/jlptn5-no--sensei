@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 
 export const GrammarModule: React.FC = () => {
-  const { user, toggleGrammarCompleted } = useAuth();
+  const { user, toggleGrammarCompleted, queueMissedItem, reviewSrsItem } = useAuth();
   const { furiganaMode, setFuriganaMode } = useFurigana();
   const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
   const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
@@ -87,6 +87,17 @@ export const GrammarModule: React.FC = () => {
       ...prev,
       [drillIndex]: optionIdx,
     }));
+    const currentQ = drillQuestions[drillIndex];
+    const gId = currentQ?.relatedItemId;
+    if (gId) {
+      if (optionIdx === currentQ.correctOptionIndex) {
+        if (user.progress_tracker.srsQueue?.[`grammar:${gId}`]) {
+          reviewSrsItem('grammar', gId, 4);
+        }
+      } else {
+        queueMissedItem(gId, 'grammar');
+      }
+    }
     updateSessionProgress(drillIndex + 1, 0);
   };
 

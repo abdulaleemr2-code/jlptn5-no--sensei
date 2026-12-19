@@ -44,11 +44,7 @@ export const ExitGuardModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div
-        className={`w-full max-w-lg rounded-3xl p-6 sm:p-7 border shadow-2xl transition-all scale-100 ${
-          theme.isDark
-            ? 'bg-stone-900 border-stone-800 text-stone-100'
-            : 'bg-white border-stone-200 text-stone-900'
-        }`}
+        className={`w-full max-w-lg rounded-3xl p-6 sm:p-7 border shadow-2xl transition-all scale-100 ${theme.cardClass} ${theme.borderClass} ${theme.textPrimary}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="exit-modal-title"
@@ -98,7 +94,11 @@ export const ExitGuardModal: React.FC = () => {
         </p>
 
         {/* Active Session Freeze Telemetry Card */}
-        <div className="mt-4 p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/60 flex items-center justify-between text-xs font-medium">
+        <div className={`mt-4 p-3.5 rounded-2xl border flex items-center justify-between text-xs font-medium ${
+          theme.id === 'indigo'
+            ? 'bg-[#0B1329]/70 border-[#1E305C]'
+            : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200 dark:border-stone-700/60'
+        }`}>
           <div className="flex items-center gap-2 text-stone-600 dark:text-stone-300">
             <Clock className="w-3.5 h-3.5 text-stone-400" />
             <span>Time Elapsed: <strong className="font-mono text-stone-900 dark:text-stone-100">{formatElapsed(activeSession.elapsed_seconds)}</strong></span>
@@ -118,7 +118,11 @@ export const ExitGuardModal: React.FC = () => {
                   key={act.action_code}
                   type="button"
                   onClick={() => handleActionClick('RESUME')}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition-all flex items-center justify-center gap-1.5"
+                  className={`w-full sm:w-auto px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${
+                    theme.id === 'indigo'
+                      ? 'bg-[#1E305C] hover:bg-[#283E73] text-slate-100'
+                      : 'bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200'
+                  }`}
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>{act.label}</span>

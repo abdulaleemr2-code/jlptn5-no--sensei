@@ -149,7 +149,11 @@ export const SessionGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
     setActiveSession(session);
     // Push dummy history entry so browser Back triggers popstate before leaving
     try {
-      window.history.pushState({ sessionGuard: true, sessionId: session.session_id }, document.title);
+      window.history.pushState(
+        { ...(window.history.state || {}), sessionGuard: true, sessionId: session.session_id },
+        document.title,
+        window.location.hash || undefined
+      );
     } catch {
       // ignore
     }
@@ -317,7 +321,11 @@ export const SessionGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
       if (activeSessionRef.current) {
         // Prevent immediate navigation by pushing state back
         try {
-          window.history.pushState({ sessionGuard: true }, document.title);
+          window.history.pushState(
+            { sessionGuard: true },
+            document.title,
+            window.location.hash || undefined
+          );
         } catch {
           // ignore
         }

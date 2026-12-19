@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme, THEMES, ThemeId } from '../context/ThemeContext';
 import { ActiveTab } from './Header';
 import { LearningActivityChart } from './LearningActivityChart';
-import { N5_KANJI_LIST } from '../data/kanjiList';
-import { N5_VOCAB_LIST } from '../data/vocabList';
-import { N5_GRAMMAR_LIST } from '../data/grammarList';
-import { N5_DOKKAI_LIST } from '../data/dokkaiList';
-import { N5_LISTENING_LIST } from '../data/listeningList';
+import { CURRICULUM_INDEX } from '../data/curriculumIndex';
+import { KanjiData, VocabData } from '../types';
+import { getDueSrsItems } from '../utils/srs';
+
+const SrsReviewModal = lazy(() =>
+  import('./SrsReviewModal').then((m) => ({ default: m.SrsReviewModal }))
+);
 import {
   Flame,
   BookOpen,
@@ -37,25 +39,25 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
   const { user } = useAuth();
   const { themeId, theme, setThemeId } = useTheme();
 
-  // Progress calculations
+  // Progress calculations (uses lightweight index totals so full datasets stay code-split)
   const masteredKanjiCount = user.progress_tracker.mastered_kanji.length;
-  const kanjiTotal = N5_KANJI_LIST.length;
+  const kanjiTotal = CURRICULUM_INDEX.totals.kanji.items;
   const kanjiPct = Math.round((masteredKanjiCount / kanjiTotal) * 100);
 
   const masteredVocabCount = user.progress_tracker.mastered_vocab.length;
-  const vocabTotal = N5_VOCAB_LIST.length;
+  const vocabTotal = CURRICULUM_INDEX.totals.vocabulary.items;
   const vocabPct = Math.round((masteredVocabCount / vocabTotal) * 100);
 
   const completedGrammarCount = user.progress_tracker.completed_grammar.length;
-  const grammarTotal = N5_GRAMMAR_LIST.length;
+  const grammarTotal = CURRICULUM_INDEX.totals.grammar.items;
   const grammarPct = Math.round((completedGrammarCount / grammarTotal) * 100);
 
   const dokkaiCompletedCount = Object.keys(user.progress_tracker.dokkai_scores).length;
-  const dokkaiTotal = N5_DOKKAI_LIST.length;
+  const dokkaiTotal = CURRICULUM_INDEX.totals.reading.items;
   const dokkaiPct = Math.round((dokkaiCompletedCount / dokkaiTotal) * 100);
 
   const listeningCompletedCount = Object.keys(user.progress_tracker.listening_scores || {}).length;
-  const listeningTotal = N5_LISTENING_LIST.length;
+  const listeningTotal = CURRICULUM_INDEX.totals.listening.items;
   const listeningPct = Math.round((listeningCompletedCount / listeningTotal) * 100);
 
   const overallMastery = Math.round(
@@ -67,11 +69,37 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
       100
   );
 
-  // Daily Kanji & Vocab of the Day (deterministic based on day of year)
+  // Daily Kanji & Vocab of the Day (lazy-loaded after initial shell paints)
   const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24));
-  const dailyKanji = N5_KANJI_LIST[dayOfYear % N5_KANJI_LIST.length];
-  const dailyVocab = N5_VOCAB_LIST[dayOfYear % N5_VOCAB_LIST.length];
+  const [dailyKanji, setDailyKanji] = useState<KanjiData | null>(null);
+  const [dailyVocab, setDailyVocab] = useState<VocabData | null>(null);
   const [isFlippedKanji, setIsFlippedKanji] = useState<boolean>(false);
+  const [isSrsModalOpen, setIsSrsModalOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([import('../data/kanjiList'), import('../data/vocabList')])
+      .then(([kanjiMod, vocabMod]) => {
+        if (cancelled) return;
+        const kList = kanjiMod.N5_KANJI_LIST;
+        const vList = vocabMod.N5_VOCAB_LIST;
+        setDailyKanji(kList[dayOfYear % kList.length]);
+        setDailyVocab(vList[dayOfYear % vList.length]);
+      })
+      .catch(() => {
+        // Leave null if chunk fails offline before cache warms
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [dayOfYear]);
+
+  const dueSrsItems = getDueSrsItems(user.progress_tracker.srsQueue);
+  const dueVocabCount = dueSrsItems.filter((i) => i.itemType === 'vocab').length;
+  const dueKanjiCount = dueSrsItems.filter((i) => i.itemType === 'kanji').length;
+  const dueGrammarCount = dueSrsItems.filter((i) => i.itemType === 'grammar').length;
+  const totalSrsCount = Object.keys(user.progress_tracker.srsQueue || {}).length;
+  const mockTestHistory = user.progress_tracker.mockTestHistory || [];
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-12 animate-fade-in">
@@ -234,6 +262,89 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
               <span>Listening (聴解 / Chōkai)</span>
             </div>
           </button>
+        </div>
+      </section>
+
+      {/* 1.5 DUE FOR REVIEW (SM-2 SRS QUEUE) & RECENT MOCK TEST SUMMARY */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div
+          className={`lg:col-span-7 p-5 sm:p-6 rounded-3xl border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-300 ${theme.cardClass} ${theme.borderClass}`}
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20">
+                SM-2 Review Queue
+              </span>
+              <span className={`text-xs font-mono ${theme.textSecondary}`}>
+                {totalSrsCount} tracked
+              </span>
+            </div>
+            <h2 className={`text-lg font-extrabold tracking-tight ${theme.textPrimary}`}>
+              {dueSrsItems.length > 0
+                ? `${dueSrsItems.length} ${dueSrsItems.length === 1 ? 'Item' : 'Items'} Due for Review`
+                : 'No Items Due Right Now'}
+            </h2>
+            <p className={`text-xs ${theme.textSecondary}`}>
+              {dueSrsItems.length > 0
+                ? `Vocab: ${dueVocabCount} • Kanji: ${dueKanjiCount} • Grammar: ${dueGrammarCount}`
+                : 'Missed Vocab, Kanji, and Grammar quiz items are queued here automatically.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsSrsModalOpen(true)}
+            disabled={dueSrsItems.length === 0}
+            className="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shrink-0 shadow-sm shadow-rose-600/20"
+          >
+            <Clock className="w-4 h-4" />
+            <span>{dueSrsItems.length > 0 ? `Review Now (${dueSrsItems.length})` : 'All Caught Up'}</span>
+          </button>
+        </div>
+
+        <div
+          className={`lg:col-span-5 p-5 sm:p-6 rounded-3xl border shadow-xs flex flex-col justify-between gap-3 transition-colors duration-300 ${theme.cardClass} ${theme.borderClass}`}
+        >
+          <div className="flex items-center justify-between">
+            <h3 className={`text-sm font-extrabold flex items-center gap-2 ${theme.textPrimary}`}>
+              <Award className="w-4 h-4 text-emerald-500" />
+              <span>Recent Mock Tests</span>
+            </h3>
+            <button
+              type="button"
+              onClick={() => onNavigate('mock_test')}
+              className="text-xs font-bold text-rose-600 hover:text-rose-700"
+            >
+              Take Test
+            </button>
+          </div>
+          {mockTestHistory.length === 0 ? (
+            <p className={`text-xs ${theme.textSecondary}`}>
+              Complete a quiz or full mock exam to persist your section breakdown and history here.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {mockTestHistory.slice(0, 2).map((attempt) => (
+                <div
+                  key={attempt.id}
+                  className={`px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs ${
+                    theme.isDark ? 'bg-stone-800/60 border-stone-700' : 'bg-stone-50 border-stone-200'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className={`font-bold truncate ${theme.textPrimary}`}>{attempt.modeTitle}</div>
+                    <div className={`text-[11px] font-mono ${theme.textSecondary}`}>
+                      {attempt.date} • {Math.floor(attempt.durationSeconds / 60)}m {attempt.durationSeconds % 60}s
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className={`font-extrabold font-mono ${attempt.passed ? 'text-emerald-600' : 'text-amber-600'}`}>
+                      {attempt.totalScore}/{attempt.totalQuestions} ({attempt.percentage}%)
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -509,7 +620,16 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
             </button>
           </div>
 
-          {!isFlippedKanji ? (
+          {!dailyKanji ? (
+            <div className="flex items-center gap-6 animate-pulse py-2">
+              <div className="w-24 h-24 rounded-2xl bg-rose-500/10 border border-rose-500/20 shrink-0" />
+              <div className="space-y-2 flex-1">
+                <div className="h-5 w-28 rounded bg-stone-500/20" />
+                <div className="h-3 w-40 rounded bg-stone-500/15" />
+                <div className="h-3 w-32 rounded bg-stone-500/15" />
+              </div>
+            </div>
+          ) : !isFlippedKanji ? (
             <div className="flex items-center gap-6">
               <div className="w-24 h-24 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-5xl font-serif font-extrabold text-stone-900 shadow-inner">
                 {dailyKanji.character}
@@ -565,37 +685,47 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
                 Vocabulary Word of the Day
               </h3>
             </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
-              {dailyVocab.part_of_speech}
-            </span>
+            {dailyVocab && (
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                {dailyVocab.part_of_speech}
+              </span>
+            )}
           </div>
 
-          <div className="space-y-3">
-            <div className="flex items-baseline gap-3">
-              <span className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-wide font-sans">
-                {dailyVocab.word}
-              </span>
-              <span className="text-sm font-semibold text-stone-500 font-mono">
-                【{dailyVocab.reading}】
-              </span>
-              <span className="text-xs px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200">
-                Pitch: {dailyVocab.pitch_accent}
-              </span>
+          {!dailyVocab ? (
+            <div className="space-y-3 animate-pulse py-2">
+              <div className="h-8 w-44 rounded bg-stone-500/20" />
+              <div className="h-4 w-32 rounded bg-stone-500/15" />
+              <div className="h-14 w-full rounded-xl bg-blue-500/10" />
             </div>
-
-            <div className="text-sm font-bold text-blue-700">
-              {dailyVocab.english_definition}
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-blue-50/50 border border-blue-100 text-xs space-y-1">
-              <div className="font-semibold text-stone-800">
-                {dailyVocab.example_sentence.japanese}
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-baseline gap-3">
+                <span className={`text-2xl sm:text-3xl font-extrabold tracking-wide font-sans ${theme.textPrimary}`}>
+                  {dailyVocab.word}
+                </span>
+                <span className={`text-sm font-semibold font-mono ${theme.textSecondary}`}>
+                  【{dailyVocab.reading}】
+                </span>
+                <span className="text-xs px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200">
+                  Pitch: {dailyVocab.pitch_accent}
+                </span>
               </div>
-              <div className="text-stone-500">
-                {dailyVocab.example_sentence.english}
+
+              <div className={`text-sm font-bold ${theme.isDark ? 'text-blue-300' : 'text-blue-700'}`}>
+                {dailyVocab.english_definition}
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-blue-50/50 border border-blue-100 text-xs space-y-1">
+                <div className="font-semibold text-stone-800">
+                  {dailyVocab.example_sentence.japanese}
+                </div>
+                <div className="text-stone-500">
+                  {dailyVocab.example_sentence.english}
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           <div className="mt-5 pt-4 border-t border-stone-100 flex justify-end">
             <button
@@ -745,6 +875,16 @@ export const HomeModule: React.FC<HomeModuleProps> = ({ onNavigate }) => {
           </button>
         </div>
       </section>
+
+      {isSrsModalOpen && (
+        <Suspense fallback={null}>
+          <SrsReviewModal
+            isOpen={isSrsModalOpen}
+            onClose={() => setIsSrsModalOpen(false)}
+            dueItems={dueSrsItems}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -2,7 +2,6 @@
   {
     "user_id": "usr_n5_8f3d1e9",
     "email": "learner@jlptn5.app",
-    "password": "password123",
     "name": "Kenji Tanaka",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -27,15 +26,14 @@
       }
     },
     "streak_count": 1,
-    "last_active_date": "2026-09-24",
+    "last_active_date": "2026-12-19",
     "auth_provider": "email",
-    "token": "tok_7mc8qnkw0y9mufiu2il",
-    "created_at": "2026-09-24T11:25:36.150Z"
+    "created_at": "2026-09-24T11:25:36.150Z",
+    "passwordHash": "scrypt$5ab05d6f85f6e77b4afe629cfaeb745a$ebc1780d7041bba141af7d03c64d3638d8b49d124541ff82263ef44e9b8bfe372ab4adb836ec0d8d7990811ca8f45def52556f72cc8299041a7dce608aad30eb"
   },
   {
     "user_id": "usr_n5_h6ln262",
     "email": "newstudent@tokyo.jp",
-    "password": "mypassword",
     "name": "Tokyo Student",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -47,13 +45,12 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "tok_418jvuiztszmufg45j4",
-    "created_at": "2026-09-24T11:25:40.480Z"
+    "created_at": "2026-09-24T11:25:40.480Z",
+    "passwordHash": "scrypt$3ace4a50fac6eda5f04cc41a7c307c53$8ec8c121ae34fc97cc1f92d01782fd92b2caca865ea474489d4b7e4546e65899f096f858562b9ba2aabec1b88504b59f0515b3e6602cf5e09543faa37b471aa3"
   },
   {
     "user_id": "usr_n5_umeyn0h",
     "email": "learner@gmail.com",
-    "password": "1233445",
     "name": "tanaka",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -67,13 +64,12 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "",
-    "created_at": "2026-09-24T11:26:46.030Z"
+    "created_at": "2026-09-24T11:26:46.030Z",
+    "passwordHash": "scrypt$a2bf8848f50128db65f3553154cd7654$d8398587417a13e039e5311601fd59989b721e3d69d543c0e5562550ae09e946016bd09e358efb36bea12c3a845dccf1a09df271a01bd4ce1f0010058fbfc954"
   },
   {
     "user_id": "usr_n5_1ns1fbn",
     "email": "user_test_1790252434937@example.com",
-    "password": "password123",
     "name": "Kenji User",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -85,13 +81,12 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "tok_oowqbhjeq6emufi2rpr",
-    "created_at": "2026-09-24T12:20:35.151Z"
+    "created_at": "2026-09-24T12:20:35.151Z",
+    "passwordHash": "scrypt$43abe25e23ee9487b06e990499e42401$5b48eaedae12b50d4d2a2c11fc346b143c9d14c4b513bbbed38908ed057a79afb3e4c2de0bdc9f39e6fbf23e0eecea021a0004e765306dd11dda4b40f6f83a71"
   },
   {
     "user_id": "usr_n5_hpwxbiu",
     "email": "user_test_1790252451273@example.com",
-    "password": "password123",
     "name": "Kenji User",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -112,13 +107,12 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "tok_gqgg9o73qxmufi34ae",
-    "created_at": "2026-09-24T12:20:51.414Z"
+    "created_at": "2026-09-24T12:20:51.414Z",
+    "passwordHash": "scrypt$743351c4d84707fb539ef0b980cec094$a2425bc495f899c34bfa2eafd5878f6881d1f404413905ecbad24d18d3c78bb71c816380c2a441fde2af1d2ef9a33c08bf4c2a8dc6090b365e652ddee27e1869"
   },
   {
     "user_id": "usr_n5_uj0bmzn",
     "email": "learner@jlptn5.jp",
-    "password": "password123",
     "name": "Kenji",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -130,13 +124,12 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "tok_bx0lm56m6h5mufikq6q",
-    "created_at": "2026-09-24T12:34:32.962Z"
+    "created_at": "2026-09-24T12:34:32.962Z",
+    "passwordHash": "scrypt$53a07e62fdd6602c3bad14c0734fdd2c$b6695598eab8d589d9d6de51ce37d5ba73fbf6bed1f68c034fb639d08a6c895735ecb456fed832c1e99ccd0cfa80b12fd5ead9187244c734686c64a1a1e855d0"
   },
   {
     "user_id": "usr_n5_tvt85xp",
     "email": "tester1790253276557@jlpt.jp",
-    "password": "password123",
     "name": "Hiroshi",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -148,13 +141,12 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "tok_lnc7lj6bj8mufikt1d",
-    "created_at": "2026-09-24T12:34:36.673Z"
+    "created_at": "2026-09-24T12:34:36.673Z",
+    "passwordHash": "scrypt$cf5dd5df243eb44d944bcb2e3a003824$d4d2e1c1066636515b6e1043ef2fced341415c6602d4b54b615b837ddd80e9c9d206ac481d7160d1b1be6dec475d9d66f2bdcbc663f8ef09a7c046d78d94fd73"
   },
   {
     "user_id": "usr_n5_ev80u2e",
     "email": "tester1790253283759@jlpt.jp",
-    "password": "password123",
     "name": "Hiroshi",
     "jlpt_level": "N5",
     "progress_tracker": {
@@ -186,7 +178,7 @@
     "streak_count": 1,
     "last_active_date": "2026-09-24",
     "auth_provider": "email",
-    "token": "tok_tfji318mhqmufikyli",
-    "created_at": "2026-09-24T12:34:43.878Z"
+    "created_at": "2026-09-24T12:34:43.878Z",
+    "passwordHash": "scrypt$fa7f5c059df44245f837523633fbff9a$40d00bc563ad77d6023af67ba9e215bc1edf7c4184bac191e44a38ef88a1658d88cf1c946974008d9768251961d8a2f8355732c3e85ab1632e57fc9bc5aaf018"
   }
 ]

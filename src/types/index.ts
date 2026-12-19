@@ -370,12 +370,52 @@ export interface DokkaiScoreRecord {
   date: string;
 }
 
+export interface ListeningScoreEntry {
+  id: string;
+  exercise_id: string;
+  score: number;
+  total: number;
+  date: string;
+  timestamp: string;
+}
+
+export interface MockTestHistoryEntry {
+  id: string;
+  timestamp: string;
+  date: string;
+  modeTitle: string;
+  category: string;
+  sectionScores: Record<string, { score: number; total: number; pct: number }>;
+  totalScore: number;
+  totalQuestions: number;
+  percentage: number;
+  passed: boolean;
+  durationSeconds: number;
+}
+
+export type SrsItemType = "vocab" | "kanji" | "grammar";
+
+export interface SrsReviewItem {
+  itemId: string;
+  itemType: SrsItemType;
+  ease: number;
+  interval: number; // days
+  repetitions: number;
+  lapses: number;
+  nextReviewAt: string; // ISO timestamp
+  lastReviewedAt: string; // ISO timestamp
+  lastGrade?: 0 | 3 | 4 | 5;
+}
+
 export interface ProgressTracker {
   mastered_kanji: string[]; // List of kanji_id
   mastered_vocab: string[]; // List of vocab_id
   completed_grammar: string[]; // List of grammar_id
   dokkai_scores: Record<string, DokkaiScoreRecord>; // exercise_id -> record
-  listening_scores?: Record<string, DokkaiScoreRecord>; // exercise_id -> record
+  listening_scores?: Record<string, DokkaiScoreRecord>; // exercise_id -> latest record (legacy/summary map)
+  listeningScores?: ListeningScoreEntry[]; // chronological attempt log
+  mockTestHistory?: MockTestHistoryEntry[]; // chronological mock exam history
+  srsQueue?: Record<string, SrsReviewItem>; // key: `${itemType}:${itemId}`
 }
 
 export interface UserProfile {

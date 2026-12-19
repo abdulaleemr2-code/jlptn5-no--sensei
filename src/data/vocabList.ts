@@ -10,7 +10,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "先生、おはようございます。",
-      "furigana": "先生、おはようございます。",
+      "furigana": "先(せん)生(せい)、おはようございます。",
       "english": "Good morning, teacher."
     }
   },
@@ -23,7 +23,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "皆さん、こんにちは。",
-      "furigana": "皆さん、こんにちは。",
+      "furigana": "皆(みな)さん、こんにちは。",
       "english": "Hello, everyone."
     }
   },
@@ -36,7 +36,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "こんばんは、お元気ですか。",
-      "furigana": "こんばんは、お元気ですか。",
+      "furigana": "こんばんは、お元(げん)気(き)ですか。",
       "english": "Good evening, how are you?"
     }
   },
@@ -49,7 +49,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "ご親切にありがとうございます。",
-      "furigana": "ご親切にありがとうございます。",
+      "furigana": "ご親(しん)切(せつ)にありがとうございます。",
       "english": "Thank you very much for your kindness."
     }
   },
@@ -62,7 +62,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "すみません、駅はどこですか。",
-      "furigana": "すみません、駅はどこですか。",
+      "furigana": "すみません、駅(えき)はどこですか。",
       "english": "Excuse me, where is the station?"
     }
   },
@@ -75,7 +75,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "温かいうちにいただきます。",
-      "furigana": "温かいうちにいただきます。",
+      "furigana": "温(あたた)かいうちにいただきます。",
       "english": "I humbly partake while it is hot."
     }
   },
@@ -88,7 +88,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "とても美味しかったです、ごちそうさまでした。",
-      "furigana": "とても美味しかったです、ごちそうさまでした。",
+      "furigana": "とても美味(おい)しかったです、ごちそうさまでした。",
       "english": "It was delicious, thank you for the meal."
     }
   },
@@ -101,7 +101,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "また明日、さようなら。",
-      "furigana": "また明日、さようなら。",
+      "furigana": "また明日(あした)、さようなら。",
       "english": "See you tomorrow, goodbye."
     }
   },
@@ -114,7 +114,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "駅で友達と会います。",
-      "furigana": "駅で友達と会います。",
+      "furigana": "駅(えき)で友(とも)達(だち)と会(あ)います。",
       "english": "I meet my friend at the station."
     }
   },
@@ -127,7 +127,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "明日東京へ行きます。",
-      "furigana": "明日東京へ行きます。",
+      "furigana": "明日(あした)東(とう)京(きょう)へ行(い)きます。",
       "english": "I will go to Tokyo tomorrow."
     }
   },
@@ -140,7 +140,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "日本語で何と言いますか。",
-      "furigana": "日本語で何と言いますか。",
+      "furigana": "日(に)本(ほん)語(ご)で何(なん)と言(い)いますか。",
       "english": "What do you say in Japanese?"
     }
   },
@@ -153,7 +153,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "スーパーでパンを買いました。",
-      "furigana": "スーパーでパンを買いました。",
+      "furigana": "スーパーでパンを買(か)いました。",
       "english": "I bought bread at the supermarket."
     }
   },
@@ -166,7 +166,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "毎朝ラジオを聞きます。",
-      "furigana": "毎朝ラジオを聞きます。",
+      "furigana": "毎(まい)朝(あさ)ラジオを聞(き)きます。",
       "english": "I listen to the radio every morning."
     }
   },
@@ -179,7 +179,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "鉛筆で手紙を書きます。",
-      "furigana": "鉛筆で手紙を書きます。",
+      "furigana": "鉛(えん)筆(ぴつ)で手(て)紙(がみ)を書(か)きます。",
       "english": "I write a letter with a pencil."
     }
   },
@@ -192,7 +192,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "毎朝温かいお茶を飲みます。",
-      "furigana": "毎朝温かいお茶を飲みます。",
+      "furigana": "毎(まい)朝(あさ)温(あたた)かいお茶(ちゃ)を飲(の)みます。",
       "english": "I drink hot green tea every morning."
     }
   },
@@ -205,7 +205,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "図書館で日本の雑誌を読みました。",
-      "furigana": "図書館で日本の雑誌を読みました。",
+      "furigana": "図(と)書(しょ)館(かん)で日(に)本(ほん)の雑(ざっ)誌(し)を読(よ)みました。",
       "english": "I read a Japanese magazine at the library."
     }
   },
@@ -218,7 +218,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "先生と日本語で話します。",
-      "furigana": "先生と日本語で話します。",
+      "furigana": "先(せん)生(せい)と日(に)本(ほん)語(ご)で話(はな)します。",
       "english": "I speak with the teacher in Japanese."
     }
   },
@@ -231,7 +231,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "ここで十分待ってください。",
-      "furigana": "ここで十分待ってください。",
+      "furigana": "ここで十(じゅっ)分(ぷん)待(ま)ってください。",
       "english": "Please wait here for ten minutes."
     }
   },
@@ -244,7 +244,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "荷物を持ちましょうか。",
-      "furigana": "荷物を持ちましょうか。",
+      "furigana": "荷(に)物(もつ)を持(も)ちましょうか。",
       "english": "Shall I carry your bag?"
     }
   },
@@ -257,7 +257,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "タクシーを呼びます。",
-      "furigana": "タクシーを呼びます。",
+      "furigana": "タクシーを呼(よ)びます。",
       "english": "I will call a taxi."
     }
   },
@@ -270,7 +270,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "プールで泳ぎます。",
-      "furigana": "プールで泳ぎます。",
+      "furigana": "プールで泳(およ)ぎます。",
       "english": "I swim in the pool."
     }
   },
@@ -283,7 +283,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "学校まで歩いて行きます。",
-      "furigana": "学校まで歩いて行きます。",
+      "furigana": "学(がっ)校(こう)まで歩(ある)いて行(い)きます。",
       "english": "I walk to school."
     }
   },
@@ -296,7 +296,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "午後六時にうちに帰ります。",
-      "furigana": "午後六時にうちに帰ります。",
+      "furigana": "午(ご)後(ご)六(ろく)時(じ)にうちに帰(かえ)ります。",
       "english": "I return home at six in the evening."
     }
   },
@@ -309,7 +309,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "喫茶店に入りましょう。",
-      "furigana": "喫茶店に入りましょう。",
+      "furigana": "喫(きっ)茶(さ)店(てん)に入(はい)りましょう。",
       "english": "Let's enter the coffee shop."
     }
   },
@@ -322,7 +322,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "そのニュースを知っていますか。",
-      "furigana": "そのニュースを知っていますか。",
+      "furigana": "そのニュースを知(し)っていますか。",
       "english": "Do you know that news?"
     }
   },
@@ -335,7 +335,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "晩ご飯を作りました。",
-      "furigana": "晩ご飯を作りました。",
+      "furigana": "晩(ばん)ご飯(はん)を作(つく)りました。",
       "english": "I made dinner."
     }
   },
@@ -348,7 +348,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "辞書を使ってもいいですか。",
-      "furigana": "辞書を使ってもいいですか。",
+      "furigana": "辞(じ)書(しょ)を使(つか)ってもいいですか。",
       "english": "May I use the dictionary?"
     }
   },
@@ -361,7 +361,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "銀行で働いています。",
-      "furigana": "銀行で働いています。",
+      "furigana": "銀(ぎん)行(こう)で働(はたら)いています。",
       "english": "I work at a bank."
     }
   },
@@ -374,7 +374,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "風邪で会社を休みました。",
-      "furigana": "風邪で会社を休みました。",
+      "furigana": "風邪(かぜ)で会(かい)社(しゃ)を休(やす)みました。",
       "english": "I took time off from work due to a cold."
     }
   },
@@ -387,7 +387,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "公園で子供と遊びます。",
-      "furigana": "公園で子供と遊びます。",
+      "furigana": "公(こう)園(えん)で子(こ)供(ども)と遊(あそ)びます。",
       "english": "I play with children in the park."
     }
   },
@@ -400,7 +400,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "ペットの金魚が死にました。",
-      "furigana": "ペットの金魚が死にました。",
+      "furigana": "ペットの金(きん)魚(ぎょ)が死(し)にました。",
       "english": "My pet goldfish died."
     }
   },
@@ -413,7 +413,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 - Godan)",
     "example_sentence": {
       "japanese": "電車に遅れるので急ぎます。",
-      "furigana": "電車に遅れるので急ぎます。",
+      "furigana": "電(でん)車(しゃ)に遅(おく)れるので急(いそ)ぎます。",
       "english": "I will hurry because I might miss the train."
     }
   },
@@ -426,7 +426,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "朝ご飯をしっかり食べます。",
-      "furigana": "朝ご飯をしっかり食べます。",
+      "furigana": "朝(あさ)ご飯(はん)をしっかり食(た)べます。",
       "english": "I eat a good breakfast."
     }
   },
@@ -439,7 +439,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "テレビでニュースを見ます。",
-      "furigana": "テレビでニュースを見ます。",
+      "furigana": "テレビでニュースを見(み)ます。",
       "english": "I watch the news on TV."
     }
   },
@@ -452,7 +452,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "毎朝六時に起きます。",
-      "furigana": "毎朝六時に起きます。",
+      "furigana": "毎(まい)朝(あさ)六(ろく)時(じ)に起(お)きます。",
       "english": "I wake up at six every morning."
     }
   },
@@ -465,7 +465,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "夜十一時に寝ます。",
-      "furigana": "夜十一時に寝ます。",
+      "furigana": "夜(よる)十(じゅう)一(いち)時(じ)に寝(ね)ます。",
       "english": "I go to sleep at 11 PM."
     }
   },
@@ -478,7 +478,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "窓を開けてください。",
-      "furigana": "窓を開けてください。",
+      "furigana": "窓(まど)を開(あ)けてください。",
       "english": "Please open the window."
     }
   },
@@ -491,7 +491,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "ドアを閉めました。",
-      "furigana": "ドアを閉めました。",
+      "furigana": "ドアを閉(し)めました。",
       "english": "I closed the door."
     }
   },
@@ -504,7 +504,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "日本語を教えてください。",
-      "furigana": "日本語を教えてください。",
+      "furigana": "日(に)本(ほん)語(ご)を教(おし)えてください。",
       "english": "Please teach me Japanese."
     }
   },
@@ -517,7 +517,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "図書館で本を借りました。",
-      "furigana": "図書館で本を借りました。",
+      "furigana": "図(と)書(しょ)館(かん)で本(ほん)を借(か)りました。",
       "english": "I borrowed a book from the library."
     }
   },
@@ -530,7 +530,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "傘を忘れました。",
-      "furigana": "傘を忘れました。",
+      "furigana": "傘(かさ)を忘(わす)れました。",
       "english": "I forgot my umbrella."
     }
   },
@@ -543,7 +543,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 2 - Ichidan)",
     "example_sentence": {
       "japanese": "コートを着ます。",
-      "furigana": "コートを着ます。",
+      "furigana": "コートを着(き)ます。",
       "english": "I wear a coat."
     }
   },
@@ -556,7 +556,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 3 - Irregular)",
     "example_sentence": {
       "japanese": "明日友達がうちに家に来ます。",
-      "furigana": "明日友達がうちに家に来ます。",
+      "furigana": "明日(あした)友(とも)達(だち)がうちに家(いえ)に来(き)ます。",
       "english": "My friend is coming to my home tomorrow."
     }
   },
@@ -569,7 +569,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 3 - Irregular)",
     "example_sentence": {
       "japanese": "週末はテニスをします。",
-      "furigana": "週末はテニスをします。",
+      "furigana": "週(しゅう)末(まつ)はテニスをします。",
       "english": "I play tennis on weekends."
     }
   },
@@ -582,7 +582,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 3 - Irregular)",
     "example_sentence": {
       "japanese": "毎日二時間勉強します。",
-      "furigana": "毎日二時間勉強します。",
+      "furigana": "毎(まい)日(にち)二(に)時(じ)間(かん)勉(べん)強(きょう)します。",
       "english": "I study two hours every day."
     }
   },
@@ -595,7 +595,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 3 - Irregular)",
     "example_sentence": {
       "japanese": "夕方公園を散歩します。",
-      "furigana": "夕方公園を散歩します。",
+      "furigana": "夕(ゆう)方(がた)公(こう)園(えん)を散(さん)歩(ぽ)します。",
       "english": "I take a walk in the park in the evening."
     }
   },
@@ -608,7 +608,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 3 - Irregular)",
     "example_sentence": {
       "japanese": "デパートで買い物しました。",
-      "furigana": "デパートで買い物しました。",
+      "furigana": "デパートで買(か)い物(もの)しました。",
       "english": "I went shopping at the department store."
     }
   },
@@ -621,7 +621,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "東京は大きい町です。",
-      "furigana": "東京は大きい町です。",
+      "furigana": "東(とう)京(きょう)は大(おお)きい町(まち)です。",
       "english": "Tokyo is a large city."
     }
   },
@@ -634,7 +634,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "小さい庭があります。",
-      "furigana": "小さい庭があります。",
+      "furigana": "小(ちい)さい庭(にわ)があります。",
       "english": "There is a small garden."
     }
   },
@@ -647,7 +647,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "この時計は高いです。",
-      "furigana": "この時計は高いです。",
+      "furigana": "この時(と)計(けい)は高(たか)いです。",
       "english": "This watch is expensive."
     }
   },
@@ -660,7 +660,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "この店は安くて美味しいです。",
-      "furigana": "この店は安くて美味しいです。",
+      "furigana": "この店(みせ)は安(やす)くて美味(おい)しいです。",
       "english": "This restaurant is cheap and delicious."
     }
   },
@@ -673,7 +673,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "新しい車を買いました。",
-      "furigana": "新しい車を買いました。",
+      "furigana": "新(あたら)しい車(くるま)を買(か)いました。",
       "english": "I bought a new car."
     }
   },
@@ -686,7 +686,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "京都には古い寺がたくさんあります。",
-      "furigana": "京都には古い寺がたくさんあります。",
+      "furigana": "京(きょう)都(と)には古(ふる)い寺(てら)がたくさんあります。",
       "english": "There are many old temples in Kyoto."
     }
   },
@@ -699,7 +699,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "今日は天気が良いです。",
-      "furigana": "今日は天気が良いです。",
+      "furigana": "今日(きょう)は天(てん)気(き)が良(い)いです。",
       "english": "The weather is good today."
     }
   },
@@ -712,7 +712,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "気分が悪いです。",
-      "furigana": "気分が悪いです。",
+      "furigana": "気(き)分(ぶん)が悪(わる)いです。",
       "english": "I feel sick / unwell."
     }
   },
@@ -725,7 +725,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "日本の夏はとても暑いです。",
-      "furigana": "日本の夏はとても暑いです。",
+      "furigana": "日(に)本(ほん)の夏(なつ)はとても暑(あつ)いです。",
       "english": "Japanese summers are very hot."
     }
   },
@@ -738,7 +738,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "今日は風が寒いです。",
-      "furigana": "今日は風が寒いです。",
+      "furigana": "今日(きょう)は風(かぜ)が寒(さむ)いです。",
       "english": "The wind is cold today."
     }
   },
@@ -751,7 +751,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "冷たい水を一杯ください。",
-      "furigana": "冷たい水を一杯ください。",
+      "furigana": "冷(つめ)たい水(みず)を一(いっ)杯(ぱい)ください。",
       "english": "Please give me a glass of cold water."
     }
   },
@@ -764,7 +764,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "春は暖かくて気持ちがいいです。",
-      "furigana": "春は暖かくて気持ちがいいです。",
+      "furigana": "春(はる)は暖(あたた)かくて気(き)持(も)ちがいいです。",
       "english": "Spring is warm and pleasant."
     }
   },
@@ -777,7 +777,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "秋は涼しいです。",
-      "furigana": "秋は涼しいです。",
+      "furigana": "秋(あき)は涼(すず)しいです。",
       "english": "Autumn is cool."
     }
   },
@@ -790,7 +790,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "この映画はとても面白いです。",
-      "furigana": "この映画はとても面白いです。",
+      "furigana": "この映(えい)画(が)はとても面(おも)白(しろ)いです。",
       "english": "This movie is very interesting."
     }
   },
@@ -803,7 +803,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "漢字は難しいですが、楽しいです。",
-      "furigana": "漢字は難しいですが、楽しいです。",
+      "furigana": "漢(かん)字(じ)は難(むずか)しいですが、楽(たの)しいです。",
       "english": "Kanji is difficult, but fun."
     }
   },
@@ -816,7 +816,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "このテストは易しいです。",
-      "furigana": "このテストは易しいです。",
+      "furigana": "このテストは易(やさ)しいです。",
       "english": "This test is easy."
     }
   },
@@ -829,7 +829,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "夜の図書館は静かです。",
-      "furigana": "夜の図書館は静かです。",
+      "furigana": "夜(よる)の図(と)書(しょ)館(かん)は静(しず)かです。",
       "english": "The library at night is quiet."
     }
   },
@@ -842,7 +842,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "休日の新宿は賑やかです。",
-      "furigana": "休日の新宿は賑やかです。",
+      "furigana": "休(きゅう)日(じつ)の新(しん)宿(じゅく)は賑(にぎ)やかです。",
       "english": "Shinjuku on holidays is lively."
     }
   },
@@ -855,7 +855,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "駅員さんはとても親切です。",
-      "furigana": "駅員さんはとても親切です。",
+      "furigana": "駅(えき)員(いん)さんはとても親(しん)切(せつ)です。",
       "english": "The station attendant is very kind."
     }
   },
@@ -868,7 +868,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "駅の近くは便利です。",
-      "furigana": "駅の近くは便利です。",
+      "furigana": "駅(えき)の近(ちか)くは便(べん)利(り)です。",
       "english": "Near the station is convenient."
     }
   },
@@ -881,7 +881,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "お元気ですか。",
-      "furigana": "お元気ですか。",
+      "furigana": "お元(げん)気(き)ですか。",
       "english": "How are you? Are you well?"
     }
   },
@@ -894,7 +894,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "富士山は世界で有名です。",
-      "furigana": "富士山は世界で有名です。",
+      "furigana": "富(ふ)士(じ)山(さん)は世(せ)界(かい)で有(ゆう)名(めい)です。",
       "english": "Mt. Fuji is famous in the world."
     }
   },
@@ -907,7 +907,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "明日は暇ですか。",
-      "furigana": "明日は暇ですか。",
+      "furigana": "明日(あした)は暇(ひま)ですか。",
       "english": "Are you free tomorrow?"
     }
   },
@@ -920,7 +920,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "公園の花がとても綺麗です。",
-      "furigana": "公園の花がとても綺麗です。",
+      "furigana": "公(こう)園(えん)の花(はな)がとても綺(き)麗(れい)です。",
       "english": "The flowers in the park are very pretty."
     }
   },
@@ -933,7 +933,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "妹は大学生です。",
-      "furigana": "妹は大学生です。",
+      "furigana": "妹(いもうと)は大(だい)学(がく)生(せい)です。",
       "english": "My younger sister is a college student."
     }
   },
@@ -946,7 +946,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "日本語の先生に質問しました。",
-      "furigana": "日本語の先生に質問しました。",
+      "furigana": "日(に)本(ほん)語(ご)の先(せん)生(せい)に質(しつ)問(もん)しました。",
       "english": "I asked a question to my Japanese teacher."
     }
   },
@@ -959,7 +959,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "友達と宿題をします。",
-      "furigana": "友達と宿題をします。",
+      "furigana": "友(とも)達(だち)と宿(しゅく)題(だい)をします。",
       "english": "I do homework with a friend."
     }
   },
@@ -972,7 +972,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "家族に電話をかけました。",
-      "furigana": "家族に電話をかけました。",
+      "furigana": "家(か)族(ぞく)に電(でん)話(わ)をかけました。",
       "english": "I called my family."
     }
   },
@@ -985,7 +985,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "父は会社員です。",
-      "furigana": "父は会社員です。",
+      "furigana": "父(ちち)は会(かい)社(しゃ)員(いん)です。",
       "english": "My father is a company employee."
     }
   },
@@ -998,7 +998,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "母は料理が得意です。",
-      "furigana": "母は料理が得意です。",
+      "furigana": "母(はは)は料(りょう)理(り)が得(とく)意(い)です。",
       "english": "My mother is good at cooking."
     }
   },
@@ -1011,7 +1011,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "あの人は誰ですか。",
-      "furigana": "あの人は誰ですか。",
+      "furigana": "あの人(ひと)は誰(だれ)ですか。",
       "english": "Who is that person?"
     }
   },
@@ -1024,7 +1024,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "男の子が走っています。",
-      "furigana": "男の子が走っています。",
+      "furigana": "男(おとこ)の子(こ)が走(はし)っています。",
       "english": "A boy is running."
     }
   },
@@ -1037,7 +1037,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "女の子が歌っています。",
-      "furigana": "女の子が歌っています。",
+      "furigana": "女(おんな)の子(こ)が歌(うた)っています。",
       "english": "A girl is singing."
     }
   },
@@ -1050,7 +1050,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "毎日日本語の本を読みます。",
-      "furigana": "毎日日本語の本を読みます。",
+      "furigana": "毎(まい)日(にち)日(に)本(ほん)語(ご)の本(ほん)を読(よ)みます。",
       "english": "I read Japanese books every day."
     }
   },
@@ -1063,7 +1063,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "電子辞書を買いました。",
-      "furigana": "電子辞書を買いました。",
+      "furigana": "電(でん)子(し)辞(じ)書(しょ)を買(か)いました。",
       "english": "I bought an electronic dictionary."
     }
   },
@@ -1076,7 +1076,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "部屋に時計があります。",
-      "furigana": "部屋に時計があります。",
+      "furigana": "部屋(へや)に時(と)計(けい)があります。",
       "english": "There is a clock in the room."
     }
   },
@@ -1089,7 +1089,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "雨が降るので傘を持っていきます。",
-      "furigana": "雨が降るので傘を持っていきます。",
+      "furigana": "雨(あめ)が降(ふ)るので傘(かさ)を持(も)っていきます。",
       "english": "I will take an umbrella because it rains."
     }
   },
@@ -1102,7 +1102,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "新しい鞄を買いました。",
-      "furigana": "新しい鞄を買いました。",
+      "furigana": "新(あたら)しい鞄(かばん)を買(か)いました。",
       "english": "I bought a new bag."
     }
   },
@@ -1115,7 +1115,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "玄関で靴を脱ぎます。",
-      "furigana": "玄関で靴を脱ぎます。",
+      "furigana": "玄(げん)関(かん)で靴(くつ)を脱(ぬ)ぎます。",
       "english": "I take off my shoes at the entrance."
     }
   },
@@ -1128,7 +1128,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "冷たい水を飲みます。",
-      "furigana": "冷たい水を飲みます。",
+      "furigana": "冷(つめ)たい水(みず)を飲(の)みます。",
       "english": "I drink cold water."
     }
   },
@@ -1141,7 +1141,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "食後にお茶を飲みます。",
-      "furigana": "食後にお茶を飲みます。",
+      "furigana": "食(しょく)後(ご)にお茶(ちゃ)を飲(の)みます。",
       "english": "I drink green tea after meals."
     }
   },
@@ -1154,7 +1154,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "朝ご飯を食べました。",
-      "furigana": "朝ご飯を食べました。",
+      "furigana": "朝(あさ)ご飯(はん)を食(た)べました。",
       "english": "I ate breakfast."
     }
   },
@@ -1167,7 +1167,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "牛肉が好きです。",
-      "furigana": "牛肉が好きです。",
+      "furigana": "牛(ぎゅう)肉(にく)が好(す)きです。",
       "english": "I like beef."
     }
   },
@@ -1180,7 +1180,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "焼き魚を食べました。",
-      "furigana": "焼き魚を食べました。",
+      "furigana": "焼(や)き魚(ざかな)を食(た)べました。",
       "english": "I ate grilled fish."
     }
   },
@@ -1193,7 +1193,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "新鮮な野菜を買います。",
-      "furigana": "新鮮な野菜を買います。",
+      "furigana": "新(しん)鮮(せん)な野(や)菜(さい)を買(か)います。",
       "english": "I buy fresh vegetables."
     }
   },
@@ -1206,7 +1206,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "歩いて学校へ行きます。",
-      "furigana": "歩いて学校へ行きます。",
+      "furigana": "歩(ある)いて学(がっ)校(こう)へ行(い)きます。",
       "english": "I go to school on foot."
     }
   },
@@ -1219,7 +1219,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "大学で文学を専攻しています。",
-      "furigana": "大学で文学を専攻しています。",
+      "furigana": "大(だい)学(がく)で文(ぶん)学(がく)を専(せん)攻(こう)しています。",
       "english": "I major in literature at university."
     }
   },
@@ -1232,7 +1232,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "駅の前で待ち合わせします。",
-      "furigana": "駅の前で待ち合わせします。",
+      "furigana": "駅(えき)の前(まえ)で待(ま)ち合(あ)わせします。",
       "english": "We will meet up in front of the station."
     }
   },
@@ -1245,7 +1245,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "自分の部屋を掃除しました。",
-      "furigana": "自分の部屋を掃除しました。",
+      "furigana": "自(じ)分(ぶん)の部屋(へや)を掃(そう)除(じ)しました。",
       "english": "I cleaned my room."
     }
   },
@@ -1258,7 +1258,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今日は晴れです。",
-      "furigana": "今日は晴れです。",
+      "furigana": "今日(きょう)は晴(は)れです。",
       "english": "Today is sunny."
     }
   },
@@ -1271,7 +1271,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "明日テストがあります。",
-      "furigana": "明日テストがあります。",
+      "furigana": "明日(あした)テストがあります。",
       "english": "There is an exam tomorrow."
     }
   },
@@ -1284,7 +1284,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "昨日は雨でした。",
-      "furigana": "昨日は雨でした。",
+      "furigana": "昨日(きのう)は雨(あめ)でした。",
       "english": "Yesterday was rainy."
     }
   },
@@ -1297,7 +1297,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "毎日日本語を勉強します。",
-      "furigana": "毎日日本語を勉強します。",
+      "furigana": "毎(まい)日(にち)日(に)本(ほん)語(ご)を勉(べん)強(きょう)します。",
       "english": "I study Japanese every day."
     }
   },
@@ -1310,7 +1310,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "時間がありません。",
-      "furigana": "時間がありません。",
+      "furigana": "時(じ)間(かん)がありません。",
       "english": "There is no time."
     }
   },
@@ -1323,7 +1323,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "いつも朝七時に起きます。",
-      "furigana": "いつも朝七時に起きます。",
+      "furigana": "いつも朝(あさ)七(しち)時(じ)に起(お)きます。",
       "english": "I always wake up at 7 AM."
     }
   },
@@ -1336,7 +1336,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "この料理はとても美味しいです。",
-      "furigana": "この料理はとても美味しいです。",
+      "furigana": "この料(りょう)理(り)はとても美味(おい)しいです。",
       "english": "This dish is very delicious."
     }
   },
@@ -1349,7 +1349,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "日本語が少し話せます。",
-      "furigana": "日本語が少し話せます。",
+      "furigana": "日(に)本(ほん)語(ご)が少(すこ)し話(はな)せます。",
       "english": "I can speak a little Japanese."
     }
   },
@@ -1362,7 +1362,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "本をたくさん読みました。",
-      "furigana": "本をたくさん読みました。",
+      "furigana": "本(ほん)をたくさん読(よ)みました。",
       "english": "I read a lot of books."
     }
   },
@@ -1375,7 +1375,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "だんだん暖かくなってきました。",
-      "furigana": "だんだん暖かくなってきました。",
+      "furigana": "だんだん暖(あたた)かくなってきました。",
       "english": "It has gradually become warmer."
     }
   },
@@ -1388,7 +1388,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "すぐ行きます。",
-      "furigana": "すぐ行きます。",
+      "furigana": "すぐ行(い)きます。",
       "english": "I will go right away."
     }
   },
@@ -1401,7 +1401,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一をよく使います。",
-      "furigana": "一をよく使います。",
+      "furigana": "一(いち)をよく使(つか)います。",
       "english": "I often use one."
     }
   },
@@ -1414,7 +1414,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "二をよく使います。",
-      "furigana": "二をよく使います。",
+      "furigana": "二(に)をよく使(つか)います。",
       "english": "I often use two."
     }
   },
@@ -1427,7 +1427,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "三をよく使います。",
-      "furigana": "三をよく使います。",
+      "furigana": "三(さん)をよく使(つか)います。",
       "english": "I often use three."
     }
   },
@@ -1440,7 +1440,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "四をよく使います。",
-      "furigana": "四をよく使います。",
+      "furigana": "四(よん / し)をよく使(つか)います。",
       "english": "I often use four."
     }
   },
@@ -1453,7 +1453,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "五をよく使います。",
-      "furigana": "五をよく使います。",
+      "furigana": "五(ご)をよく使(つか)います。",
       "english": "I often use five."
     }
   },
@@ -1466,7 +1466,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "六をよく使います。",
-      "furigana": "六をよく使います。",
+      "furigana": "六(ろく)をよく使(つか)います。",
       "english": "I often use six."
     }
   },
@@ -1479,7 +1479,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "七をよく使います。",
-      "furigana": "七をよく使います。",
+      "furigana": "七(なな / しち)をよく使(つか)います。",
       "english": "I often use seven."
     }
   },
@@ -1492,7 +1492,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "八をよく使います。",
-      "furigana": "八をよく使います。",
+      "furigana": "八(はち)をよく使(つか)います。",
       "english": "I often use eight."
     }
   },
@@ -1505,7 +1505,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "九をよく使います。",
-      "furigana": "九をよく使います。",
+      "furigana": "九(きゅう / く)をよく使(つか)います。",
       "english": "I often use nine."
     }
   },
@@ -1518,7 +1518,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "十をよく使います。",
-      "furigana": "十をよく使います。",
+      "furigana": "十(じゅう)をよく使(つか)います。",
       "english": "I often use ten."
     }
   },
@@ -1531,7 +1531,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "百をよく使います。",
-      "furigana": "百をよく使います。",
+      "furigana": "百(ひゃく)をよく使(つか)います。",
       "english": "I often use hundred."
     }
   },
@@ -1544,7 +1544,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "千をよく使います。",
-      "furigana": "千をよく使います。",
+      "furigana": "千(せん)をよく使(つか)います。",
       "english": "I often use thousand."
     }
   },
@@ -1557,7 +1557,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "万をよく使います。",
-      "furigana": "万をよく使います。",
+      "furigana": "万(まん)をよく使(つか)います。",
       "english": "I often use ten thousand."
     }
   },
@@ -1570,7 +1570,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一つをよく使います。",
-      "furigana": "一つをよく使います。",
+      "furigana": "一(ひと)つをよく使(つか)います。",
       "english": "I often use one thing (general counter)."
     }
   },
@@ -1583,7 +1583,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "二つをよく使います。",
-      "furigana": "二つをよく使います。",
+      "furigana": "二(ふた)つをよく使(つか)います。",
       "english": "I often use two things."
     }
   },
@@ -1596,7 +1596,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "三つをよく使います。",
-      "furigana": "三つをよく使います。",
+      "furigana": "三(みっ)つをよく使(つか)います。",
       "english": "I often use three things."
     }
   },
@@ -1609,7 +1609,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "四つをよく使います。",
-      "furigana": "四つをよく使います。",
+      "furigana": "四(よっ)つをよく使(つか)います。",
       "english": "I often use four things."
     }
   },
@@ -1622,7 +1622,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "五つをよく使います。",
-      "furigana": "五つをよく使います。",
+      "furigana": "五(いつ)つをよく使(つか)います。",
       "english": "I often use five things."
     }
   },
@@ -1635,7 +1635,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "六つをよく使います。",
-      "furigana": "六つをよく使います。",
+      "furigana": "六(むっ)つをよく使(つか)います。",
       "english": "I often use six things."
     }
   },
@@ -1648,7 +1648,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "七つをよく使います。",
-      "furigana": "七つをよく使います。",
+      "furigana": "七(なな)つをよく使(つか)います。",
       "english": "I often use seven things."
     }
   },
@@ -1661,7 +1661,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "八つをよく使います。",
-      "furigana": "八つをよく使います。",
+      "furigana": "八(やっ)つをよく使(つか)います。",
       "english": "I often use eight things."
     }
   },
@@ -1674,7 +1674,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "九つをよく使います。",
-      "furigana": "九つをよく使います。",
+      "furigana": "九(ここの)つをよく使(つか)います。",
       "english": "I often use nine things."
     }
   },
@@ -1686,8 +1686,8 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "pitch_accent": 1,
     "part_of_speech": "Counter / Number",
     "example_sentence": {
-      "japanese": "十 (とお)をよく使います。",
-      "furigana": "十 (とお)をよく使います。",
+      "japanese": "十をよく使います。",
+      "furigana": "十(とお)をよく使(つか)います。",
       "english": "I often use ten things."
     }
   },
@@ -1700,7 +1700,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一人をよく使います。",
-      "furigana": "一人をよく使います。",
+      "furigana": "一人(ひとり)をよく使(つか)います。",
       "english": "I often use one person."
     }
   },
@@ -1713,7 +1713,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "二人をよく使います。",
-      "furigana": "二人をよく使います。",
+      "furigana": "二人(ふたり)をよく使(つか)います。",
       "english": "I often use two people."
     }
   },
@@ -1726,7 +1726,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "三人をよく使います。",
-      "furigana": "三人をよく使います。",
+      "furigana": "三人(さんにん)をよく使(つか)います。",
       "english": "I often use three people."
     }
   },
@@ -1739,7 +1739,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一冊をよく使います。",
-      "furigana": "一冊をよく使います。",
+      "furigana": "一冊(いっさつ)をよく使(つか)います。",
       "english": "I often use one book / volume."
     }
   },
@@ -1752,7 +1752,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一枚をよく使います。",
-      "furigana": "一枚をよく使います。",
+      "furigana": "一枚(いちまい)をよく使(つか)います。",
       "english": "I often use one flat object (sheet, ticket)."
     }
   },
@@ -1765,7 +1765,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一本をよく使います。",
-      "furigana": "一本をよく使います。",
+      "furigana": "一本(いっぽん)をよく使(つか)います。",
       "english": "I often use one long cylindrical object."
     }
   },
@@ -1778,7 +1778,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一匹をよく使います。",
-      "furigana": "一匹をよく使います。",
+      "furigana": "一匹(いっぴき)をよく使(つか)います。",
       "english": "I often use one small animal / pet."
     }
   },
@@ -1791,7 +1791,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一台をよく使います。",
-      "furigana": "一台をよく使います。",
+      "furigana": "一台(いちだい)をよく使(つか)います。",
       "english": "I often use one machine / car."
     }
   },
@@ -1804,7 +1804,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Counter / Number",
     "example_sentence": {
       "japanese": "一回をよく使います。",
-      "furigana": "一回をよく使います。",
+      "furigana": "一回(いっかい)をよく使(つか)います。",
       "english": "I often use one time / once."
     }
   },
@@ -1817,7 +1817,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "月曜日をよく使います。",
-      "furigana": "月曜日をよく使います。",
+      "furigana": "月曜日(げつようび)をよく使(つか)います。",
       "english": "I often use Monday."
     }
   },
@@ -1830,7 +1830,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "火曜日をよく使います。",
-      "furigana": "火曜日をよく使います。",
+      "furigana": "火曜日(かようび)をよく使(つか)います。",
       "english": "I often use Tuesday."
     }
   },
@@ -1843,7 +1843,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "水曜日をよく使います。",
-      "furigana": "水曜日をよく使います。",
+      "furigana": "水曜日(すいようび)をよく使(つか)います。",
       "english": "I often use Wednesday."
     }
   },
@@ -1856,7 +1856,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "木曜日をよく使います。",
-      "furigana": "木曜日をよく使います。",
+      "furigana": "木曜日(もくようび)をよく使(つか)います。",
       "english": "I often use Thursday."
     }
   },
@@ -1869,7 +1869,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "金曜日をよく使います。",
-      "furigana": "金曜日をよく使います。",
+      "furigana": "金曜日(きんようび)をよく使(つか)います。",
       "english": "I often use Friday."
     }
   },
@@ -1882,7 +1882,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "土曜日をよく使います。",
-      "furigana": "土曜日をよく使います。",
+      "furigana": "土曜日(どようび)をよく使(つか)います。",
       "english": "I often use Saturday."
     }
   },
@@ -1895,7 +1895,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "日曜日をよく使います。",
-      "furigana": "日曜日をよく使います。",
+      "furigana": "日曜日(にちようび)をよく使(つか)います。",
       "english": "I often use Sunday."
     }
   },
@@ -1908,7 +1908,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "一月をよく使います。",
-      "furigana": "一月をよく使います。",
+      "furigana": "一月(いちがつ)をよく使(つか)います。",
       "english": "I often use January."
     }
   },
@@ -1921,7 +1921,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "二月をよく使います。",
-      "furigana": "二月をよく使います。",
+      "furigana": "二月(にがつ)をよく使(つか)います。",
       "english": "I often use February."
     }
   },
@@ -1934,7 +1934,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "三月をよく使います。",
-      "furigana": "三月をよく使います。",
+      "furigana": "三月(さんがつ)をよく使(つか)います。",
       "english": "I often use March."
     }
   },
@@ -1947,7 +1947,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "四月をよく使います。",
-      "furigana": "四月をよく使います。",
+      "furigana": "四月(しがつ)をよく使(つか)います。",
       "english": "I often use April."
     }
   },
@@ -1960,7 +1960,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "五月をよく使います。",
-      "furigana": "五月をよく使います。",
+      "furigana": "五月(ごがつ)をよく使(つか)います。",
       "english": "I often use May."
     }
   },
@@ -1973,7 +1973,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "六月をよく使います。",
-      "furigana": "六月をよく使います。",
+      "furigana": "六月(ろくがつ)をよく使(つか)います。",
       "english": "I often use June."
     }
   },
@@ -1986,7 +1986,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "七月をよく使います。",
-      "furigana": "七月をよく使います。",
+      "furigana": "七月(しちがつ)をよく使(つか)います。",
       "english": "I often use July."
     }
   },
@@ -1999,7 +1999,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "八月をよく使います。",
-      "furigana": "八月をよく使います。",
+      "furigana": "八月(はちがつ)をよく使(つか)います。",
       "english": "I often use August."
     }
   },
@@ -2012,7 +2012,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "九月をよく使います。",
-      "furigana": "九月をよく使います。",
+      "furigana": "九月(くがつ)をよく使(つか)います。",
       "english": "I often use September."
     }
   },
@@ -2025,7 +2025,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "十月をよく使います。",
-      "furigana": "十月をよく使います。",
+      "furigana": "十月(じゅうがつ)をよく使(つか)います。",
       "english": "I often use October."
     }
   },
@@ -2038,7 +2038,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "十一月をよく使います。",
-      "furigana": "十一月をよく使います。",
+      "furigana": "十一月(じゅういちがつ)をよく使(つか)います。",
       "english": "I often use November."
     }
   },
@@ -2051,7 +2051,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "十二月をよく使います。",
-      "furigana": "十二月をよく使います。",
+      "furigana": "十二月(じゅうにがつ)をよく使(つか)います。",
       "english": "I often use December."
     }
   },
@@ -2064,7 +2064,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "一日をよく使います。",
-      "furigana": "一日をよく使います。",
+      "furigana": "一日(ついたち)をよく使(つか)います。",
       "english": "I often use 1st of the month."
     }
   },
@@ -2077,7 +2077,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "二日をよく使います。",
-      "furigana": "二日をよく使います。",
+      "furigana": "二日(ふつか)をよく使(つか)います。",
       "english": "I often use 2nd day of the month."
     }
   },
@@ -2090,7 +2090,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "三日をよく使います。",
-      "furigana": "三日をよく使います。",
+      "furigana": "三日(みっか)をよく使(つか)います。",
       "english": "I often use 3rd day of the month."
     }
   },
@@ -2103,7 +2103,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "四日をよく使います。",
-      "furigana": "四日をよく使います。",
+      "furigana": "四日(よっか)をよく使(つか)います。",
       "english": "I often use 4th day of the month."
     }
   },
@@ -2116,7 +2116,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "五日をよく使います。",
-      "furigana": "五日をよく使います。",
+      "furigana": "五日(いつか)をよく使(つか)います。",
       "english": "I often use 5th day of the month."
     }
   },
@@ -2129,7 +2129,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "六日をよく使います。",
-      "furigana": "六日をよく使います。",
+      "furigana": "六日(むいか)をよく使(つか)います。",
       "english": "I often use 6th day of the month."
     }
   },
@@ -2142,7 +2142,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "七日をよく使います。",
-      "furigana": "七日をよく使います。",
+      "furigana": "七日(なのか)をよく使(つか)います。",
       "english": "I often use 7th day of the month."
     }
   },
@@ -2155,7 +2155,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "八日をよく使います。",
-      "furigana": "八日をよく使います。",
+      "furigana": "八日(ようか)をよく使(つか)います。",
       "english": "I often use 8th day of the month."
     }
   },
@@ -2168,7 +2168,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "九日をよく使います。",
-      "furigana": "九日をよく使います。",
+      "furigana": "九日(ここのか)をよく使(つか)います。",
       "english": "I often use 9th day of the month."
     }
   },
@@ -2181,7 +2181,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "十日をよく使います。",
-      "furigana": "十日をよく使います。",
+      "furigana": "十日(とおか)をよく使(つか)います。",
       "english": "I often use 10th day of the month."
     }
   },
@@ -2194,7 +2194,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "二十日をよく使います。",
-      "furigana": "二十日をよく使います。",
+      "furigana": "二十日(はつか)をよく使(つか)います。",
       "english": "I often use 20th day of the month."
     }
   },
@@ -2207,7 +2207,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "上をよく使います。",
-      "furigana": "上をよく使います。",
+      "furigana": "上(うえ)をよく使(つか)います。",
       "english": "I often use above, on, up."
     }
   },
@@ -2220,7 +2220,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "下をよく使います。",
-      "furigana": "下をよく使います。",
+      "furigana": "下(した)をよく使(つか)います。",
       "english": "I often use below, under, down."
     }
   },
@@ -2233,7 +2233,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "前をよく使います。",
-      "furigana": "前をよく使います。",
+      "furigana": "前(まえ)をよく使(つか)います。",
       "english": "I often use front, before."
     }
   },
@@ -2246,7 +2246,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "後ろをよく使います。",
-      "furigana": "後ろをよく使います。",
+      "furigana": "後(うし)ろをよく使(つか)います。",
       "english": "I often use back, behind."
     }
   },
@@ -2259,7 +2259,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "右をよく使います。",
-      "furigana": "右をよく使います。",
+      "furigana": "右(みぎ)をよく使(つか)います。",
       "english": "I often use right (direction)."
     }
   },
@@ -2272,7 +2272,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "左をよく使います。",
-      "furigana": "左をよく使います。",
+      "furigana": "左(ひだり)をよく使(つか)います。",
       "english": "I often use left (direction)."
     }
   },
@@ -2285,7 +2285,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "中をよく使います。",
-      "furigana": "中をよく使います。",
+      "furigana": "中(なか)をよく使(つか)います。",
       "english": "I often use inside, middle."
     }
   },
@@ -2298,7 +2298,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "外をよく使います。",
-      "furigana": "外をよく使います。",
+      "furigana": "外(そと)をよく使(つか)います。",
       "english": "I often use outside."
     }
   },
@@ -2311,7 +2311,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "隣をよく使います。",
-      "furigana": "隣をよく使います。",
+      "furigana": "隣(となり)をよく使(つか)います。",
       "english": "I often use next to, neighbor."
     }
   },
@@ -2324,7 +2324,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "近くをよく使います。",
-      "furigana": "近くをよく使います。",
+      "furigana": "近(ちか)くをよく使(つか)います。",
       "english": "I often use near, nearby."
     }
   },
@@ -2337,7 +2337,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "間をよく使います。",
-      "furigana": "間をよく使います。",
+      "furigana": "間(あいだ)をよく使(つか)います。",
       "english": "I often use between, interval."
     }
   },
@@ -2350,7 +2350,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "東をよく使います。",
-      "furigana": "東をよく使います。",
+      "furigana": "東(ひがし)をよく使(つか)います。",
       "english": "I often use east."
     }
   },
@@ -2363,7 +2363,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "西をよく使います。",
-      "furigana": "西をよく使います。",
+      "furigana": "西(にし)をよく使(つか)います。",
       "english": "I often use west."
     }
   },
@@ -2376,7 +2376,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "南をよく使います。",
-      "furigana": "南をよく使います。",
+      "furigana": "南(みなみ)をよく使(つか)います。",
       "english": "I often use south."
     }
   },
@@ -2389,7 +2389,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "北をよく使います。",
-      "furigana": "北をよく使います。",
+      "furigana": "北(きた)をよく使(つか)います。",
       "english": "I often use north."
     }
   },
@@ -2402,7 +2402,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "服をよく使います。",
-      "furigana": "服をよく使います。",
+      "furigana": "服(ふく)をよく使(つか)います。",
       "english": "I often use clothes."
     }
   },
@@ -2415,7 +2415,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "シャツをよく使います。",
-      "furigana": "シャツをよく使います。",
+      "furigana": "シャツをよく使(つか)います。",
       "english": "I often use shirt."
     }
   },
@@ -2428,7 +2428,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ズボンをよく使います。",
-      "furigana": "ズボンをよく使います。",
+      "furigana": "ズボンをよく使(つか)います。",
       "english": "I often use trousers, pants."
     }
   },
@@ -2441,7 +2441,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "帽子をよく使います。",
-      "furigana": "帽子をよく使います。",
+      "furigana": "帽子(ぼうし)をよく使(つか)います。",
       "english": "I often use hat, cap."
     }
   },
@@ -2454,7 +2454,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "眼鏡をよく使います。",
-      "furigana": "眼鏡をよく使います。",
+      "furigana": "眼鏡(めがね)をよく使(つか)います。",
       "english": "I often use glasses."
     }
   },
@@ -2467,7 +2467,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "財布をよく使います。",
-      "furigana": "財布をよく使います。",
+      "furigana": "財布(さいふ)をよく使(つか)います。",
       "english": "I often use wallet, purse."
     }
   },
@@ -2480,7 +2480,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "お金をよく使います。",
-      "furigana": "お金をよく使います。",
+      "furigana": "お金(かね)をよく使(つか)います。",
       "english": "I often use money."
     }
   },
@@ -2493,7 +2493,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "切符をよく使います。",
-      "furigana": "切符をよく使います。",
+      "furigana": "切符(きっぷ)をよく使(つか)います。",
       "english": "I often use ticket."
     }
   },
@@ -2506,7 +2506,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "手紙をよく使います。",
-      "furigana": "手紙をよく使います。",
+      "furigana": "手紙(てがみ)をよく使(つか)います。",
       "english": "I often use letter."
     }
   },
@@ -2519,7 +2519,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "切手をよく使います。",
-      "furigana": "切手をよく使います。",
+      "furigana": "切手(きって)をよく使(つか)います。",
       "english": "I often use postage stamp."
     }
   },
@@ -2532,7 +2532,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "写真をよく使います。",
-      "furigana": "写真をよく使います。",
+      "furigana": "写真(しゃしん)をよく使(つか)います。",
       "english": "I often use photograph."
     }
   },
@@ -2545,7 +2545,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "机をよく使います。",
-      "furigana": "机をよく使います。",
+      "furigana": "机(つくえ)をよく使(つか)います。",
       "english": "I often use desk."
     }
   },
@@ -2558,7 +2558,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "椅子をよく使います。",
-      "furigana": "椅子をよく使います。",
+      "furigana": "椅子(いす)をよく使(つか)います。",
       "english": "I often use chair."
     }
   },
@@ -2571,7 +2571,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "窓をよく使います。",
-      "furigana": "窓をよく使います。",
+      "furigana": "窓(まど)をよく使(つか)います。",
       "english": "I often use window."
     }
   },
@@ -2584,7 +2584,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ドアをよく使います。",
-      "furigana": "ドアをよく使います。",
+      "furigana": "ドアをよく使(つか)います。",
       "english": "I often use door."
     }
   },
@@ -2597,7 +2597,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ベッドをよく使います。",
-      "furigana": "ベッドをよく使います。",
+      "furigana": "ベッドをよく使(つか)います。",
       "english": "I often use bed."
     }
   },
@@ -2610,7 +2610,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "電話をよく使います。",
-      "furigana": "電話をよく使います。",
+      "furigana": "電話(でんわ)をよく使(つか)います。",
       "english": "I often use telephone, phone call."
     }
   },
@@ -2623,7 +2623,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "携帯をよく使います。",
-      "furigana": "携帯をよく使います。",
+      "furigana": "携帯(けいたい)をよく使(つか)います。",
       "english": "I often use mobile phone."
     }
   },
@@ -2636,7 +2636,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "テレビをよく使います。",
-      "furigana": "テレビをよく使います。",
+      "furigana": "テレビをよく使(つか)います。",
       "english": "I often use television."
     }
   },
@@ -2649,7 +2649,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ラジオをよく使います。",
-      "furigana": "ラジオをよく使います。",
+      "furigana": "ラジオをよく使(つか)います。",
       "english": "I often use radio."
     }
   },
@@ -2662,7 +2662,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "パソコンをよく使います。",
-      "furigana": "パソコンをよく使います。",
+      "furigana": "パソコンをよく使(つか)います。",
       "english": "I often use personal computer."
     }
   },
@@ -2675,7 +2675,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "車をよく使います。",
-      "furigana": "車をよく使います。",
+      "furigana": "車(くるま)をよく使(つか)います。",
       "english": "I often use car, vehicle."
     }
   },
@@ -2688,7 +2688,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "自転車をよく使います。",
-      "furigana": "自転車をよく使います。",
+      "furigana": "自転車(じてんしゃ)をよく使(つか)います。",
       "english": "I often use bicycle."
     }
   },
@@ -2701,7 +2701,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "電車をよく使います。",
-      "furigana": "電車をよく使います。",
+      "furigana": "電車(でんしゃ)をよく使(つか)います。",
       "english": "I often use train."
     }
   },
@@ -2714,7 +2714,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "地下鉄をよく使います。",
-      "furigana": "地下鉄をよく使います。",
+      "furigana": "地下鉄(ちかてつ)をよく使(つか)います。",
       "english": "I often use subway."
     }
   },
@@ -2727,7 +2727,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "飛行機をよく使います。",
-      "furigana": "飛行機をよく使います。",
+      "furigana": "飛行機(ひこうき)をよく使(つか)います。",
       "english": "I often use airplane."
     }
   },
@@ -2740,7 +2740,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "船をよく使います。",
-      "furigana": "船をよく使います。",
+      "furigana": "船(ふね)をよく使(つか)います。",
       "english": "I often use boat, ship."
     }
   },
@@ -2753,7 +2753,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "道をよく使います。",
-      "furigana": "道をよく使います。",
+      "furigana": "道(みち)をよく使(つか)います。",
       "english": "I often use road, street, way."
     }
   },
@@ -2766,7 +2766,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "交差点をよく使います。",
-      "furigana": "交差点をよく使います。",
+      "furigana": "交差点(こうさてん)をよく使(つか)います。",
       "english": "I often use intersection, crossing."
     }
   },
@@ -2779,7 +2779,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "角をよく使います。",
-      "furigana": "角をよく使います。",
+      "furigana": "角(かど)をよく使(つか)います。",
       "english": "I often use corner."
     }
   },
@@ -2792,7 +2792,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "橋をよく使います。",
-      "furigana": "橋をよく使います。",
+      "furigana": "橋(はし)をよく使(つか)います。",
       "english": "I often use bridge."
     }
   },
@@ -2805,7 +2805,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "パンをよく使います。",
-      "furigana": "パンをよく使います。",
+      "furigana": "パンをよく使(つか)います。",
       "english": "I often use bread."
     }
   },
@@ -2818,7 +2818,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "卵をよく使います。",
-      "furigana": "卵をよく使います。",
+      "furigana": "卵(たまご)をよく使(つか)います。",
       "english": "I often use egg."
     }
   },
@@ -2831,7 +2831,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "牛乳をよく使います。",
-      "furigana": "牛乳をよく使います。",
+      "furigana": "牛乳(ぎゅうにゅう)をよく使(つか)います。",
       "english": "I often use milk."
     }
   },
@@ -2844,7 +2844,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "果物をよく使います。",
-      "furigana": "果物をよく使います。",
+      "furigana": "果物(くだもの)をよく使(つか)います。",
       "english": "I often use fruit."
     }
   },
@@ -2857,7 +2857,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "りんごをよく使います。",
-      "furigana": "りんごをよく使います。",
+      "furigana": "りんごをよく使(つか)います。",
       "english": "I often use apple."
     }
   },
@@ -2870,7 +2870,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "みかんをよく使います。",
-      "furigana": "みかんをよく使います。",
+      "furigana": "みかんをよく使(つか)います。",
       "english": "I often use mandarin orange."
     }
   },
@@ -2883,7 +2883,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "バナナをよく使います。",
-      "furigana": "バナナをよく使います。",
+      "furigana": "バナナをよく使(つか)います。",
       "english": "I often use banana."
     }
   },
@@ -2896,7 +2896,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "砂糖をよく使います。",
-      "furigana": "砂糖をよく使います。",
+      "furigana": "砂糖(さとう)をよく使(つか)います。",
       "english": "I often use sugar."
     }
   },
@@ -2909,7 +2909,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "塩をよく使います。",
-      "furigana": "塩をよく使います。",
+      "furigana": "塩(しお)をよく使(つか)います。",
       "english": "I often use salt."
     }
   },
@@ -2922,7 +2922,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "醤油をよく使います。",
-      "furigana": "醤油をよく使います。",
+      "furigana": "醤油(しょうゆ)をよく使(つか)います。",
       "english": "I often use soy sauce."
     }
   },
@@ -2935,7 +2935,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "コーヒーをよく使います。",
-      "furigana": "コーヒーをよく使います。",
+      "furigana": "コーヒーをよく使(つか)います。",
       "english": "I often use coffee."
     }
   },
@@ -2948,7 +2948,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "紅茶をよく使います。",
-      "furigana": "紅茶をよく使います。",
+      "furigana": "紅茶(こうちゃ)をよく使(つか)います。",
       "english": "I often use black tea."
     }
   },
@@ -2961,7 +2961,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ジュースをよく使います。",
-      "furigana": "ジュースをよく使います。",
+      "furigana": "ジュースをよく使(つか)います。",
       "english": "I often use juice."
     }
   },
@@ -2974,7 +2974,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ビールをよく使います。",
-      "furigana": "ビールをよく使います。",
+      "furigana": "ビールをよく使(つか)います。",
       "english": "I often use beer."
     }
   },
@@ -2987,7 +2987,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "酒をよく使います。",
-      "furigana": "酒をよく使います。",
+      "furigana": "酒(さけ)をよく使(つか)います。",
       "english": "I often use alcohol, Japanese rice wine."
     }
   },
@@ -3000,7 +3000,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "料理をよく使います。",
-      "furigana": "料理をよく使います。",
+      "furigana": "料理(りょうり)をよく使(つか)います。",
       "english": "I often use cuisine, cooking."
     }
   },
@@ -3013,7 +3013,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "食堂をよく使います。",
-      "furigana": "食堂をよく使います。",
+      "furigana": "食堂(しょくどう)をよく使(つか)います。",
       "english": "I often use dining hall, cafeteria."
     }
   },
@@ -3026,7 +3026,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "喫茶店をよく使います。",
-      "furigana": "喫茶店をよく使います。",
+      "furigana": "喫茶店(きっさてん)をよく使(つか)います。",
       "english": "I often use coffee shop, cafe."
     }
   },
@@ -3039,7 +3039,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "レストランをよく使います。",
-      "furigana": "レストランをよく使います。",
+      "furigana": "レストランをよく使(つか)います。",
       "english": "I often use restaurant."
     }
   },
@@ -3052,7 +3052,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "朝があります。",
-      "furigana": "朝があります。",
+      "furigana": "朝(あさ)があります。",
       "english": "There is a morning."
     }
   },
@@ -3065,7 +3065,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "昼があります。",
-      "furigana": "昼があります。",
+      "furigana": "昼(ひる)があります。",
       "english": "There is a noon, daytime."
     }
   },
@@ -3078,7 +3078,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "晩があります。",
-      "furigana": "晩があります。",
+      "furigana": "晩(ばん)があります。",
       "english": "There is a evening, night."
     }
   },
@@ -3091,7 +3091,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "夜があります。",
-      "furigana": "夜があります。",
+      "furigana": "夜(よる)があります。",
       "english": "There is a night."
     }
   },
@@ -3104,7 +3104,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今朝があります。",
-      "furigana": "今朝があります。",
+      "furigana": "今朝(けさ)があります。",
       "english": "There is a this morning."
     }
   },
@@ -3117,7 +3117,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今晩があります。",
-      "furigana": "今晩があります。",
+      "furigana": "今晩(こんばん)があります。",
       "english": "There is a this evening, tonight."
     }
   },
@@ -3130,7 +3130,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今週があります。",
-      "furigana": "今週があります。",
+      "furigana": "今週(こんしゅう)があります。",
       "english": "There is a this week."
     }
   },
@@ -3143,7 +3143,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "来週があります。",
-      "furigana": "来週があります。",
+      "furigana": "来週(らいしゅう)があります。",
       "english": "There is a next week."
     }
   },
@@ -3156,7 +3156,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "先週があります。",
-      "furigana": "先週があります。",
+      "furigana": "先週(せんしゅう)があります。",
       "english": "There is a last week."
     }
   },
@@ -3169,7 +3169,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今月があります。",
-      "furigana": "今月があります。",
+      "furigana": "今月(こんげつ)があります。",
       "english": "There is a this month."
     }
   },
@@ -3182,7 +3182,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "来月があります。",
-      "furigana": "来月があります。",
+      "furigana": "来月(らいげつ)があります。",
       "english": "There is a next month."
     }
   },
@@ -3195,7 +3195,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "先月があります。",
-      "furigana": "先月があります。",
+      "furigana": "先月(せんげつ)があります。",
       "english": "There is a last month."
     }
   },
@@ -3208,7 +3208,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今年があります。",
-      "furigana": "今年があります。",
+      "furigana": "今年(ことし)があります。",
       "english": "There is a this year."
     }
   },
@@ -3221,7 +3221,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "来年があります。",
-      "furigana": "来年があります。",
+      "furigana": "来年(らいねん)があります。",
       "english": "There is a next year."
     }
   },
@@ -3234,7 +3234,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "去年があります。",
-      "furigana": "去年があります。",
+      "furigana": "去年(きょねん)があります。",
       "english": "There is a last year."
     }
   },
@@ -3247,7 +3247,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "春があります。",
-      "furigana": "春があります。",
+      "furigana": "春(はる)があります。",
       "english": "There is a spring."
     }
   },
@@ -3260,7 +3260,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "夏があります。",
-      "furigana": "夏があります。",
+      "furigana": "夏(なつ)があります。",
       "english": "There is a summer."
     }
   },
@@ -3273,7 +3273,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "秋があります。",
-      "furigana": "秋があります。",
+      "furigana": "秋(あき)があります。",
       "english": "There is a autumn, fall."
     }
   },
@@ -3286,7 +3286,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "冬があります。",
-      "furigana": "冬があります。",
+      "furigana": "冬(ふゆ)があります。",
       "english": "There is a winter."
     }
   },
@@ -3299,7 +3299,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "天気があります。",
-      "furigana": "天気があります。",
+      "furigana": "天気(てんき)があります。",
       "english": "There is a weather."
     }
   },
@@ -3312,7 +3312,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "雨があります。",
-      "furigana": "雨があります。",
+      "furigana": "雨(あめ)があります。",
       "english": "There is a rain."
     }
   },
@@ -3325,7 +3325,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "雪があります。",
-      "furigana": "雪があります。",
+      "furigana": "雪(ゆき)があります。",
       "english": "There is a snow."
     }
   },
@@ -3338,7 +3338,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "風があります。",
-      "furigana": "風があります。",
+      "furigana": "風(かぜ)があります。",
       "english": "There is a wind."
     }
   },
@@ -3351,7 +3351,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "空があります。",
-      "furigana": "空があります。",
+      "furigana": "空(そら)があります。",
       "english": "There is a sky."
     }
   },
@@ -3364,7 +3364,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "海があります。",
-      "furigana": "海があります。",
+      "furigana": "海(うみ)があります。",
       "english": "There is a sea, ocean."
     }
   },
@@ -3377,7 +3377,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "山があります。",
-      "furigana": "山があります。",
+      "furigana": "山(やま)があります。",
       "english": "There is a mountain."
     }
   },
@@ -3390,7 +3390,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "川があります。",
-      "furigana": "川があります。",
+      "furigana": "川(かわ)があります。",
       "english": "There is a river."
     }
   },
@@ -3403,7 +3403,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "花があります。",
-      "furigana": "花があります。",
+      "furigana": "花(はな)があります。",
       "english": "There is a flower."
     }
   },
@@ -3416,7 +3416,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "木があります。",
-      "furigana": "木があります。",
+      "furigana": "木(き)があります。",
       "english": "There is a tree, wood."
     }
   },
@@ -3429,7 +3429,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "犬があります。",
-      "furigana": "犬があります。",
+      "furigana": "犬(いぬ)があります。",
       "english": "There is a dog."
     }
   },
@@ -3442,7 +3442,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "猫があります。",
-      "furigana": "猫があります。",
+      "furigana": "猫(ねこ)があります。",
       "english": "There is a cat."
     }
   },
@@ -3455,7 +3455,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "鳥があります。",
-      "furigana": "鳥があります。",
+      "furigana": "鳥(とり)があります。",
       "english": "There is a bird."
     }
   },
@@ -3468,7 +3468,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "手があります。",
-      "furigana": "手があります。",
+      "furigana": "手(て)があります。",
       "english": "There is a hand, arm."
     }
   },
@@ -3481,7 +3481,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "足があります。",
-      "furigana": "足があります。",
+      "furigana": "足(あし)があります。",
       "english": "There is a leg, foot."
     }
   },
@@ -3494,7 +3494,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "目があります。",
-      "furigana": "目があります。",
+      "furigana": "目(め)があります。",
       "english": "There is a eye."
     }
   },
@@ -3507,7 +3507,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "耳があります。",
-      "furigana": "耳があります。",
+      "furigana": "耳(みみ)があります。",
       "english": "There is a ear."
     }
   },
@@ -3520,7 +3520,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "口があります。",
-      "furigana": "口があります。",
+      "furigana": "口(くち)があります。",
       "english": "There is a mouth."
     }
   },
@@ -3533,7 +3533,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "鼻があります。",
-      "furigana": "鼻があります。",
+      "furigana": "鼻(はな)があります。",
       "english": "There is a nose."
     }
   },
@@ -3546,7 +3546,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "頭があります。",
-      "furigana": "頭があります。",
+      "furigana": "頭(あたま)があります。",
       "english": "There is a head."
     }
   },
@@ -3559,7 +3559,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "体があります。",
-      "furigana": "体があります。",
+      "furigana": "体(からだ)があります。",
       "english": "There is a body."
     }
   },
@@ -3572,7 +3572,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "病院があります。",
-      "furigana": "病院があります。",
+      "furigana": "病院(びょういん)があります。",
       "english": "There is a hospital."
     }
   },
@@ -3585,7 +3585,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "薬があります。",
-      "furigana": "薬があります。",
+      "furigana": "薬(くすり)があります。",
       "english": "There is a medicine."
     }
   },
@@ -3598,7 +3598,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "会社があります。",
-      "furigana": "会社があります。",
+      "furigana": "会社(かいしゃ)があります。",
       "english": "There is a company, corporation."
     }
   },
@@ -3611,7 +3611,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "銀行があります。",
-      "furigana": "銀行があります。",
+      "furigana": "銀行(ぎんこう)があります。",
       "english": "There is a bank."
     }
   },
@@ -3624,7 +3624,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "郵便局があります。",
-      "furigana": "郵便局があります。",
+      "furigana": "郵便局(ゆうびんきょく)があります。",
       "english": "There is a post office."
     }
   },
@@ -3637,7 +3637,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "図書館があります。",
-      "furigana": "図書館があります。",
+      "furigana": "図書館(としょかん)があります。",
       "english": "There is a library."
     }
   },
@@ -3650,7 +3650,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "公園があります。",
-      "furigana": "公園があります。",
+      "furigana": "公園(こうえん)があります。",
       "english": "There is a park."
     }
   },
@@ -3663,7 +3663,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "庭があります。",
-      "furigana": "庭があります。",
+      "furigana": "庭(にわ)があります。",
       "english": "There is a garden."
     }
   },
@@ -3676,7 +3676,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "交番があります。",
-      "furigana": "交番があります。",
+      "furigana": "交番(こうばん)があります。",
       "english": "There is a police box."
     }
   },
@@ -3754,7 +3754,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "家があります。",
-      "furigana": "家があります。",
+      "furigana": "家(いえ / うち)があります。",
       "english": "There is a house, home."
     }
   },
@@ -3767,7 +3767,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "玄関があります。",
-      "furigana": "玄関があります。",
+      "furigana": "玄関(げんかん)があります。",
       "english": "There is a entrance hall."
     }
   },
@@ -3780,7 +3780,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "お風呂があります。",
-      "furigana": "お風呂があります。",
+      "furigana": "お風呂(ふろ)があります。",
       "english": "There is a bath."
     }
   },
@@ -3793,7 +3793,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "台所があります。",
-      "furigana": "台所があります。",
+      "furigana": "台所(だいどころ)があります。",
       "english": "There is a kitchen."
     }
   },
@@ -3819,7 +3819,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "階段があります。",
-      "furigana": "階段があります。",
+      "furigana": "階段(かいだん)があります。",
       "english": "There is a stairs."
     }
   },
@@ -3858,7 +3858,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "教室があります。",
-      "furigana": "教室があります。",
+      "furigana": "教室(きょうしつ)があります。",
       "english": "There is a classroom."
     }
   },
@@ -3871,7 +3871,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "質問があります。",
-      "furigana": "質問があります。",
+      "furigana": "質問(しつもん)があります。",
       "english": "There is a question."
     }
   },
@@ -3884,7 +3884,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "宿題があります。",
-      "furigana": "宿題があります。",
+      "furigana": "宿題(しゅくだい)があります。",
       "english": "There is a homework."
     }
   },
@@ -3910,7 +3910,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "試験があります。",
-      "furigana": "試験があります。",
+      "furigana": "試験(しけん)があります。",
       "english": "There is a examination."
     }
   },
@@ -3923,7 +3923,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "意味があります。",
-      "furigana": "意味があります。",
+      "furigana": "意味(いみ)があります。",
       "english": "There is a meaning."
     }
   },
@@ -3936,7 +3936,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "漢字があります。",
-      "furigana": "漢字があります。",
+      "furigana": "漢字(かんじ)があります。",
       "english": "There is a Chinese character, kanji."
     }
   },
@@ -3949,7 +3949,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "平仮名があります。",
-      "furigana": "平仮名があります。",
+      "furigana": "平仮名(ひらがな)があります。",
       "english": "There is a Hiragana script."
     }
   },
@@ -3962,7 +3962,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "片仮名があります。",
-      "furigana": "片仮名があります。",
+      "furigana": "片仮名(かたかな)があります。",
       "english": "There is a Katakana script."
     }
   },
@@ -3975,7 +3975,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "ローマ字があります。",
-      "furigana": "ローマ字があります。",
+      "furigana": "ローマ字(じ)があります。",
       "english": "There is a Romanized Japanese alphabet."
     }
   },
@@ -3988,7 +3988,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "英語があります。",
-      "furigana": "英語があります。",
+      "furigana": "英語(えいご)があります。",
       "english": "There is a English language."
     }
   },
@@ -4001,7 +4001,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "日本語があります。",
-      "furigana": "日本語があります。",
+      "furigana": "日本語(にほんご)があります。",
       "english": "There is a Japanese language."
     }
   },
@@ -4014,7 +4014,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "国があります。",
-      "furigana": "国があります。",
+      "furigana": "国(くに)があります。",
       "english": "There is a country, nation."
     }
   },
@@ -4027,7 +4027,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "外国があります。",
-      "furigana": "外国があります。",
+      "furigana": "外国(がいこく)があります。",
       "english": "There is a foreign country."
     }
   },
@@ -4040,7 +4040,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "外国人があります。",
-      "furigana": "外国人があります。",
+      "furigana": "外国人(がいこくじん)があります。",
       "english": "There is a foreign person."
     }
   },
@@ -5392,7 +5392,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "あそこに背の高い男の人がいます。",
-      "furigana": "あそこに背(せ)の高(たか)い男(おとこ)の事(ひと)がいます。",
+      "furigana": "あそこに背(せ)の高(たか)い男(おとこ)の人(ひと)がいます。",
       "english": "There is a tall man over there."
     }
   },
@@ -5405,7 +5405,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "親切な女の人が道を教えてくれました。",
-      "furigana": "親(しん)切(せつ)な女(おんな)の事(ひと)が道(みち)を教(おし)えてくれました。",
+      "furigana": "親(しん)切(せつ)な女(おんな)の人(ひと)が道(みち)を教(おし)えてくれました。",
       "english": "A kind woman gave me directions."
     }
   },
@@ -5444,7 +5444,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "一昨日の夜、友達と会いました。",
-      "furigana": "一(おと)昨(とい)日(の)夜(よる)、友(とも)達(だち)と会(あ)いました。",
+      "furigana": "一昨日(おととい)の夜(よる)、友(とも)達(だち)と会(あ)いました。",
       "english": "I met my friend the night before yesterday."
     }
   },
@@ -5613,7 +5613,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "毎朝七時に朝ご飯を食べます。",
-      "furigana": "毎(まい)朝(あさ)七(しち)時(じ)に朝(あさ)ご苦(はん)を食(た)べます。",
+      "furigana": "毎(まい)朝(あさ)七(しち)時(じ)に朝(あさ)ご飯(はん)を食(た)べます。",
       "english": "I eat breakfast at 7 o'clock every morning."
     }
   },
@@ -5626,7 +5626,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "友達と学食で昼ご飯を食べました。",
-      "furigana": "友(とも)達(だち)と学(がく)食(しょく)で昼(ひる)ご苦(はん)を食(た)べました。",
+      "furigana": "友(とも)達(だち)と学(がく)食(しょく)で昼(ひる)ご飯(はん)を食(た)べました。",
       "english": "I ate lunch with my friend in the cafeteria."
     }
   },
@@ -5639,7 +5639,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今夜の晩ご飯はカレーライスです。",
-      "furigana": "今(こん)夜(や)の晩(ばん)ご苦(はん)はカレーライスです。",
+      "furigana": "今(こん)夜(や)の晩(ばん)ご飯(はん)はカレーライスです。",
       "english": "Tonight's dinner is curry rice."
     }
   },
@@ -5717,7 +5717,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "箸を上手に使ってご飯を食べます。",
-      "furigana": "箸(はし)を上(じょう)手(ず)に使(つか)ってご苦(はん)を食(た)べます。",
+      "furigana": "箸(はし)を上(じょう)手(ず)に使(つか)ってご飯(はん)を食(た)べます。",
       "english": "I eat meals using chopsticks skillfully."
     }
   },
@@ -6224,7 +6224,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "荷物が重かったのでタクシーを利用しました。",
-      "furigana": "荷(に)物(もつ)が重(おも)かったのでタクシーをご利(り)用(よう)しました。",
+      "furigana": "荷(に)物(もつ)が重(おも)かったのでタクシーを利(り)用(よう)しました。",
       "english": "I used a taxi because the luggage was heavy."
     }
   },
@@ -6302,7 +6302,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "朝ご飯を食べなかったのでお腹が空きました。",
-      "furigana": "朝(あさ)ご苦(はん)を食(た)べなかったのでお腹(なか)が空(す)きました。",
+      "furigana": "朝(あさ)ご飯(はん)を食(た)べなかったのでお腹(なか)が空(す)きました。",
       "english": "I became hungry because I did not eat breakfast."
     }
   },
@@ -6588,7 +6588,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "このお店のラーメンはとても美味しいです。",
-      "furigana": "このお家(みせ)のラーメンはとても美(お)味(い)しいです。",
+      "furigana": "このお店(みせ)のラーメンはとても美(お)味(い)しいです。",
       "english": "The ramen at this shop is very delicious."
     }
   },
@@ -7043,7 +7043,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Adverb",
     "example_sentence": {
       "japanese": "どうして昨日学校を休んだのですか。",
-      "furigana": "どうして昨(きのう)日(学校)を休(やす)んだのですか。",
+      "furigana": "どうして昨日(きのう)学校(がっこう)を休(やす)んだのですか。",
       "english": "Why did you take a day off school yesterday?"
     }
   },
@@ -7056,7 +7056,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Expression",
     "example_sentence": {
       "japanese": "顔を洗いました。そして、朝ご飯を食べました。",
-      "furigana": "顔(かお)を洗(あら)いました。そして、朝(あさ)ご苦(はん)を食(た)べました。",
+      "furigana": "顔(かお)を洗(あら)いました。そして、朝(あさ)ご飯(はん)を食(た)べました。",
       "english": "I washed my face. And then, I ate breakfast."
     }
   },
@@ -7108,7 +7108,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "今年で二十歳になります。",
-      "furigana": "今(こ)年(とし)で二(は)十(たち)歳(になります)。",
+      "furigana": "今(こ)年(とし)で二十歳(はたち)になります。",
       "english": "I turn twenty years old this year."
     }
   },
@@ -7420,7 +7420,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Pronoun",
     "example_sentence": {
       "japanese": "朝ご飯に何を食べましたか。",
-      "furigana": "朝(あさ)ご苦(はん)に何(なに)を食(た)べましたか。",
+      "furigana": "朝(あさ)ご飯(はん)に何(なに)を食(た)べましたか。",
       "english": "What did you eat for breakfast?"
     }
   },
@@ -7719,7 +7719,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "日本のカレーライスはとても美味しいです。",
-      "furigana": "日(に)本(ほん)のカレ—ライスはとても美(お)味(い)しいです。",
+      "furigana": "日(に)本(ほん)のカレーライスはとても美(お)味(い)しいです。",
       "english": "Japanese curry rice is very delicious."
     }
   },
@@ -8239,7 +8239,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "i-Adjective",
     "example_sentence": {
       "japanese": "レモンの果汁はとても酸っぱいです。",
-      "furigana": "レモンの果(か)汁(じゅう)はとても酸(すっ)ぱいです。",
+      "furigana": "レモンの果(か)汁(じゅう)はとても酸(す)っぱいです。",
       "english": "Lemon juice is very sour."
     }
   },
@@ -8317,7 +8317,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "私のおじは大阪で会社を経営しています。",
-      "furigana": "私(わたし)のおじは犬(おお)阪(さか)で会(かい)社(しゃ)を経(けい)営(えい)しています。",
+      "furigana": "私(わたし)のおじは大(おお)阪(さか)で会(かい)社(しゃ)を経(けい)営(えい)しています。",
       "english": "My uncle runs a company in Osaka."
     }
   },
@@ -8863,7 +8863,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "電子レンジで冷たいご飯を温めました。",
-      "furigana": "電(でん)子(し)レンジで冷(つめ)たいご苦(はん)を温(あたた)めました。",
+      "furigana": "電(でん)子(し)レンジで冷(つめ)たいご飯(はん)を温(あたた)めました。",
       "english": "I warmed up the cold rice in the microwave oven."
     }
   },
@@ -8889,7 +8889,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "スーパーで新潟産のお米を五キロ買いました。",
-      "furigana": "スーパーで新(にいがた)潟(さん)産(のお)米(こめ)を五(ご)キロ買(か)いました。",
+      "furigana": "スーパーで新(にい)潟(がた)産(さん)のお米(こめ)を五(ご)キロ買(か)いました。",
       "english": "I bought 5kg of Niigata rice at the supermarket."
     }
   },
@@ -9136,7 +9136,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "春に桜が満開の大阪城を見学しました。",
-      "furigana": "春(はる)に桜(さくら)が満(まん)開(かい)の犬(おお)阪(さか)城(じょう)を見(けん)学(がく)しました。",
+      "furigana": "春(はる)に桜(さくら)が満(まん)開(かい)の大(おお)阪(さか)城(じょう)を見(けん)学(がく)しました。",
       "english": "In spring I toured Osaka Castle amid full-bloom cherry blossoms."
     }
   },
@@ -9344,7 +9344,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Verb (Group 1 / Godan)",
     "example_sentence": {
       "japanese": "昨日のサッカーの試合は私たちのチームが勝ちました。",
-      "furigana": "昨(きのう)日(の)サッカーの試(し)合(あい)は私(わたし)たちのチームが勝(か)ちました。",
+      "furigana": "昨日(きのう)のサッカーの試(し)合(あい)は私(わたし)たちのチームが勝(か)ちました。",
       "english": "Our team won yesterday's soccer match."
     }
   },
@@ -9474,7 +9474,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "na-Adjective",
     "example_sentence": {
       "japanese": "田中さんはいつも真面目に仕事に取り組んでいます。",
-      "furigana": "田(た)中(なか)さんはいつも真(ま)面(じめ)目(に)仕(し)事(ごと)に取(と)り組(く)んでいます。",
+      "furigana": "田(た)中(なか)さんはいつも真(ま)面(じ)目(め)に仕(し)事(ごと)に取(と)り組(く)んでいます。",
       "english": "Tanaka-san always tackles work diligently."
     }
   },
@@ -9955,7 +9955,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "昨日の夕方六時頃、雨が降りました。",
-      "furigana": "昨(きのう)日(の)夕(ゆう)方(がた)六(ろく)時(じ)頃(ころ)、雨(あめ)が降(ふ)りました。",
+      "furigana": "昨日(きのう)の夕(ゆう)方(がた)六(ろく)時(じ)頃(ころ)、雨(あめ)が降(ふ)りました。",
       "english": "It rained around 6 o'clock yesterday evening."
     }
   },
@@ -10007,7 +10007,7 @@ export const N5_VOCAB_LIST: VocabData[] = [
     "part_of_speech": "Noun",
     "example_sentence": {
       "japanese": "毎朝七時半に朝ご飯を食べます。",
-      "furigana": "毎(まい)朝(あさ)七(しち)時(じ)半(はん)に朝(あさ)ご苦(はん)を食(た)べます。",
+      "furigana": "毎(まい)朝(あさ)七(しち)時(じ)半(はん)に朝(あさ)ご飯(はん)を食(た)べます。",
       "english": "I eat breakfast at 7:30 every morning."
     }
   },

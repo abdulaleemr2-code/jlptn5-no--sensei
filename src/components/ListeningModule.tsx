@@ -7,13 +7,22 @@ import { useFurigana } from '../context/FuriganaContext';
 import { useSessionGuard } from '../context/SessionGuardContext';
 import { LessonSelectorBar } from './LessonSelectorBar';
 import { FuriganaText } from '../utils/furigana';
-import { globalChokaiPlayer, speakJapanese, ChokaiPlaybackItem } from '../utils/audio';
+import {
+  globalChokaiPlayer,
+  speakJapanese,
+  ChokaiPlaybackItem,
+  PLAYBACK_SPEED_OPTIONS,
+  getAudioSupportStatus,
+  subscribeVoicesChanged,
+  AudioSupportStatus,
+} from '../utils/audio';
 import {
   Headphones,
   Play,
   Square,
   RotateCcw,
   Volume2,
+  VolumeX,
   CheckCircle2,
   XCircle,
   HelpCircle,
@@ -32,11 +41,12 @@ import {
   Sliders,
   User,
   Clock,
-  LogOut
+  LogOut,
+  AlertTriangle
 } from 'lucide-react';
 
 export const ListeningModule: React.FC = () => {
-  const { user, recordDokkaiScore } = useAuth();
+  const { user, recordListeningScore } = useAuth();
   const { theme } = useTheme();
   const { furiganaMode, setFuriganaMode } = useFurigana();
   const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
@@ -55,7 +65,9 @@ export const ListeningModule: React.FC = () => {
   const [isAnswerSubmitted, setIsAnswerSubmitted] = useState<boolean>(false);
   const [showTranscript, setShowTranscript] = useState<boolean>(false);
   const [showSsmlCode, setShowSsmlCode] = useState<boolean>(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState<number>(0.85);
+  const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
+  const [audioStatus, setAudioStatus] = useState<AudioSupportStatus>(() => getAudioSupportStatus());
+  const [voiceCheckSettled, setVoiceCheckSettled] = useState<boolean>(false);
 
   // Audio Playback State
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
@@ -68,9 +80,18 @@ export const ListeningModule: React.FC = () => {
   const [drillAnswered, setDrillAnswered] = useState<boolean>(false);
   const [drillFinished, setDrillFinished] = useState<boolean>(false);
 
-  // Stop audio on unmount
+  // Stop audio on unmount & monitor installed ja-JP speech voices
   useEffect(() => {
+    const unsubscribe = subscribeVoicesChanged((status) => {
+      setAudioStatus(status);
+      if (!status.supported || status.voicesLoaded) {
+        setVoiceCheckSettled(true);
+      }
+    });
+    const settleTimer = window.setTimeout(() => setVoiceCheckSettled(true), 1200);
     return () => {
+      unsubscribe();
+      window.clearTimeout(settleTimer);
       globalChokaiPlayer.stop();
     };
   }, []);
@@ -182,6 +203,9 @@ export const ListeningModule: React.FC = () => {
     if (isAnswerSubmitted) return;
     setUserSelectedOption(optId);
     setIsAnswerSubmitted(true);
+    const correctOpt = activeExercise.options.find((o) => o.is_correct);
+    const isCorrect = Boolean(correctOpt && optId === correctOpt.option_id);
+    recordListeningScore(activeExercise.exercise_id, isCorrect ? 1 : 0, 1);
   };
 
   // Start 5-question Drill
@@ -249,6 +273,12 @@ export const ListeningModule: React.FC = () => {
       [drillIndex]: optId,
     }));
     setDrillAnswered(true);
+    const currentQ = drillQuestions[drillIndex];
+    if (currentQ) {
+      const correctOpt = currentQ.options.find((o) => o.is_correct);
+      const isCorrect = Boolean(correctOpt && optId === correctOpt.option_id);
+      recordListeningScore(currentQ.exercise_id, isCorrect ? 1 : 0, 1);
+    }
     updateSessionProgress(drillIndex + 1, 0);
   };
 
@@ -295,7 +325,7 @@ export const ListeningModule: React.FC = () => {
               <span className="text-xs text-stone-400">•</span>
               <span className="text-xs text-stone-500 font-semibold flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-indigo-500" />
-                Natural 0.85x Pace with SSML Multi-Voice Audio
+                Multi-Voice Japanese Audio • {playbackSpeed}x Speed
               </span>
             </div>
 
@@ -309,19 +339,30 @@ export const ListeningModule: React.FC = () => {
           </div>
 
           {/* Quick Actions & Speed Controller */}
-          <div className="flex flex-wrap sm:flex-col gap-2.5 shrink-0 bg-stone-50 dark:bg-stone-800/60 p-3 rounded-2xl border border-stone-200 dark:border-stone-700 text-xs">
+          <div className={`flex flex-wrap sm:flex-col gap-2.5 shrink-0 p-3 rounded-2xl border text-xs ${
+            theme.isDark
+              ? 'bg-stone-800/60 border-stone-700'
+              : 'bg-stone-50 border-stone-200'
+          }`}>
             {/* Speed Controller */}
             <div className="flex items-center justify-between gap-3">
-              <span className="font-semibold text-stone-700 dark:text-stone-300">Speech Rate:</span>
-              <div className="flex items-center gap-1 bg-stone-200 dark:bg-stone-700 p-0.5 rounded-lg text-[10px]">
-                {[0.80, 0.85, 1.0].map((rate) => (
+              <span className={`font-semibold ${theme.textPrimary}`}>Speed:</span>
+              <div className={`flex items-center gap-1 p-0.5 rounded-lg text-[10px] ${
+                theme.isDark ? 'bg-stone-700' : 'bg-stone-200'
+              }`}>
+                {PLAYBACK_SPEED_OPTIONS.map((rate) => (
                   <button
                     key={rate}
+                    type="button"
                     onClick={() => setPlaybackSpeed(rate)}
                     className={`px-2 py-0.5 rounded font-bold transition-all ${
                       playbackSpeed === rate
-                        ? 'bg-white dark:bg-stone-900 text-indigo-600 shadow-2xs'
-                        : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
+                        ? theme.isDark
+                          ? 'bg-indigo-600 text-white shadow-2xs'
+                          : 'bg-white text-indigo-600 shadow-2xs'
+                        : theme.isDark
+                        ? 'text-stone-300 hover:text-white'
+                        : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
                     {rate}x
@@ -331,16 +372,18 @@ export const ListeningModule: React.FC = () => {
             </div>
 
             {/* Furigana Mode Toggle (Synced Globally) */}
-            <div className="flex items-center justify-between gap-3 pt-1 border-t border-stone-200 dark:border-stone-700">
+            <div className={`flex items-center justify-between gap-3 pt-1 border-t ${theme.id === 'indigo' ? 'border-[#1E305C]' : 'border-stone-200 dark:border-stone-700'}`}>
               <span className="font-semibold text-stone-700 dark:text-stone-300">Furigana:</span>
-              <div className="flex items-center gap-1 bg-stone-200 dark:bg-stone-700 p-0.5 rounded-lg text-[10px]">
+              <div className={`flex items-center gap-1 p-0.5 rounded-lg text-[10px] ${theme.id === 'indigo' ? 'bg-[#0B1329]/80' : 'bg-stone-200 dark:bg-stone-700'}`}>
                 {(['always', 'hover', 'hide'] as const).map((mode) => (
                   <button
                     key={mode}
                     onClick={() => setFuriganaMode(mode)}
                     className={`px-2 py-0.5 rounded capitalize font-bold transition-all ${
                       furiganaMode === mode
-                        ? 'bg-white dark:bg-stone-900 text-indigo-600 shadow-2xs'
+                        ? `${theme.id === 'indigo' ? 'bg-[#1E305C] text-indigo-200' : 'bg-white dark:bg-stone-900 text-indigo-600'} shadow-2xs`
+                        : theme.id === 'indigo'
+                        ? 'text-slate-300 hover:text-white'
                         : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
                     }`}
                   >
@@ -351,12 +394,14 @@ export const ListeningModule: React.FC = () => {
             </div>
 
             {/* Mode Switcher */}
-            <div className="flex items-center gap-1.5 pt-1 border-t border-stone-200 dark:border-stone-700">
+            <div className={`flex items-center gap-1.5 pt-1 border-t ${theme.id === 'indigo' ? 'border-[#1E305C]' : 'border-stone-200 dark:border-stone-700'}`}>
               <button
                 onClick={() => handleSwitchView('browse')}
                 className={`flex-1 py-1.5 px-2.5 rounded-xl font-bold transition-all flex items-center justify-center gap-1 ${
                   viewMode === 'browse'
                     ? 'bg-indigo-600 text-white shadow-2xs'
+                    : theme.id === 'indigo'
+                    ? 'bg-[#0B1329]/80 text-slate-200 border border-[#1E305C]'
                     : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700'
                 }`}
               >
@@ -368,6 +413,8 @@ export const ListeningModule: React.FC = () => {
                 className={`flex-1 py-1.5 px-2.5 rounded-xl font-bold transition-all flex items-center justify-center gap-1 ${
                   viewMode === 'drill'
                     ? 'bg-indigo-600 text-white shadow-2xs'
+                    : theme.id === 'indigo'
+                    ? 'bg-[#0B1329]/80 text-indigo-300 border border-[#1E305C]'
                     : 'bg-white dark:bg-stone-900 text-indigo-600 dark:text-indigo-400 border border-stone-200 dark:border-stone-700'
                 }`}
               >
@@ -377,6 +424,32 @@ export const ListeningModule: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Voice Availability Notice */}
+        {!audioStatus.supported && (
+          <div className={`mt-4 p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
+            theme.isDark
+              ? 'bg-rose-950/40 border-rose-800/70 text-rose-200'
+              : 'bg-rose-50 border-rose-200 text-rose-900'
+          }`}>
+            <VolumeX className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              Speech playback is not supported in this browser. You can still complete every exercise by revealing the Japanese transcript below.
+            </span>
+          </div>
+        )}
+        {audioStatus.supported && voiceCheckSettled && !audioStatus.hasJapaneseVoice && (
+          <div className={`mt-4 p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
+            theme.isDark
+              ? 'bg-amber-950/40 border-amber-800/70 text-amber-200'
+              : 'bg-amber-50 border-amber-200 text-amber-900'
+          }`}>
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              No Japanese (<code>ja-JP</code>) speech voice was detected on this device. Audio will fall back to your browser&apos;s default voice — for natural pronunciation, install a Japanese voice pack in your OS/browser settings or reveal the dialogue transcript.
+            </span>
+          </div>
+        )}
       </section>
 
       {/* 2. MODE A: BROWSE & STUDY EXERCISES */}
@@ -417,6 +490,8 @@ export const ListeningModule: React.FC = () => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                       selectedCategory === cat.id
                         ? 'bg-indigo-600 text-white shadow-2xs'
+                        : theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                         : theme.isDark
                         ? 'bg-stone-800 text-stone-300 hover:bg-stone-700'
                         : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
@@ -445,7 +520,9 @@ export const ListeningModule: React.FC = () => {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search audio topics..."
                   className={`w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border focus:outline-hidden focus:ring-2 focus:ring-indigo-500 ${
-                    theme.isDark
+                    theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/80 border-[#1E305C] text-white'
+                      : theme.isDark
                       ? 'bg-stone-800 border-stone-700 text-white'
                       : 'bg-stone-50 border-stone-200 text-stone-900'
                   }`}
@@ -482,6 +559,8 @@ export const ListeningModule: React.FC = () => {
                         isSelected
                           ? 'border-indigo-600 ring-2 ring-indigo-500/20 shadow-xs ' +
                             (theme.isDark ? 'bg-indigo-950/40 text-white' : 'bg-indigo-50/70 text-indigo-950')
+                          : theme.id === 'indigo'
+                          ? 'bg-[#131F3F] border-[#1E305C] hover:bg-[#1E305C]/60 text-slate-100'
                           : theme.isDark
                           ? 'bg-stone-800/80 border-stone-700 hover:bg-stone-800 text-stone-200'
                           : 'bg-white border-stone-200 hover:bg-stone-50 text-stone-800'
@@ -563,6 +642,8 @@ export const ListeningModule: React.FC = () => {
                 <div className={`p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   isPlayingAudio
                     ? 'bg-indigo-50/60 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800'
+                    : theme.id === 'indigo'
+                    ? 'bg-[#0B1329]/70 border-[#1E305C]'
                     : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700'
                 }`}>
                   <div className="flex items-center gap-4">
@@ -688,7 +769,9 @@ export const ListeningModule: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activeExercise.options.map((opt) => {
                       const isSelected = userSelectedOption === opt.option_id;
-                      let btnStyle = theme.isDark
+                      let btnStyle = theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/60 border-[#1E305C] text-slate-100 hover:bg-[#1E305C]/60'
+                        : theme.isDark
                         ? 'bg-stone-800 border-stone-700 text-stone-200 hover:bg-stone-750'
                         : 'bg-stone-50 border-stone-200 text-stone-900 hover:bg-stone-100';
 
@@ -747,7 +830,11 @@ export const ListeningModule: React.FC = () => {
                   </div>
 
                   {showTranscript && (
-                    <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 space-y-3 animate-fade-in">
+                    <div className={`p-4 rounded-2xl border space-y-3 animate-fade-in ${
+                      theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                        : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200 dark:border-stone-700'
+                    }`}>
                       <div className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
                         Dialogue Turn-by-Turn Transcript:
                       </div>
@@ -763,6 +850,8 @@ export const ListeningModule: React.FC = () => {
                               className={`p-3.5 rounded-xl border transition-colors space-y-1.5 ${
                                 currentPlaybackStep === tIdx + 1
                                   ? 'bg-indigo-100/60 border-indigo-300 dark:bg-indigo-950/60 dark:border-indigo-700 ring-2 ring-indigo-400'
+                                  : theme.id === 'indigo'
+                                  ? 'bg-[#131F3F] border-[#1E305C]'
                                   : 'bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700'
                               }`}
                             >
@@ -797,7 +886,11 @@ export const ListeningModule: React.FC = () => {
 
                 {/* 6. Explanation & Key Vocabulary (Revealed after answer) */}
                 {isAnswerSubmitted && (
-                  <div className="p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 space-y-4 animate-fade-in">
+                  <div className={`p-5 rounded-2xl border space-y-4 animate-fade-in ${
+                    theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                      : 'bg-stone-50 dark:bg-stone-800/80 border-stone-200 dark:border-stone-700'
+                  }`}>
                     <div className="flex items-center gap-2 font-bold text-sm text-stone-900 dark:text-stone-100">
                       <Sparkles className="w-4 h-4 text-amber-500" />
                       <span>Pedagogical Analysis & Key Vocabulary</span>
@@ -808,7 +901,7 @@ export const ListeningModule: React.FC = () => {
                     </p>
 
                     {/* Key Vocabulary chips */}
-                    <div className="space-y-1.5 pt-2 border-t border-stone-200 dark:border-stone-700">
+                    <div className={`space-y-1.5 pt-2 border-t ${theme.id === 'indigo' ? 'border-[#1E305C]' : 'border-stone-200 dark:border-stone-700'}`}>
                       <div className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
                         Essential N5 Vocabulary in this dialogue:
                       </div>
@@ -816,7 +909,11 @@ export const ListeningModule: React.FC = () => {
                         {activeExercise.explanation.key_vocabulary.map((vocab, vIdx) => (
                           <div
                             key={vIdx}
-                            className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-xs"
+                            className={`flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs ${
+                              theme.id === 'indigo'
+                                ? 'bg-[#131F3F] border-[#1E305C]'
+                                : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700'
+                            }`}
                           >
                             <span className="font-bold font-jp text-indigo-600 dark:text-indigo-400">
                               {vocab.word}
@@ -891,18 +988,48 @@ export const ListeningModule: React.FC = () => {
                     </h3>
                   </div>
 
-                  <button
-                    onClick={() => handlePlayFullAudio(drillQuestions[drillIndex])}
-                    className={`px-4 py-2 rounded-xl text-white font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 shrink-0 ${
-                      isPlayingAudio ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'
-                    }`}
-                  >
-                    <Volume2 className="w-4 h-4" />
-                    <span>{isPlayingAudio ? 'Stop' : 'Play Audio'}</span>
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <div className={`hidden sm:flex items-center gap-0.5 p-0.5 rounded-lg text-[10px] border ${
+                      theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/80 border-[#1E305C]'
+                        : theme.isDark
+                        ? 'bg-stone-900 border-indigo-800'
+                        : 'bg-white border-indigo-200'
+                    }`}>
+                      {PLAYBACK_SPEED_OPTIONS.map((rate) => (
+                        <button
+                          key={rate}
+                          type="button"
+                          onClick={() => setPlaybackSpeed(rate)}
+                          className={`px-1.5 py-0.5 rounded font-bold transition-all ${
+                            playbackSpeed === rate
+                              ? 'bg-indigo-600 text-white'
+                              : theme.isDark
+                              ? 'text-stone-300'
+                              : 'text-stone-600'
+                          }`}
+                        >
+                          {rate}x
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      onClick={() => handlePlayFullAudio(drillQuestions[drillIndex])}
+                      className={`px-4 py-2 rounded-xl text-white font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 shrink-0 ${
+                        isPlayingAudio ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'
+                      }`}
+                    >
+                      <Volume2 className="w-4 h-4" />
+                      <span>{isPlayingAudio ? 'Stop' : 'Play Audio'}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 space-y-1">
+                <div className={`p-4 rounded-2xl border space-y-1 ${
+                  theme.id === 'indigo'
+                    ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                    : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200 dark:border-stone-700'
+                }`}>
                   <div className="text-xs font-bold text-stone-500">Question Prompt (質問):</div>
                   <div className="text-base font-bold font-jp text-stone-900 dark:text-stone-100">
                     <FuriganaText
@@ -916,7 +1043,9 @@ export const ListeningModule: React.FC = () => {
                 <div className="grid grid-cols-1 gap-2.5">
                   {drillQuestions[drillIndex].options.map((opt) => {
                     const isSelected = drillAnswers[drillIndex] === opt.option_id;
-                    let optStyle = theme.isDark
+                    let optStyle = theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/60 border-[#1E305C] text-slate-100 hover:bg-[#1E305C]/60'
+                      : theme.isDark
                       ? 'bg-stone-800 border-stone-700 text-stone-200 hover:bg-stone-750'
                       : 'bg-stone-50 border-stone-200 text-stone-900 hover:bg-stone-100';
 
@@ -956,7 +1085,11 @@ export const ListeningModule: React.FC = () => {
 
                 {/* Explanation */}
                 {drillAnswered && (
-                  <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+                  <div className={`p-4 rounded-2xl border text-xs leading-relaxed ${
+                    theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/70 border-[#1E305C] text-slate-200'
+                      : 'bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300'
+                  }`}>
                     <span className="font-bold text-stone-900 dark:text-stone-100 block mb-1">
                       Explanation:
                     </span>
@@ -1013,7 +1146,11 @@ export const ListeningModule: React.FC = () => {
 
                 <button
                   onClick={() => setViewMode('browse')}
-                  className="px-5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800 font-bold text-xs transition-colors"
+                  className={`px-5 py-2.5 rounded-xl border font-bold text-xs transition-colors ${
+                    theme.id === 'indigo'
+                      ? 'border-[#1E305C] text-slate-200 hover:bg-[#1E305C]/60'
+                      : 'border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800'
+                  }`}
                 >
                   Back to Listening Exercises
                 </button>

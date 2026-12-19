@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 
 export const VocabModule: React.FC = () => {
-  const { user, toggleVocabMastered } = useAuth();
+  const { user, toggleVocabMastered, queueMissedItem, reviewSrsItem } = useAuth();
   const { furiganaMode, setFuriganaMode } = useFurigana();
   const { registerSession, updateSessionProgress, clearSession, requestExit, activeSession } = useSessionGuard();
   const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
@@ -110,8 +110,14 @@ export const VocabModule: React.FC = () => {
     if (quizAnswered) return;
     setSelectedOption(idx);
     setQuizAnswered(true);
-    if (idx === quizQuestions[quizQuestionIndex].correctIndex) {
+    const currentItem = quizQuestions[quizQuestionIndex];
+    if (idx === currentItem.correctIndex) {
       setQuizScore((prev) => prev + 1);
+      if (user.progress_tracker.srsQueue?.[`vocab:${currentItem.vocab.vocab_id}`]) {
+        reviewSrsItem('vocab', currentItem.vocab.vocab_id, 4);
+      }
+    } else {
+      queueMissedItem(currentItem.vocab.vocab_id, 'vocab');
     }
     updateSessionProgress(quizQuestionIndex + 1, 0);
   };

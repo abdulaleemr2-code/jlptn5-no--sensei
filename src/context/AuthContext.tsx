@@ -1,5 +1,13 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { UserProfile, ProgressTracker } from '../types';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import {
+  UserProfile,
+  ProgressTracker,
+  ListeningScoreEntry,
+  MockTestHistoryEntry,
+  SrsItemType,
+  SrsReviewItem,
+} from '../types';
+import { applySm2Review, buildSrsKey, queueMissedSrsItem, Sm2Quality } from '../utils/srs';
 
 const GUEST_USER: UserProfile = {
   user_id: 'usr_guest',
@@ -11,6 +19,10 @@ const GUEST_USER: UserProfile = {
     mastered_vocab: [],
     completed_grammar: [],
     dokkai_scores: {},
+    listening_scores: {},
+    listeningScores: [],
+    mockTestHistory: [],
+    srsQueue: {},
   },
   streak_count: 1,
   last_active_date: new Date().toISOString().split('T')[0],
@@ -32,13 +44,17 @@ interface AuthContextType {
   toggleVocabMastered: (vocabId: string) => void;
   toggleGrammarCompleted: (grammarId: string) => void;
   recordDokkaiScore: (exerciseId: string, score: number, total: number) => void;
+  recordListeningScore: (exerciseId: string, score: number, total: number) => void;
+  recordMockTestResult: (entry: MockTestHistoryEntry) => void;
+  queueMissedItem: (itemId: string, itemType: SrsItemType) => void;
+  reviewSrsItem: (itemType: SrsItemType, itemId: string, quality: Sm2Quality) => void;
   resetProgress: () => void;
   resetStreakToDayOne: () => Promise<boolean>;
   updateStreakCount: (streak: number) => Promise<boolean>;
   getUserPayloadJSON: () => string;
 }
 
-const TOKEN_KEY = 'jlpt_n5_session_token';
+const LEGACY_TOKEN_KEY = 'jlpt_n5_session_token';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -47,60 +63,83 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [authError, setAuthError] = useState<string | null>(null);
+  // Session token lives strictly in memory (never localStorage/sessionStorage).
+  const sessionTokenRef = useRef<string | null>(null);
+  const latestUserRef = useRef<UserProfile | null>(null);
+  latestUserRef.current = user;
+
+  const buildAuthHeaders = useCallback((includeJson = false): Record<string, string> => {
+    const headers: Record<string, string> = {
+      'X-Requested-With': 'XMLHttpRequest',
+    };
+    if (includeJson) {
+      headers['Content-Type'] = 'application/json';
+    }
+    if (sessionTokenRef.current) {
+      headers['Authorization'] = `Bearer ${sessionTokenRef.current}`;
+    }
+    return headers;
+  }, []);
+
+  const clearClientSession = useCallback(() => {
+    sessionTokenRef.current = null;
+    try {
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setUser(null);
+    setIsAuthenticated(false);
+  }, []);
 
   // Helper: sync progress to backend storage
   const syncToBackend = useCallback(async (updatedTracker: ProgressTracker, streak?: number) => {
     try {
-      const token = localStorage.getItem(TOKEN_KEY);
-      if (!token) return;
-
-      await fetch('/api/auth/sync', {
+      const response = await fetch('/api/auth/sync', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
+        credentials: 'include',
+        headers: buildAuthHeaders(true),
         body: JSON.stringify({
           progress_tracker: updatedTracker,
           streak_count: streak,
         }),
       });
+      if (response.status === 401) {
+        clearClientSession();
+      }
     } catch (err) {
       console.warn('Failed to sync progress to backend:', err);
     }
-  }, []);
+  }, [buildAuthHeaders, clearClientSession]);
 
-  // Check stored session at backend on app load/reload
+  // Verify HttpOnly session cookie (or clean legacy localStorage token) on app load/reload
   useEffect(() => {
     const verifyStoredSession = async () => {
       try {
-        const storedToken = localStorage.getItem(TOKEN_KEY);
-        if (!storedToken) {
-          setIsLoading(false);
-          setIsAuthenticated(false);
-          return;
+        try {
+          localStorage.removeItem(LEGACY_TOKEN_KEY);
+        } catch {
+          // ignore
         }
 
-        // Call backend /api/auth/me to automatically log in with stored data
         const response = await fetch('/api/auth/me', {
-          headers: {
-            Authorization: `Bearer ${storedToken}`,
-          },
+          credentials: 'include',
+          headers: buildAuthHeaders(false),
         });
 
         if (response.ok) {
           const data = await response.json();
           if (data.success && data.user) {
+            if (typeof data.token === 'string') {
+              sessionTokenRef.current = data.token;
+            }
             setUser(data.user);
             setIsAuthenticated(true);
           } else {
-            localStorage.removeItem(TOKEN_KEY);
-            setIsAuthenticated(false);
+            clearClientSession();
           }
         } else {
-          // Token invalid or expired at backend
-          localStorage.removeItem(TOKEN_KEY);
-          setIsAuthenticated(false);
+          clearClientSession();
         }
       } catch (err) {
         console.error('Session verification failed:', err);
@@ -111,14 +150,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     verifyStoredSession();
-  }, []);
+  }, [buildAuthHeaders, clearClientSession]);
 
   const loginWithEmail = async (email: string, pass: string): Promise<boolean> => {
     setAuthError(null);
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
         body: JSON.stringify({
           email,
           password: pass,
@@ -132,7 +175,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return false;
       }
 
-      localStorage.setItem(TOKEN_KEY, data.token);
+      sessionTokenRef.current = typeof data.token === 'string' ? data.token : null;
       setUser(data.user);
       setIsAuthenticated(true);
       return true;
@@ -147,7 +190,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const response = await fetch('/api/auth/register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
         body: JSON.stringify({
           email,
           password: pass,
@@ -162,7 +209,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return false;
       }
 
-      localStorage.setItem(TOKEN_KEY, data.token);
+      sessionTokenRef.current = typeof data.token === 'string' ? data.token : null;
       setUser(data.user);
       setIsAuthenticated(true);
       return true;
@@ -177,7 +224,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
         body: JSON.stringify({
           email: 'google.student@gmail.com',
           name: 'Google Learner',
@@ -191,7 +242,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return false;
       }
 
-      localStorage.setItem(TOKEN_KEY, data.token);
+      sessionTokenRef.current = typeof data.token === 'string' ? data.token : null;
       setUser(data.user);
       setIsAuthenticated(true);
       return true;
@@ -206,7 +257,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
         body: JSON.stringify({
           email: 'apple.learner@icloud.com',
           name: 'Apple Learner',
@@ -220,7 +275,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return false;
       }
 
-      localStorage.setItem(TOKEN_KEY, data.token);
+      sessionTokenRef.current = typeof data.token === 'string' ? data.token : null;
       setUser(data.user);
       setIsAuthenticated(true);
       return true;
@@ -236,21 +291,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     try {
-      const token = localStorage.getItem(TOKEN_KEY);
-      if (token) {
-        await fetch('/api/auth/logout', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-      }
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include',
+        headers: buildAuthHeaders(false),
+      });
     } catch {
-      // ignore
+      // ignore network error during logout
     } finally {
-      localStorage.removeItem(TOKEN_KEY);
-      setUser(null);
-      setIsAuthenticated(false);
+      clearClientSession();
     }
   };
 
@@ -323,6 +372,74 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     syncToBackend(updatedTracker, currentProfile.streak_count);
   };
 
+  const commitTrackerChange = (updater: (current: ProgressTracker) => ProgressTracker) => {
+    const currentProfile = latestUserRef.current || GUEST_USER;
+    const updatedTracker = updater(currentProfile.progress_tracker);
+    const updatedUser: UserProfile = {
+      ...currentProfile,
+      progress_tracker: updatedTracker,
+    };
+    latestUserRef.current = updatedUser;
+    setUser(updatedUser);
+    syncToBackend(updatedTracker, currentProfile.streak_count);
+  };
+
+  const recordListeningScore = (exerciseId: string, score: number, total: number) => {
+    commitTrackerChange((tracker) => {
+      const nowIso = new Date().toISOString();
+      const today = nowIso.split('T')[0];
+      const entry: ListeningScoreEntry = {
+        id: `ls_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        exercise_id: exerciseId,
+        score,
+        total,
+        date: today,
+        timestamp: nowIso,
+      };
+      return {
+        ...tracker,
+        listening_scores: {
+          ...(tracker.listening_scores || {}),
+          [exerciseId]: { score, total, date: today },
+        },
+        listeningScores: [entry, ...(tracker.listeningScores || [])].slice(0, 100),
+      };
+    });
+  };
+
+  const recordMockTestResult = (entry: MockTestHistoryEntry) => {
+    commitTrackerChange((tracker) => ({
+      ...tracker,
+      mockTestHistory: [entry, ...(tracker.mockTestHistory || [])].slice(0, 50),
+    }));
+  };
+
+  const queueMissedItem = (itemId: string, itemType: SrsItemType) => {
+    if (!itemId) return;
+    commitTrackerChange((tracker) => ({
+      ...tracker,
+      srsQueue: queueMissedSrsItem(tracker.srsQueue, itemId, itemType),
+    }));
+  };
+
+  const reviewSrsItem = (itemType: SrsItemType, itemId: string, quality: Sm2Quality) => {
+    const currentProfile = latestUserRef.current || GUEST_USER;
+    const key = buildSrsKey(itemType, itemId);
+    if (!currentProfile.progress_tracker.srsQueue?.[key]) return;
+    commitTrackerChange((tracker) => {
+      const currentQueue: Record<string, SrsReviewItem> = {
+        ...(tracker.srsQueue || {}),
+      };
+      const existing = currentQueue[key];
+      if (!existing) return tracker;
+      currentQueue[key] = applySm2Review(existing, quality);
+      return {
+        ...tracker,
+        srsQueue: currentQueue,
+      };
+    });
+  };
+
   const resetProgress = () => {
     const currentProfile = user || GUEST_USER;
     const resetTracker: ProgressTracker = {
@@ -330,6 +447,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       mastered_vocab: [],
       completed_grammar: [],
       dokkai_scores: {},
+      listening_scores: {},
+      listeningScores: [],
+      mockTestHistory: [],
+      srsQueue: {},
     };
     const updatedUser = {
       ...currentProfile,
@@ -352,21 +473,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(updatedUser);
 
     try {
-      const token = localStorage.getItem(TOKEN_KEY);
-      if (token) {
-        const response = await fetch('/api/auth/reset-streak', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ streak_count: sanitizedStreak }),
-        });
-        if (response.ok) {
-          const data = await response.json();
-          if (data.success && data.user) {
-            setUser(data.user);
-          }
+      const response = await fetch('/api/auth/reset-streak', {
+        method: 'POST',
+        credentials: 'include',
+        headers: buildAuthHeaders(true),
+        body: JSON.stringify({ streak_count: sanitizedStreak }),
+      });
+      if (response.status === 401) {
+        clearClientSession();
+        return false;
+      }
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success && data.user) {
+          setUser(data.user);
         }
       }
       return true;
@@ -413,6 +533,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         toggleVocabMastered,
         toggleGrammarCompleted,
         recordDokkaiScore,
+        recordListeningScore,
+        recordMockTestResult,
+        queueMissedItem,
+        reviewSrsItem,
         resetProgress,
         resetStreakToDayOne,
         updateStreakCount,

@@ -60,32 +60,29 @@ export const DokkaiModule: React.FC = () => {
     return d.drill_type === drillTypeFilter;
   });
 
-  // Drill countdown timer effect
+  // Drill countdown timer effect (pure state updaters only)
   useEffect(() => {
-    let timer: any = null;
-    if (activeDrill && !isDrillSubmitted) {
-      timer = setInterval(() => {
-        setDrillElapsed((prev) => {
-          const next = prev + 1;
-          updateSessionProgress(selectedOptionId !== null ? 1 : 0, next);
-          return next;
-        });
+    if (!activeDrill || isDrillSubmitted) return;
+    const timer = setInterval(() => {
+      setDrillElapsed((prev) => prev + 1);
+      setDrillTimeRemaining((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [activeDrill, isDrillSubmitted]);
 
-        setDrillTimeRemaining((prev) => {
-          if (prev <= 1) {
-            // Auto submit when time expires
-            clearInterval(timer);
-            handleAutoSubmitDrill();
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
+  // Sync session guard progress after render instead of inside a state updater
+  useEffect(() => {
+    if (activeDrill && !isDrillSubmitted) {
+      updateSessionProgress(selectedOptionId !== null ? 1 : 0, drillElapsed);
     }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [activeDrill, isDrillSubmitted, selectedOptionId, updateSessionProgress]);
+  }, [activeDrill, isDrillSubmitted, selectedOptionId, drillElapsed, updateSessionProgress]);
+
+  // Auto-submit when drill countdown expires
+  useEffect(() => {
+    if (activeDrill && !isDrillSubmitted && drillTimeRemaining === 0 && drillElapsed > 0) {
+      handleAutoSubmitDrill();
+    }
+  }, [activeDrill, isDrillSubmitted, drillTimeRemaining, drillElapsed]);
 
   // Start a new interactive drill
   const handleStartDrill = (drill: ReadingDokkaiDrillData) => {
@@ -267,7 +264,11 @@ export const DokkaiModule: React.FC = () => {
 
         {/* Quick View Mode Switcher */}
         <div className="flex flex-col gap-2 shrink-0">
-          <div className="flex items-center p-1 rounded-2xl bg-stone-100 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700">
+          <div className={`flex items-center p-1 rounded-2xl border ${
+            theme.id === 'indigo'
+              ? 'bg-[#0B1329]/80 border-[#1E305C]'
+              : 'bg-stone-100 dark:bg-stone-800/80 border-stone-200 dark:border-stone-700'
+          }`}>
             <button
               onClick={() => {
                 if (activeDrill) {
@@ -282,7 +283,9 @@ export const DokkaiModule: React.FC = () => {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'drills'
-                  ? 'bg-white dark:bg-stone-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
+                  ? `${theme.cardClass} text-emerald-700 dark:text-emerald-300 shadow-xs`
+                  : theme.id === 'indigo'
+                  ? 'text-slate-300 hover:text-white'
                   : 'text-stone-600 dark:text-stone-300 hover:text-stone-900'
               }`}
             >
@@ -307,13 +310,17 @@ export const DokkaiModule: React.FC = () => {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'passages'
-                  ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs'
+                  ? `${theme.cardClass} ${theme.textPrimary} shadow-xs`
+                  : theme.id === 'indigo'
+                  ? 'text-slate-300 hover:text-white'
                   : 'text-stone-600 dark:text-stone-300 hover:text-stone-900'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5 text-stone-500" />
               <span>Passage Library</span>
-              <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300 font-bold">
+              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                theme.id === 'indigo' ? 'bg-[#1E305C] text-slate-200' : 'bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300'
+              }`}>
                 {N5_DOKKAI_LIST.length}
               </span>
             </button>
@@ -336,6 +343,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all ${
                 drillTypeFilter === 'all'
                   ? 'bg-stone-900 text-white shadow-xs dark:bg-stone-100 dark:text-stone-900'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
@@ -346,6 +355,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1 ${
                 drillTypeFilter === 'speed_reading'
                   ? 'bg-emerald-600 text-white shadow-xs'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
@@ -357,6 +368,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1 ${
                 drillTypeFilter === 'targeted_passage'
                   ? 'bg-blue-600 text-white shadow-xs'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
@@ -368,6 +381,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1 ${
                 drillTypeFilter === 'info_search'
                   ? 'bg-purple-600 text-white shadow-xs'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
@@ -382,6 +397,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all ${
                 passageTypeFilter === 'all'
                   ? 'bg-stone-900 text-white shadow-xs dark:bg-stone-100 dark:text-stone-900'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
               }`}
             >
@@ -392,6 +409,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all ${
                 passageTypeFilter === 'short_memo'
                   ? 'bg-emerald-600 text-white shadow-xs'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300'
               }`}
             >
@@ -402,6 +421,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all ${
                 passageTypeFilter === 'short_story'
                   ? 'bg-blue-600 text-white shadow-xs'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300'
               }`}
             >
@@ -412,6 +433,8 @@ export const DokkaiModule: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all ${
                 passageTypeFilter === 'info_retrieval'
                   ? 'bg-purple-600 text-white shadow-xs'
+                  : theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/80 text-slate-200 hover:bg-[#1E305C]'
                   : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300'
               }`}
             >
@@ -421,7 +444,11 @@ export const DokkaiModule: React.FC = () => {
         )}
 
         {/* Furigana Mode Toggle (Synced Globally) */}
-        <div className="flex items-center gap-1.5 self-end sm:self-center text-xs bg-stone-100 dark:bg-stone-800/80 p-1 rounded-xl border border-stone-200 dark:border-stone-700">
+        <div className={`flex items-center gap-1.5 self-end sm:self-center text-xs p-1 rounded-xl border ${
+          theme.id === 'indigo'
+            ? 'bg-[#0B1329]/80 border-[#1E305C]'
+            : 'bg-stone-100 dark:bg-stone-800/80 border-stone-200 dark:border-stone-700'
+        }`}>
           <span className="text-[11px] font-semibold text-stone-500 px-2 flex items-center gap-1">
             <Eye className="w-3 h-3" /> Furigana:
           </span>
@@ -429,7 +456,9 @@ export const DokkaiModule: React.FC = () => {
             onClick={() => setFuriganaMode('always')}
             className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
               furiganaMode === 'always'
-                ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-2xs'
+                ? `${theme.cardClass} ${theme.textPrimary} shadow-2xs`
+                : theme.id === 'indigo'
+                ? 'text-slate-300 hover:text-white'
                 : 'text-stone-600 dark:text-stone-400'
             }`}
           >
@@ -439,7 +468,9 @@ export const DokkaiModule: React.FC = () => {
             onClick={() => setFuriganaMode('hover')}
             className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
               furiganaMode === 'hover'
-                ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-2xs'
+                ? `${theme.cardClass} ${theme.textPrimary} shadow-2xs`
+                : theme.id === 'indigo'
+                ? 'text-slate-300 hover:text-white'
                 : 'text-stone-600 dark:text-stone-400'
             }`}
           >
@@ -449,7 +480,9 @@ export const DokkaiModule: React.FC = () => {
             onClick={() => setFuriganaMode('hide')}
             className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
               furiganaMode === 'hide'
-                ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-2xs'
+                ? `${theme.cardClass} ${theme.textPrimary} shadow-2xs`
+                : theme.id === 'indigo'
+                ? 'text-slate-300 hover:text-white'
                 : 'text-stone-600 dark:text-stone-400'
             }`}
           >
@@ -494,6 +527,8 @@ export const DokkaiModule: React.FC = () => {
                     className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border font-mono text-xs font-bold ${
                       drillTimeRemaining <= 30 && !isDrillSubmitted
                         ? 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 animate-pulse'
+                        : theme.id === 'indigo'
+                        ? 'bg-[#0B1329]/80 text-slate-200 border-[#1E305C]'
                         : 'bg-stone-50 dark:bg-stone-800 text-stone-700 dark:text-stone-200 border-stone-200 dark:border-stone-700'
                     }`}
                   >
@@ -505,7 +540,11 @@ export const DokkaiModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => speakJapanese(activeDrill.passage.text)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 text-xs font-bold transition-colors"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                      theme.id === 'indigo'
+                        ? 'bg-[#1E305C] hover:bg-[#283E73] text-slate-100'
+                        : 'bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200'
+                    }`}
                   >
                     <Volume2 className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Listen</span>
@@ -525,7 +564,11 @@ export const DokkaiModule: React.FC = () => {
               </div>
 
               {/* Japanese Passage Card with Furigana */}
-              <div className="bg-stone-50/80 dark:bg-stone-800/40 p-6 sm:p-7 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-2xs">
+              <div className={`p-6 sm:p-7 rounded-2xl border shadow-2xs ${
+                theme.id === 'indigo'
+                  ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                  : 'bg-stone-50/80 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700'
+              }`}>
                 <div className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3 flex items-center justify-between">
                   <span>Japanese Reading Passage (本文)</span>
                   <span className="text-[11px] text-stone-500 font-mono">
@@ -565,7 +608,9 @@ export const DokkaiModule: React.FC = () => {
                     const isSelected = selectedOptionId === opt.option_id;
                     const isCorrect = opt.is_correct;
 
-                    let optClass = 'bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-emerald-300 hover:bg-emerald-50/30';
+                    let optClass = theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/60 border-[#1E305C] text-slate-200 hover:border-emerald-500/60 hover:bg-emerald-950/30'
+                      : 'bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-emerald-300 hover:bg-emerald-50/30';
 
                     if (isDrillSubmitted) {
                       if (isCorrect) {
@@ -573,7 +618,9 @@ export const DokkaiModule: React.FC = () => {
                       } else if (isSelected && !isCorrect) {
                         optClass = 'bg-rose-100/90 border-rose-300 text-rose-950 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-600';
                       } else {
-                        optClass = 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700 text-stone-400 opacity-60';
+                        optClass = theme.id === 'indigo'
+                          ? 'bg-[#0B1329]/40 border-[#1E305C]/70 text-slate-400 opacity-60'
+                          : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700 text-stone-400 opacity-60';
                       }
                     } else if (isSelected) {
                       optClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-500 font-semibold shadow-2xs';
@@ -614,7 +661,11 @@ export const DokkaiModule: React.FC = () => {
 
                 {/* Detailed Answer Breakdown (Schema 2 Requirement) */}
                 {isDrillSubmitted && (
-                  <div className="mt-5 p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 space-y-3 animate-in fade-in duration-200">
+                  <div className={`mt-5 p-5 rounded-2xl border space-y-3 animate-in fade-in duration-200 ${
+                    theme.id === 'indigo'
+                      ? 'bg-[#0B1329]/70 border-[#1E305C]'
+                      : 'bg-stone-50 dark:bg-stone-800/60 border-stone-200 dark:border-stone-700'
+                  }`}>
                     <div className="font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5 uppercase tracking-wide text-xs">
                       <BookOpen className="w-4 h-4 text-emerald-600" />
                       <span>Detailed Answer Breakdown & Linguistic Explanation:</span>
@@ -634,7 +685,11 @@ export const DokkaiModule: React.FC = () => {
                           {activeDrill.question.explanation.key_words.map((kw, i) => (
                             <div
                               key={i}
-                              className="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-700/60 border border-stone-200 dark:border-stone-600 text-xs flex items-center gap-1.5"
+                              className={`px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1.5 ${
+                                theme.id === 'indigo'
+                                  ? 'bg-[#131F3F] border-[#1E305C]'
+                                  : 'bg-white dark:bg-stone-700/60 border-stone-200 dark:border-stone-600'
+                              }`}
                             >
                               <span className="font-bold font-jp text-stone-900 dark:text-stone-100">{kw.word}</span>
                               <span className="text-[11px] text-stone-400 font-jp">({kw.reading})</span>
@@ -790,6 +845,8 @@ export const DokkaiModule: React.FC = () => {
                   className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-emerald-50/70 border-emerald-300 shadow-xs dark:bg-emerald-950/30 dark:border-emerald-700'
+                      : theme.id === 'indigo'
+                      ? 'bg-[#131F3F] border-[#1E305C] hover:bg-[#1E305C]/60'
                       : 'bg-white border-stone-200 hover:border-stone-300 hover:bg-stone-50 dark:bg-stone-800 dark:border-stone-700 dark:hover:bg-stone-750'
                   }`}
                 >

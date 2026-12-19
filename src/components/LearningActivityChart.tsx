@@ -1,10 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { N5_KANJI_LIST } from '../data/kanjiList';
-import { N5_VOCAB_LIST } from '../data/vocabList';
-import { N5_GRAMMAR_LIST } from '../data/grammarList';
-import { N5_DOKKAI_LIST } from '../data/dokkaiList';
+import { CURRICULUM_INDEX } from '../data/curriculumIndex';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -137,40 +134,47 @@ export const LearningActivityChart: React.FC = () => {
   }, [kanjiCount, vocabCount, grammarCount, dokkaiCount, currentStreak, totalLessonsCompleted, user.progress_tracker, dokkaiKeys]);
 
   // Module completion comparison data
-  const moduleData = useMemo(() => [
-    {
-      name: 'Kanji',
-      label: '漢字 Kanji',
-      completed: kanjiCount,
-      target: N5_KANJI_LIST.length,
-      pct: Math.round((kanjiCount / N5_KANJI_LIST.length) * 100),
-      color: '#E11D48', // rose-600
-    },
-    {
-      name: 'Vocabulary',
-      label: '語彙 Vocab',
-      completed: vocabCount,
-      target: N5_VOCAB_LIST.length,
-      pct: Math.round((vocabCount / N5_VOCAB_LIST.length) * 100),
-      color: '#2563EB', // blue-600
-    },
-    {
-      name: 'Grammar',
-      label: '文法 Grammar',
-      completed: grammarCount,
-      target: N5_GRAMMAR_LIST.length,
-      pct: Math.round((grammarCount / N5_GRAMMAR_LIST.length) * 100),
-      color: '#D97706', // amber-600
-    },
-    {
-      name: 'Dokkai',
-      label: '読解 Reading',
-      completed: dokkaiCount,
-      target: N5_DOKKAI_LIST.length,
-      pct: Math.round((dokkaiCount / N5_DOKKAI_LIST.length) * 100),
-      color: '#9333EA', // purple-600
-    },
-  ], [kanjiCount, vocabCount, grammarCount, dokkaiCount]);
+  const moduleData = useMemo(() => {
+    const kanjiTarget = CURRICULUM_INDEX.totals.kanji.items;
+    const vocabTarget = CURRICULUM_INDEX.totals.vocabulary.items;
+    const grammarTarget = CURRICULUM_INDEX.totals.grammar.items;
+    const dokkaiTarget = CURRICULUM_INDEX.totals.reading.items;
+
+    return [
+      {
+        name: 'Kanji',
+        label: '漢字 Kanji',
+        completed: kanjiCount,
+        target: kanjiTarget,
+        pct: Math.round((kanjiCount / kanjiTarget) * 100),
+        color: '#E11D48', // rose-600
+      },
+      {
+        name: 'Vocabulary',
+        label: '語彙 Vocab',
+        completed: vocabCount,
+        target: vocabTarget,
+        pct: Math.round((vocabCount / vocabTarget) * 100),
+        color: '#2563EB', // blue-600
+      },
+      {
+        name: 'Grammar',
+        label: '文法 Grammar',
+        completed: grammarCount,
+        target: grammarTarget,
+        pct: Math.round((grammarCount / grammarTarget) * 100),
+        color: '#D97706', // amber-600
+      },
+      {
+        name: 'Dokkai',
+        label: '読解 Reading',
+        completed: dokkaiCount,
+        target: dokkaiTarget,
+        pct: Math.round((dokkaiCount / dokkaiTarget) * 100),
+        color: '#9333EA', // purple-600
+      },
+    ];
+  }, [kanjiCount, vocabCount, grammarCount, dokkaiCount]);
 
   // Compute 7-day total lessons completed
   const weeklyTotal = useMemo(() => {
@@ -309,13 +313,19 @@ export const LearningActivityChart: React.FC = () => {
         </div>
 
         {/* Chart View Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 self-start sm:self-auto">
+        <div className={`flex items-center gap-1 p-1 rounded-xl border self-start sm:self-auto ${
+          theme.id === 'indigo'
+            ? 'bg-[#0B1329]/80 border-[#1E305C]'
+            : 'bg-stone-100 dark:bg-stone-800 border-stone-200 dark:border-stone-700'
+        }`}>
           <button
             onClick={() => setViewType('daily')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               viewType === 'daily'
-                ? 'bg-white dark:bg-stone-900 text-rose-600 shadow-xs'
-                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
+                ? `${theme.cardClass} text-rose-600 shadow-xs`
+                : theme.id === 'indigo'
+                ? 'text-slate-300 hover:text-white'
+                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -326,8 +336,10 @@ export const LearningActivityChart: React.FC = () => {
             onClick={() => setViewType('modules')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               viewType === 'modules'
-                ? 'bg-white dark:bg-stone-900 text-rose-600 shadow-xs'
-                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
+                ? `${theme.cardClass} text-rose-600 shadow-xs`
+                : theme.id === 'indigo'
+                ? 'text-slate-300 hover:text-white'
+                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             <BarChart2 className="w-3.5 h-3.5" />
