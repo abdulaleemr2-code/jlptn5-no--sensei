@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useFurigana } from '../context/FuriganaContext';
+import { useSessionGuard } from '../context/SessionGuardContext';
 import { TestQuestion, TestCategory, TestResultRecord, SectionScore } from '../types';
 import { generateTestQuestions } from '../utils/testGenerator';
 import { speakJapanese } from '../utils/audio';
@@ -29,7 +31,10 @@ import {
   Check,
   ShieldCheck,
   BarChart3,
-  Headphones
+  Headphones,
+  PauseCircle,
+  LogOut,
+  Save
 } from 'lucide-react';
 
 interface MockTestModuleProps {
@@ -38,6 +43,7 @@ interface MockTestModuleProps {
 }
 
 const STORAGE_KEY_TEST_HISTORY = 'jlpt_n5_mock_test_history_v1';
+const STORAGE_KEY_PAUSED_EXAM = 'jlpt_n5_paused_exam_v1';
 
 export const MockTestModule: React.FC<MockTestModuleProps> = ({
   initialCategory = 'all',
@@ -45,12 +51,13 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
 }) => {
   const { user, toggleKanjiMastered, toggleVocabMastered, toggleGrammarCompleted, recordDokkaiScore } = useAuth();
   const { theme } = useTheme();
+  const { furiganaMode, setFuriganaMode } = useFurigana();
+  const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
 
   // Test setup & states: 'lobby' | 'taking' | 'result'
   const [testState, setTestState] = useState<'lobby' | 'taking' | 'result'>('lobby');
   const [selectedCategory, setSelectedCategory] = useState<TestCategory>(initialCategory);
   const [isTimed, setIsTimed] = useState<boolean>(true);
-  const [furiganaMode, setFuriganaMode] = useState<'visible' | 'hover' | 'hidden'>('visible');
 
   // Test session state
   const [testTitle, setTestTitle] = useState<string>('');
@@ -61,18 +68,43 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
   const [timeRemainingSeconds, setTimeRemainingSeconds] = useState<number>(25 * 60);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [pausedExam, setPausedExam] = useState<any>(null);
 
   // Result state
   const [testResult, setTestResult] = useState<TestResultRecord | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect' | 'correct'>('all');
   const [pastHistory, setPastHistory] = useState<TestResultRecord[]>([]);
 
-  // Load history from localStorage
+  // Refs to allow callback access to current values during exit
+  const stateRef = useRef({
+    currentIndex,
+    userAnswers,
+    timeRemainingSeconds,
+    elapsedSeconds,
+    testTitle,
+    selectedCategory,
+    questions,
+  });
+  stateRef.current = {
+    currentIndex,
+    userAnswers,
+    timeRemainingSeconds,
+    elapsedSeconds,
+    testTitle,
+    selectedCategory,
+    questions,
+  };
+
+  // Load history and paused exam from localStorage
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_TEST_HISTORY);
       if (saved) {
         setPastHistory(JSON.parse(saved));
+      }
+      const savedPaused = localStorage.getItem(STORAGE_KEY_PAUSED_EXAM);
+      if (savedPaused) {
+        setPausedExam(JSON.parse(savedPaused));
       }
     } catch {
       // ignore
@@ -84,7 +116,12 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
     let timer: any = null;
     if (testState === 'taking' && !isPaused) {
       timer = setInterval(() => {
-        setElapsedSeconds((prev) => prev + 1);
+        setElapsedSeconds((prev) => {
+          const next = prev + 1;
+          updateSessionProgress(Object.keys(userAnswers).length, next);
+          return next;
+        });
+
         if (isTimed) {
           setTimeRemainingSeconds((prev) => {
             if (prev <= 1) {
@@ -100,21 +137,161 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
     return () => {
       if (timer) clearInterval(timer);
     };
-  }, [testState, isPaused, isTimed]);
+  }, [testState, isPaused, isTimed, userAnswers, updateSessionProgress]);
 
   // Start a new test or drill
   const handleStartTest = (category: TestCategory) => {
     const generated = generateTestQuestions(category);
+    const timeLimitSecs = generated.timeLimitMinutes * 60;
     setTestTitle(generated.title);
     setQuestions(generated.questions);
     setSelectedCategory(category);
     setCurrentIndex(0);
     setUserAnswers({});
     setFlaggedQuestions({});
-    setTimeRemainingSeconds(generated.timeLimitMinutes * 60);
+    setTimeRemainingSeconds(timeLimitSecs);
     setElapsedSeconds(0);
     setIsPaused(false);
     setTestState('taking');
+
+    const isMock = category === 'all';
+    registerSession({
+      session_id: `exam_${Date.now()}`,
+      session_type: isMock ? 'mock_exam' : 'drill',
+      module: category === 'all' ? 'dokkai' : category,
+      total_questions: generated.questions.length,
+      completed_questions: 0,
+      elapsed_seconds: 0,
+      state: 'active',
+      exit_guard: isMock
+        ? {
+            enabled: true,
+            trigger_on_section_switch: true,
+            modal_title: "Leave Full Mock Exam?",
+            modal_body: "Exiting will pause your official exam timer. You can save and resume later, or submit your current answers.",
+            options: [
+              { label: "Save & Exit", action: "PAUSE_AND_SAVE" },
+              { label: "Submit Exam Early", action: "SUBMIT_FINAL" },
+              { label: "Resume Test", action: "CANCEL_AND_RESUME" },
+            ],
+          }
+        : {
+            enabled: true,
+            trigger_on_section_switch: true,
+            modal_title: "Quit Active Practice Session?",
+            modal_body: "You are currently in an active quiz. Leaving now will discard your current progress. Are you sure you want to quit?",
+            confirm_button_label: "Quit Quiz",
+            cancel_button_label: "Continue Practice",
+            action_on_confirm: "DISCARD_AND_REDIRECT",
+          },
+      onDiscardAndExit: () => {
+        setTestState('lobby');
+      },
+      onPauseAndExit: () => {
+        const cur = stateRef.current;
+        const pausedData = {
+          testTitle: cur.testTitle,
+          selectedCategory: cur.selectedCategory,
+          questions: cur.questions,
+          currentIndex: cur.currentIndex,
+          userAnswers: cur.userAnswers,
+          timeRemainingSeconds: cur.timeRemainingSeconds,
+          elapsedSeconds: cur.elapsedSeconds,
+          timestamp: Date.now(),
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY_PAUSED_EXAM, JSON.stringify(pausedData));
+          setPausedExam(pausedData);
+        } catch {
+          // ignore
+        }
+        setTestState('lobby');
+      },
+      onSubmitEarly: () => {
+        handleSubmitTest();
+      },
+      onResume: () => {
+        setIsPaused(false);
+      },
+    });
+  };
+
+  // Resume paused exam
+  const handleResumePausedExam = () => {
+    if (!pausedExam) return;
+    setTestTitle(pausedExam.testTitle);
+    setQuestions(pausedExam.questions);
+    setSelectedCategory(pausedExam.selectedCategory);
+    setCurrentIndex(pausedExam.currentIndex || 0);
+    setUserAnswers(pausedExam.userAnswers || {});
+    setFlaggedQuestions({});
+    setTimeRemainingSeconds(pausedExam.timeRemainingSeconds || 25 * 60);
+    setElapsedSeconds(pausedExam.elapsedSeconds || 0);
+    setIsPaused(false);
+    setTestState('taking');
+
+    const isMock = pausedExam.selectedCategory === 'all';
+    registerSession({
+      session_id: `exam_resume_${Date.now()}`,
+      session_type: isMock ? 'mock_exam' : 'drill',
+      module: pausedExam.selectedCategory === 'all' ? 'dokkai' : pausedExam.selectedCategory,
+      total_questions: pausedExam.questions.length,
+      completed_questions: Object.keys(pausedExam.userAnswers || {}).length,
+      elapsed_seconds: pausedExam.elapsedSeconds || 0,
+      state: 'active',
+      exit_guard: isMock
+        ? {
+            enabled: true,
+            trigger_on_section_switch: true,
+            modal_title: "Leave Full Mock Exam?",
+            modal_body: "Exiting will pause your official exam timer. You can save and resume later, or submit your current answers.",
+            options: [
+              { label: "Save & Exit", action: "PAUSE_AND_SAVE" },
+              { label: "Submit Exam Early", action: "SUBMIT_FINAL" },
+              { label: "Resume Test", action: "CANCEL_AND_RESUME" },
+            ],
+          }
+        : {
+            enabled: true,
+            trigger_on_section_switch: true,
+            modal_title: "Quit Active Practice Session?",
+            modal_body: "You are currently in an active quiz. Leaving now will discard your current progress. Are you sure you want to quit?",
+            confirm_button_label: "Quit Quiz",
+            cancel_button_label: "Continue Practice",
+            action_on_confirm: "DISCARD_AND_REDIRECT",
+          },
+      onDiscardAndExit: () => {
+        localStorage.removeItem(STORAGE_KEY_PAUSED_EXAM);
+        setPausedExam(null);
+        setTestState('lobby');
+      },
+      onPauseAndExit: () => {
+        const cur = stateRef.current;
+        const pausedData = {
+          testTitle: cur.testTitle,
+          selectedCategory: cur.selectedCategory,
+          questions: cur.questions,
+          currentIndex: cur.currentIndex,
+          userAnswers: cur.userAnswers,
+          timeRemainingSeconds: cur.timeRemainingSeconds,
+          elapsedSeconds: cur.elapsedSeconds,
+          timestamp: Date.now(),
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY_PAUSED_EXAM, JSON.stringify(pausedData));
+          setPausedExam(pausedData);
+        } catch {
+          // ignore
+        }
+        setTestState('lobby');
+      },
+      onSubmitEarly: () => {
+        handleSubmitTest();
+      },
+      onResume: () => {
+        setIsPaused(false);
+      },
+    });
   };
 
   // Select option for current question
@@ -214,6 +391,15 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
     setTestResult(resultRecord);
     setTestState('result');
 
+    // Clear active session and paused exam storage
+    clearSession();
+    try {
+      localStorage.removeItem(STORAGE_KEY_PAUSED_EXAM);
+      setPausedExam(null);
+    } catch {
+      // ignore
+    }
+
     // Save to test history
     try {
       const updatedHistory = [resultRecord, ...pastHistory.slice(0, 19)];
@@ -292,7 +478,7 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
               <div className="flex items-center justify-between gap-2 pt-1 border-t border-stone-200 dark:border-stone-700">
                 <span className="font-semibold text-stone-700 dark:text-stone-300">Furigana:</span>
                 <div className="flex items-center gap-1 bg-stone-200 dark:bg-stone-700 p-0.5 rounded-lg text-[10px]">
-                  {(['visible', 'hover', 'hidden'] as const).map((mode) => (
+                  {(['always', 'hover', 'hide'] as const).map((mode) => (
                     <button
                       key={mode}
                       onClick={() => setFuriganaMode(mode)}
@@ -310,6 +496,59 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
             </div>
           </div>
         </section>
+
+        {/* Paused Exam Alert Banner */}
+        {pausedExam && (
+          <div className="p-5 sm:p-6 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold shrink-0">
+                <PauseCircle className="w-6 h-6 animate-pulse" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-200/80 dark:bg-amber-900/80 text-amber-900 dark:text-amber-200 uppercase tracking-wide">
+                    Saved Paused Attempt
+                  </span>
+                  <span className="text-xs text-amber-700 dark:text-amber-300 font-mono">
+                    {formatTime(pausedExam.timeRemainingSeconds)} remaining
+                  </span>
+                </div>
+                <h3 className="text-base font-extrabold text-stone-900 dark:text-stone-100 mt-0.5">
+                  {pausedExam.testTitle}
+                </h3>
+                <p className="text-xs text-stone-600 dark:text-stone-400 mt-0.5">
+                  Question {pausedExam.currentIndex + 1} of {pausedExam.questions.length} • {Object.keys(pausedExam.userAnswers || {}).length} answered
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 self-start sm:self-center">
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    localStorage.removeItem(STORAGE_KEY_PAUSED_EXAM);
+                    setPausedExam(null);
+                  } catch {
+                    // ignore
+                  }
+                }}
+                className="px-3.5 py-2 rounded-xl text-xs font-bold text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 border border-transparent hover:border-stone-300 dark:hover:border-stone-700 transition-colors"
+              >
+                Discard Attempt
+              </button>
+
+              <button
+                type="button"
+                onClick={handleResumePausedExam}
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm shadow-amber-600/30 flex items-center gap-1.5 transition-all"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Resume Exam Now</span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Drill Cards Grid */}
         <section className="space-y-4">
@@ -628,16 +867,28 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
               <Bookmark className={`w-4 h-4 ${isCurrentFlagged ? 'fill-amber-600' : ''}`} />
             </button>
 
+            {/* Leave / Pause Exam with Exit Guard Interception */}
+            <button
+              type="button"
+              onClick={() => {
+                requestExit();
+              }}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 transition-colors flex items-center gap-1.5"
+              title="Leave or pause test session"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>{selectedCategory === 'all' ? 'Pause / Leave Exam' : 'Exit Drill'}</span>
+            </button>
+
             {/* Finish Test Early */}
             <button
               onClick={() => {
-                if (window.confirm('Are you ready to submit your test and view your score?')) {
-                  handleSubmitTest();
-                }
+                handleSubmitTest();
               }}
-              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-colors"
+              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-colors flex items-center gap-1.5"
             >
-              Submit Test ({answeredCount}/{questions.length})
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Submit Test ({answeredCount}/{questions.length})</span>
             </button>
           </div>
         </div>
@@ -679,7 +930,13 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
               <div className="flex items-center justify-between text-xs font-bold text-purple-700 dark:text-purple-300">
                 <span className="flex items-center gap-1.5">
                   <FileText className="w-4 h-4" />
-                  Reading Passage: {currentQ.passageTitle}
+                  <span>
+                    Reading Passage:{' '}
+                    <FuriganaText
+                      text={currentQ.passageTitleFurigana || currentQ.passageTitle || ''}
+                      japanese={currentQ.passageTitle}
+                    />
+                  </span>
                 </span>
                 {currentQ.audioText && (
                   <button
@@ -690,10 +947,10 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                   </button>
                 )}
               </div>
-              <div className="text-sm font-jp leading-relaxed text-stone-800 dark:text-stone-200 bg-white/80 dark:bg-stone-900/80 p-4 rounded-xl border border-purple-100 dark:border-purple-800">
+              <div className="text-sm font-jp leading-relaxed text-stone-800 dark:text-stone-200 bg-white/80 dark:bg-stone-900/80 p-4 rounded-xl border border-purple-100 dark:border-purple-800 whitespace-pre-line">
                 <FuriganaText
                   text={currentQ.furiganaPassage || currentQ.passageText}
-                  furiganaMode={furiganaMode}
+                  japanese={currentQ.passageText}
                 />
               </div>
             </div>
@@ -703,7 +960,10 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
           <div className="space-y-2">
             <div className="flex items-start justify-between gap-4">
               <h3 className="text-lg sm:text-xl font-bold font-jp leading-snug text-stone-900 dark:text-stone-100">
-                {currentQ.questionText}
+                <FuriganaText
+                  text={currentQ.questionFurigana || currentQ.questionText}
+                  japanese={currentQ.questionText}
+                />
               </h3>
               {currentQ.audioText && (
                 <button
@@ -719,7 +979,10 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
 
             {currentQ.subPrompt && (
               <div className="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 font-jp text-sm text-stone-700 dark:text-stone-300">
-                {currentQ.subPrompt}
+                <FuriganaText
+                  text={currentQ.subPromptFurigana || currentQ.subPrompt}
+                  japanese={currentQ.subPrompt}
+                />
               </div>
             )}
           </div>
@@ -749,7 +1012,10 @@ export const MockTestModule: React.FC<MockTestModuleProps> = ({
                       {String.fromCharCode(65 + optIdx)}
                     </span>
                     <span className="font-jp text-sm sm:text-base font-semibold">
-                      {opt}
+                      <FuriganaText
+                        text={currentQ.optionsFurigana?.[optIdx] || opt}
+                        japanese={opt}
+                      />
                     </span>
                   </div>
 

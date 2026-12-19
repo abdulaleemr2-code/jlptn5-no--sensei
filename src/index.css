@@ -52,9 +52,29 @@ ruby rt {
   opacity: 0;
 }
 
-.furigana-hover:hover rt {
+.furigana-hover:hover rt,
+.furigana-ruby-hover rt {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 140ms ease, visibility 140ms ease;
+}
+
+.furigana-hover:hover rt,
+.furigana-ruby-hover:hover rt,
+.furigana-ruby-hover:focus rt,
+.furigana-revealed rt,
+.furigana-hover-group:hover .furigana-ruby-hover rt {
   visibility: visible;
   opacity: 1;
+}
+
+.furigana-ruby-hover {
+  border-bottom: 1px dotted rgba(225, 29, 72, 0.35);
+}
+
+.furigana-ruby-hover:hover,
+.furigana-revealed {
+  border-bottom-color: rgba(225, 29, 72, 0.75);
 }
 
 /* 3D Flip Card classes */

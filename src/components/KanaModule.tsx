@@ -8,6 +8,7 @@ import {
 } from '../data/kanaData';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
+import { useSessionGuard } from '../context/SessionGuardContext';
 import { speakJapanese } from '../utils/audio';
 import { 
   Volume2, 
@@ -31,12 +32,14 @@ import {
   ChevronLeft,
   ChevronRight,
   RefreshCw,
-  Info
+  Info,
+  LogOut
 } from 'lucide-react';
 
 export const KanaModule: React.FC = () => {
   const { theme } = useTheme();
   const { user } = useAuth();
+  const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
 
   // Tab & script states
   const [activeScript, setActiveScript] = useState<KanaScript>('hiragana');
@@ -173,6 +176,7 @@ export const KanaModule: React.FC = () => {
     } else {
       setQuizStreak(0);
     }
+    updateSessionProgress(quizQuestionsAnswered + 1, 0);
   };
 
   const handleNextQuizQuestion = () => {
@@ -187,6 +191,51 @@ export const KanaModule: React.FC = () => {
     setQuizQuestionsAnswered(0);
     setQuizCorrectCount(0);
     setQuizStreak(0);
+  };
+
+  const handleStartKanaQuiz = () => {
+    setActiveTab('quiz');
+    handleResetQuiz();
+    registerSession({
+      session_id: `session_kana_${Date.now()}`,
+      session_type: 'quiz',
+      module: 'kana',
+      total_questions: 10,
+      completed_questions: 0,
+      elapsed_seconds: 0,
+      state: 'active',
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Quit Active Practice Session?",
+        modal_body: "You are currently in an active kana drill. Leaving now will discard your current progress. Are you sure you want to quit?",
+        confirm_button_label: "Quit Drill",
+        cancel_button_label: "Continue Practice",
+        action_on_confirm: "DISCARD_AND_REDIRECT",
+      },
+      onDiscardAndExit: () => {
+        setActiveTab('chart');
+        handleResetQuiz();
+      },
+    });
+  };
+
+  const handleSwitchTab = (target: 'chart' | 'flashcards' | 'quiz') => {
+    if (activeTab === target) return;
+    if (activeTab === 'quiz' && quizQuestionsAnswered > 0) {
+      requestExit(() => {
+        clearSession();
+        handleResetQuiz();
+        setActiveTab(target);
+      });
+    } else {
+      if (target === 'quiz') {
+        handleStartKanaQuiz();
+      } else {
+        clearSession();
+        setActiveTab(target);
+      }
+    }
   };
 
   return (
@@ -317,7 +366,7 @@ export const KanaModule: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4 border-stone-200 dark:border-stone-800">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
           <button
-            onClick={() => setActiveTab('chart')}
+            onClick={() => handleSwitchTab('chart')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 ${
               activeTab === 'chart'
                 ? 'bg-rose-600 text-white shadow-xs'
@@ -331,7 +380,7 @@ export const KanaModule: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('flashcards')}
+            onClick={() => handleSwitchTab('flashcards')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 ${
               activeTab === 'flashcards'
                 ? 'bg-rose-600 text-white shadow-xs'
@@ -345,7 +394,7 @@ export const KanaModule: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('quiz')}
+            onClick={() => handleSwitchTab('quiz')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 ${
               activeTab === 'quiz'
                 ? 'bg-rose-600 text-white shadow-xs'
@@ -790,8 +839,8 @@ export const KanaModule: React.FC = () => {
               </button>
             </div>
 
-            {/* Script selector */}
-            <div className="flex items-center gap-1.5 text-xs">
+            {/* Script selector & Quit button */}
+            <div className="flex items-center gap-2 text-xs">
               <span className="text-stone-400">Script:</span>
               <select
                 value={quizScript}
@@ -804,6 +853,16 @@ export const KanaModule: React.FC = () => {
                 <option value="katakana">Katakana only</option>
                 <option value="mixed">Mixed (Both)</option>
               </select>
+
+              <button
+                type="button"
+                onClick={() => requestExit(() => { clearSession(); handleResetQuiz(); setActiveTab('chart'); })}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-stone-400 hover:text-rose-600 transition-colors border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800"
+                title="Quit kana drill"
+              >
+                <LogOut className="w-3 h-3" />
+                <span>Quit</span>
+              </button>
             </div>
           </div>
 

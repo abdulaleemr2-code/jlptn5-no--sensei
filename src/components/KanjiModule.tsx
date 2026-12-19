@@ -2,6 +2,11 @@ import React, { useState, useMemo } from 'react';
 import { N5_KANJI_LIST } from '../data/kanjiList';
 import { KanjiData } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { useSessionGuard } from '../context/SessionGuardContext';
+import { getLessonSlice } from '../data/curriculumIndex';
+import { buildInlineFurigana } from '../utils/curriculumBuilder';
+import { FuriganaText } from '../utils/furigana';
+import { LessonSelectorBar } from './LessonSelectorBar';
 import { speakJapanese } from '../utils/audio';
 import { 
   Search, 
@@ -14,11 +19,14 @@ import {
   HelpCircle,
   Lightbulb,
   Check,
-  BookOpen
+  BookOpen,
+  LogOut
 } from 'lucide-react';
 
 export const KanjiModule: React.FC = () => {
   const { user, toggleKanjiMastered } = useAuth();
+  const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
+  const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showOnlyMastered, setShowOnlyMastered] = useState<boolean>(false);
@@ -39,7 +47,14 @@ export const KanjiModule: React.FC = () => {
   }, []);
 
   const filteredKanji = useMemo(() => {
-    return N5_KANJI_LIST.filter((k) => {
+    const baseList = selectedLesson
+      ? (() => {
+          const s = getLessonSlice('kanji', selectedLesson);
+          return N5_KANJI_LIST.slice(s.start, s.end);
+        })()
+      : N5_KANJI_LIST;
+
+    return baseList.filter((k) => {
       const matchesCategory = selectedCategory === 'All' || k.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -56,7 +71,7 @@ export const KanjiModule: React.FC = () => {
 
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, showOnlyMastered, showOnlyUnmastered, user.progress_tracker.mastered_kanji]);
+  }, [selectedLesson, selectedCategory, searchQuery, showOnlyMastered, showOnlyUnmastered, user.progress_tracker.mastered_kanji]);
 
   const currentKanji: KanjiData | undefined = filteredKanji[currentCardIndex] || filteredKanji[0];
 
@@ -96,12 +111,18 @@ export const KanjiModule: React.FC = () => {
     if (optionIndex === quizQuestions[quizQuestionIndex].correctIndex) {
       setQuizScore((prev) => prev + 1);
     }
+    updateSessionProgress(quizQuestionIndex + 1, 0);
   };
 
   const nextQuizQuestion = () => {
     setQuizAnswered(false);
     setSelectedOption(null);
-    setQuizQuestionIndex((prev) => prev + 1);
+    if (quizQuestionIndex < quizQuestions.length - 1) {
+      setQuizQuestionIndex((prev) => prev + 1);
+    } else {
+      setQuizQuestionIndex((prev) => prev + 1);
+      clearSession();
+    }
   };
 
   const resetQuiz = () => {
@@ -109,6 +130,52 @@ export const KanjiModule: React.FC = () => {
     setQuizQuestionIndex(0);
     setQuizAnswered(false);
     setSelectedOption(null);
+  };
+
+  const handleStartQuiz = () => {
+    setViewMode('quiz');
+    resetQuiz();
+    registerSession({
+      session_id: `session_kanji_${Date.now()}`,
+      session_type: 'quiz',
+      module: 'kanji',
+      total_questions: 5,
+      completed_questions: 0,
+      elapsed_seconds: 0,
+      state: 'active',
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Quit Active Practice Session?",
+        modal_body: "You are currently in an active quiz. Leaving now will discard your current progress. Are you sure you want to quit?",
+        confirm_button_label: "Quit Quiz",
+        cancel_button_label: "Continue Practice",
+        action_on_confirm: "DISCARD_AND_REDIRECT",
+      },
+      onDiscardAndExit: () => {
+        setViewMode('study');
+        resetQuiz();
+      },
+    });
+  };
+
+  const handleSwitchView = (targetMode: 'study' | 'grid' | 'quiz') => {
+    if (viewMode === targetMode) return;
+    if (viewMode === 'quiz' && quizQuestionIndex < 5) {
+      requestExit(() => {
+        clearSession();
+        resetQuiz();
+        setViewMode(targetMode);
+        if (targetMode === 'study') setIsFlipped(false);
+      });
+    } else {
+      if (targetMode === 'quiz') {
+        handleStartQuiz();
+      } else {
+        setViewMode(targetMode);
+        if (targetMode === 'study') setIsFlipped(false);
+      }
+    }
   };
 
   return (
@@ -136,7 +203,7 @@ export const KanjiModule: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
           <div className="bg-stone-100 p-1 rounded-xl flex items-center gap-1 border border-stone-200 text-xs font-semibold">
             <button
-              onClick={() => { setViewMode('study'); setIsFlipped(false); }}
+              onClick={() => handleSwitchView('study')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'study' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -144,7 +211,7 @@ export const KanjiModule: React.FC = () => {
               Study Cards
             </button>
             <button
-              onClick={() => setViewMode('grid')}
+              onClick={() => handleSwitchView('grid')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'grid' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -152,7 +219,7 @@ export const KanjiModule: React.FC = () => {
               Grid View ({N5_KANJI_LIST.length})
             </button>
             <button
-              onClick={() => { setViewMode('quiz'); resetQuiz(); }}
+              onClick={() => handleSwitchView('quiz')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'quiz' ? 'bg-white text-rose-700 shadow-xs' : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -166,6 +233,18 @@ export const KanjiModule: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Lesson-wise Curriculum Navigation (10 Lessons × 10–11 Kanji) */}
+      <LessonSelectorBar
+        moduleKey="kanji"
+        selectedLesson={selectedLesson}
+        onSelectLesson={(lesson) => {
+          setSelectedLesson(lesson);
+          setCurrentCardIndex(0);
+          setIsFlipped(false);
+        }}
+        accentColor="rose"
+      />
 
       {/* Filter & Search Bar */}
       <div className="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
@@ -408,10 +487,10 @@ export const KanjiModule: React.FC = () => {
                             >
                               <div className="flex items-center gap-2">
                                 <span className="font-jp font-bold text-sm text-stone-900">
-                                  {comp.word}
-                                </span>
-                                <span className="text-stone-500 font-jp">
-                                  ({comp.reading})
+                                  <FuriganaText
+                                    text={comp.furigana || buildInlineFurigana(comp.word, comp.reading)}
+                                    japanese={comp.japanese || comp.word}
+                                  />
                                 </span>
                               </div>
                               <span className="text-stone-700 font-medium">
@@ -525,7 +604,18 @@ export const KanjiModule: React.FC = () => {
             <div className="space-y-6">
               <div className="flex items-center justify-between text-xs font-semibold text-stone-500">
                 <span>Question {quizQuestionIndex + 1} of {quizQuestions.length}</span>
-                <span className="text-rose-600 font-bold">Score: {quizScore}</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-rose-600 font-bold">Score: {quizScore}</span>
+                  <button
+                    type="button"
+                    onClick={() => requestExit(() => { clearSession(); resetQuiz(); setViewMode('study'); })}
+                    className="flex items-center gap-1 text-xs text-stone-400 hover:text-rose-600 transition-colors px-2 py-1 rounded-lg hover:bg-stone-100"
+                    title="Quit quiz session"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Quit</span>
+                  </button>
+                </div>
               </div>
 
               {/* Character Prompt */}

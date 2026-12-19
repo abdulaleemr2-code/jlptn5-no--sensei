@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme, THEMES, ThemeId } from '../context/ThemeContext';
+import { useFurigana, FuriganaMode } from '../context/FuriganaContext';
 import { 
   Home,
   BookOpen, 
@@ -33,6 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { user, isAuthenticated } = useAuth();
   const { themeId, theme, setThemeId } = useTheme();
+  const { furiganaMode, setFuriganaMode, cycleFuriganaMode } = useFurigana();
   const [isThemePickerOpen, setIsThemePickerOpen] = useState<boolean>(false);
 
   const navItems = [
@@ -79,8 +81,63 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Right Action: Theme Switcher, Streak & Profile */}
+          {/* Right Action: Global Furigana Toggle, Theme Switcher, Streak & Profile */}
           <div className="flex items-center gap-1 sm:gap-2 shrink min-w-0 justify-end">
+            {/* Global Furigana Mode Toggle (Always | Hover | Hide) */}
+            <div
+              className={`hidden md:flex items-center p-0.5 rounded-xl border shrink-0 ${
+                theme.isDark
+                  ? 'bg-stone-800 border-stone-700'
+                  : 'bg-stone-100 border-stone-200'
+              }`}
+              role="group"
+              aria-label="Global Furigana Mode"
+              title="Global Furigana Display Mode"
+            >
+              <span className={`px-1.5 text-[10px] font-bold uppercase tracking-wider select-none ${
+                theme.isDark ? 'text-stone-400' : 'text-stone-500'
+              }`}>
+                ふり
+              </span>
+              {(['always', 'hover', 'hide'] as FuriganaMode[]).map((mode) => {
+                const isSelected = furiganaMode === mode;
+                const label = mode === 'always' ? 'Always' : mode === 'hover' ? 'Hover' : 'Hide';
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setFuriganaMode(mode)}
+                    className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-rose-600 text-white shadow-2xs font-bold'
+                        : theme.isDark
+                        ? 'text-stone-300 hover:text-white'
+                        : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Compact Mobile Furigana Cycle Button */}
+            <button
+              type="button"
+              onClick={cycleFuriganaMode}
+              className={`md:hidden flex items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-bold border shrink-0 transition-all ${
+                furiganaMode === 'always'
+                  ? 'bg-rose-600 text-white border-rose-600'
+                  : theme.isDark
+                  ? 'bg-stone-800 text-stone-200 border-stone-700'
+                  : 'bg-white text-stone-700 border-stone-200'
+              }`}
+              title={`Furigana: ${furiganaMode} (tap to cycle)`}
+            >
+              <span className="font-jp">あ</span>
+              <span className="capitalize">{furiganaMode}</span>
+            </button>
+
             {/* Theme Selector Dropdown Button */}
             <div className="relative">
               <button

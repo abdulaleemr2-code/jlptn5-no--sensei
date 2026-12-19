@@ -358,6 +358,162 @@ Schema 7 (Vocabulary Meaning Quiz - quiz_vocab):
   "explanation": "「言葉」（ことば / kotoba）means 'word, language, phrase'. In JLPT N5, every target word is a clean Japanese word (no # tags, internal IDs, or metadata), and distractors are legitimate distinct N5 definitions."
 }
 
+Schema 8 (Reading Drill Payload - reading_dokkai_drill):
+{
+  "module": "reading_dokkai_drill",
+  "data": {
+    "drill_id": "drill_dokkai_022",
+    "drill_type": "speed_reading", // "speed_reading" | "targeted_passage" | "info_search"
+    "time_limit_seconds": 120,
+    "passage": {
+      "title": "休みの連絡 (Holiday Notice)",
+      "text": "来週の月曜日は祝日です。学校は休みです。火曜日から授業があります。",
+      "furigana_text": "来(らい)週(しゅう)の月(げつ)曜(よう)日(び)は祝(しゅく)日(じつ)です。学(がっ)校(こう)は休(やす)みです。火(か)曜(よう)日(び)から授(じゅ)業(ぎょう)があります。"
+    },
+    "question": {
+      "question_id": "q1",
+      "prompt_japanese": "学校はいつ休みですか。",
+      "prompt_english": "When is the school closed?",
+      "options": [
+        {"option_id": 1, "text": "月曜日", "is_correct": true},
+        {"option_id": 2, "text": "火曜日", "is_correct": false},
+        {"option_id": 3, "text": "毎日", "is_correct": false},
+        {"option_id": 4, "text": "来週全日", "is_correct": false}
+      ],
+      "explanation": {
+        "summary": "The passage explicitly states '来週の月曜日は祝日です。学校は休みです。' (Next week's Monday is a holiday. School is closed.)",
+        "key_words": [
+          {"word": "祝日", "reading": "しゅくじつ", "meaning": "national holiday"},
+          {"word": "授業", "reading": "じゅぎょう", "meaning": "class / lesson"}
+        ]
+      }
+    }
+  }
+}
+
+Schema 9 (Session Navigation Guard Payload - ROUTER_NAVIGATION_INTERCEPTED):
+{
+  "event": "ROUTER_NAVIGATION_INTERCEPTED",
+  "active_session": {
+    "session_id": "quiz_reading_104",
+    "session_type": "drill", // "drill" | "quiz" | "mock_exam"
+    "module": "dokkai", // "kanji" | "kana" | "vocab" | "grammar" | "listening" | "dokkai"
+    "total_questions": 5,
+    "completed_questions": 2,
+    "elapsed_seconds": 120,
+    "state": "paused"
+  },
+  "modal_config": {
+    "title": "Quit Practice Session?",
+    "message": "Your progress in this practice drill will not be saved. Are you sure you want to exit?",
+    "actions": [
+      {
+        "label": "Quit Session",
+        "type": "destructive",
+        "action_code": "DISCARD_AND_EXIT"
+      },
+      {
+        "label": "Continue Practice",
+        "type": "cancel",
+        "action_code": "RESUME"
+      }
+    ]
+  }
+}
+
+Schema 10 (Standard Practice Drill / Quiz with Embedded Exit Guard):
+{
+  "module": "vocab_quiz", // "kanji_quiz" | "kana_quiz" | "vocab_quiz" | "grammar_quiz" | "listening_quiz" | "reading_dokkai_quiz"
+  "session_meta": {
+    "session_id": "session_vocab_882",
+    "total_items": 5,
+    "allow_pause": true
+  },
+  "exit_guard": {
+    "enabled": true,
+    "trigger_on_section_switch": true,
+    "modal_title": "Quit Active Practice Session?",
+    "modal_body": "You are currently in an active quiz. Leaving now will discard your current progress. Are you sure you want to quit?",
+    "confirm_button_label": "Quit Quiz",
+    "cancel_button_label": "Continue Practice",
+    "action_on_confirm": "DISCARD_AND_REDIRECT"
+  },
+  "content": [
+    {
+      "item_id": "q1",
+      "prompt": "Choose the correct reading for: 飲む",
+      "options": ["のむ", "たべる", "いく", "みる"],
+      "correct_index": 0,
+      "explanation": "飲む (のむ) means 'to drink'."
+    }
+  ]
+}
+
+Schema 11 (Reading Dokkai Drill with Embedded Exit Guard):
+{
+  "module": "reading_dokkai_quiz",
+  "session_meta": {
+    "session_id": "session_dokkai_104",
+    "total_items": 1,
+    "allow_pause": true
+  },
+  "exit_guard": {
+    "enabled": true,
+    "trigger_on_section_switch": true,
+    "modal_title": "Leave Reading Drill?",
+    "modal_body": "Your reading passage progress will not be saved. Are you sure you want to switch sections?",
+    "confirm_button_label": "Quit Drill",
+    "cancel_button_label": "Keep Reading",
+    "action_on_confirm": "DISCARD_AND_REDIRECT"
+  },
+  "content": [
+    {
+      "passage_title": "休みの連絡 (Holiday Notice)",
+      "passage_text": "来週の月曜日は祝日です。学校は休みです。",
+      "passage_furigana": "来(らい)週(しゅう)の月(げつ)曜(よう)日(び)は祝(しゅく)日(じつ)です。学(がっ)校(こう)は休(やす)みです。",
+      "question": "学校はいつ休みですか。",
+      "options": ["月曜日", "火曜日", "水曜日", "金曜日"],
+      "correct_index": 0,
+      "explanation": "The text states '来週の月曜日は祝日です。学校は休みです。'"
+    }
+  ]
+}
+
+Schema 12 (Official Full-Length JLPT N5 Mock Exam Payload):
+{
+  "module": "full_mock_exam",
+  "session_meta": {
+    "exam_id": "mock_n5_001",
+    "time_limit_minutes": 105,
+    "allow_pause": true
+  },
+  "exit_guard": {
+    "enabled": true,
+    "trigger_on_section_switch": true,
+    "modal_title": "Leave Full Mock Exam?",
+    "modal_body": "Exiting will pause your official exam timer. You can save and resume later, or submit your current answers.",
+    "options": [
+      {
+        "label": "Save & Exit",
+        "action": "PAUSE_AND_SAVE"
+      },
+      {
+        "label": "Submit Exam Early",
+        "action": "SUBMIT_FINAL"
+      },
+      {
+        "label": "Resume Test",
+        "action": "CANCEL_AND_RESUME"
+      }
+    ]
+  },
+  "exam_sections": [
+    "language_knowledge",
+    "reading",
+    "listening"
+  ]
+}
+
 If the user asks for multiple items (e.g. 'Generate 5 Vocab flashcards...'), return a JSON array containing each item matching the schema. If requesting a single item, return the single JSON object matching the schema.`;
 
 async function startServer() {
@@ -959,7 +1115,261 @@ function generateDeterministicN5Fallback(moduleType: string | undefined, prompt:
     };
   }
 
-  if (moduleType === 'reading_dokkai' || pLower.includes('dokkai') || pLower.includes('notice') || pLower.includes('reading')) {
+  if (moduleType === 'reading_dokkai_drill' || pLower.includes('reading drill') || pLower.includes('dokkai drill') || pLower.includes('speed reading')) {
+    return {
+      module: "reading_dokkai_drill",
+      data: {
+        drill_id: "drill_dokkai_022",
+        drill_type: "speed_reading",
+        time_limit_seconds: 120,
+        passage: {
+          title: "休みの連絡 (Holiday Notice)",
+          text: "来週の月曜日は祝日です。学校は休みです。火曜日から授業があります。",
+          furigana_text: "来(らい)週(しゅう)の月(げつ)曜(よう)日(び)は祝(しゅく)日(じつ)です。学(がっ)校(こう)は休(やす)みです。火(か)曜(よう)日(び)から授(じゅ)業(ぎょう)があります。"
+        },
+        question: {
+          question_id: "q1",
+          prompt_japanese: "学校はいつ休みですか。",
+          prompt_english: "When is the school closed?",
+          options: [
+            { option_id: 1, text: "月曜日", is_correct: true },
+            { option_id: 2, text: "火曜日", is_correct: false },
+            { option_id: 3, text: "毎日", is_correct: false },
+            { option_id: 4, text: "来週全日", is_correct: false }
+          ],
+          explanation: {
+            summary: "The passage explicitly states '来週の月曜日は祝日です。学校は休みです。' (Next week's Monday is a holiday. School is closed.)",
+            key_words: [
+              { word: "祝日", reading: "しゅくじつ", meaning: "national holiday" },
+              { word: "授業", reading: "じゅぎょう", meaning: "class / lesson" }
+            ]
+          }
+        }
+      }
+    };
+  }
+
+  if (moduleType === 'router_navigation_intercepted' || pLower.includes('navigation intercepted') || pLower.includes('router intercept')) {
+    return {
+      event: "ROUTER_NAVIGATION_INTERCEPTED",
+      active_session: {
+        session_id: "quiz_reading_104",
+        session_type: "drill",
+        module: "dokkai",
+        total_questions: 5,
+        completed_questions: 2,
+        elapsed_seconds: 120,
+        state: "paused"
+      },
+      modal_config: {
+        title: "Quit Practice Session?",
+        message: "Your progress in this practice drill will not be saved. Are you sure you want to exit?",
+        actions: [
+          {
+            label: "Quit Session",
+            type: "destructive",
+            action_code: "DISCARD_AND_EXIT"
+          },
+          {
+            label: "Continue Practice",
+            type: "cancel",
+            action_code: "RESUME"
+          }
+        ]
+      }
+    };
+  }
+
+  // Schema 1: Unified Practice Quiz / Drill Payload with embedded exit_guard
+  if (
+    moduleType === 'vocab_quiz' ||
+    moduleType === 'kanji_quiz' ||
+    moduleType === 'kana_quiz' ||
+    moduleType === 'grammar_quiz' ||
+    moduleType === 'listening_quiz' ||
+    pLower.includes('vocab quiz') ||
+    pLower.includes('kanji quiz') ||
+    pLower.includes('kana quiz') ||
+    pLower.includes('grammar quiz') ||
+    pLower.includes('drill quiz')
+  ) {
+    const isKanji = moduleType === 'kanji_quiz' || pLower.includes('kanji');
+    const isKana = moduleType === 'kana_quiz' || pLower.includes('kana');
+    const isGrammar = moduleType === 'grammar_quiz' || pLower.includes('grammar');
+    const isListening = moduleType === 'listening_quiz' || pLower.includes('listening');
+
+    let modName = 'vocab_quiz';
+    if (isKanji) modName = 'kanji_quiz';
+    else if (isKana) modName = 'kana_quiz';
+    else if (isGrammar) modName = 'grammar_quiz';
+    else if (isListening) modName = 'listening_quiz';
+
+    return {
+      module: modName,
+      session_meta: {
+        session_id: `session_${modName}_${Date.now()}`,
+        total_items: 5,
+        allow_pause: true
+      },
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Quit Active Practice Session?",
+        modal_body: "You are currently in an active quiz. Leaving now will discard your current progress. Are you sure you want to quit?",
+        confirm_button_label: "Quit Quiz",
+        cancel_button_label: "Continue Practice",
+        action_on_confirm: "DISCARD_AND_REDIRECT"
+      },
+      content: [
+        {
+          item_id: "q1",
+          prompt: isKanji
+            ? "Choose the correct reading for: 飲む"
+            : isKana
+            ? "Choose the correct romaji for: あ"
+            : isGrammar
+            ? "Select the correct particle: わたしは 毎朝七時 [ ? ] 起きます。"
+            : "Choose the correct English meaning for: 飲む",
+          options: isKanji
+            ? ["のむ", "たべる", "いく", "みる"]
+            : isKana
+            ? ["a", "i", "u", "e"]
+            : isGrammar
+            ? ["に", "で", "を", "へ"]
+            : ["to drink", "to eat", "to go", "to watch"],
+          correct_index: 0,
+          explanation: isKanji
+            ? "飲む (のむ) means 'to drink'."
+            : isKana
+            ? "Hiragana 'あ' corresponds to romaji 'a'."
+            : isGrammar
+            ? "The particle 'に' marks a specific time point."
+            : "飲む (nomu) is a Godan verb meaning 'to drink'."
+        },
+        {
+          item_id: "q2",
+          prompt: isKanji
+            ? "Choose the correct reading for: 食べる"
+            : isKana
+            ? "Choose the correct romaji for: か"
+            : isGrammar
+            ? "Select the correct form: ここで 写真を [ ? ] ください。"
+            : "Choose the correct English meaning for: 本",
+          options: isKanji
+            ? ["たべる", "のむ", "かう", "よむ"]
+            : isKana
+            ? ["ka", "ki", "ku", "ke"]
+            : isGrammar
+            ? ["撮らないで", "撮りないで", "撮るないで", "撮れ"]
+            : ["book", "car", "train", "pencil"],
+          correct_index: 0,
+          explanation: isKanji
+            ? "食べる (たべる) means 'to eat'."
+            : isKana
+            ? "Hiragana 'か' corresponds to romaji 'ka'."
+            : isGrammar
+            ? "Negative request pattern: Verb [Nai-form] + でください (撮らないでください)."
+            : "本 (ほん / hon) means 'book'."
+        },
+        {
+          item_id: "q3",
+          prompt: isKanji
+            ? "Choose the correct meaning for: 新しい"
+            : isKana
+            ? "Choose the correct romaji for: さ"
+            : isGrammar
+            ? "Select the correct particle: 日曜日 [ ? ] 友達に会いました。"
+            : "Choose the correct English meaning for: 車",
+          options: isKanji
+            ? ["new", "old", "big", "small"]
+            : isKana
+            ? ["sa", "shi", "su", "se"]
+            : isGrammar
+            ? ["に", "を", "から", "まで"]
+            : ["car", "train", "bicycle", "airplane"],
+          correct_index: 0,
+          explanation: isKanji
+            ? "新しい (あたらしい) means 'new'."
+            : isKana
+            ? "Hiragana 'さ' corresponds to romaji 'sa'."
+            : isGrammar
+            ? "Specific days of week use particle 'に' (日曜日に)."
+            : "車 (くるま / kuruma) means 'car'."
+        }
+      ]
+    };
+  }
+
+  // Schema 2: Reading Drill Payload (Dokkai Quiz with Exit Guard)
+  if (moduleType === 'reading_dokkai_quiz' || pLower.includes('dokkai quiz') || pLower.includes('reading drill')) {
+    return {
+      module: "reading_dokkai_quiz",
+      session_meta: {
+        session_id: "session_dokkai_104",
+        total_items: 1,
+        allow_pause: true
+      },
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Leave Reading Drill?",
+        modal_body: "Your reading passage progress will not be saved. Are you sure you want to switch sections?",
+        confirm_button_label: "Quit Drill",
+        cancel_button_label: "Keep Reading",
+        action_on_confirm: "DISCARD_AND_REDIRECT"
+      },
+      content: [
+        {
+          passage_title: "休みの連絡 (Holiday Notice)",
+          passage_text: "来週の月曜日は祝日です。学校は休みです。",
+          passage_furigana: "来(らい)週(しゅう)の月(げつ)曜(よう)日(び)は祝(しゅく)日(じつ)です。学(がっ)校(こう)は休(やす)みです。",
+          question: "学校はいつ休みですか。",
+          options: ["月曜日", "火曜日", "水曜日", "金曜日"],
+          correct_index: 0,
+          explanation: "The text states '来週の月曜日は祝日です。学校は休みです。'"
+        }
+      ]
+    };
+  }
+
+  // Schema 3: Official Full-Length JLPT N5 Mock Exam Payload
+  if (moduleType === 'full_mock_exam' || pLower.includes('full mock') || pLower.includes('mock exam payload')) {
+    return {
+      module: "full_mock_exam",
+      session_meta: {
+        exam_id: "mock_n5_001",
+        time_limit_minutes: 105,
+        allow_pause: true
+      },
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Leave Full Mock Exam?",
+        modal_body: "Exiting will pause your official exam timer. You can save and resume later, or submit your current answers.",
+        options: [
+          {
+            label: "Save & Exit",
+            action: "PAUSE_AND_SAVE"
+          },
+          {
+            label: "Submit Exam Early",
+            action: "SUBMIT_FINAL"
+          },
+          {
+            label: "Resume Test",
+            action: "CANCEL_AND_RESUME"
+          }
+        ]
+      },
+      exam_sections: [
+        "language_knowledge",
+        "reading",
+        "listening"
+      ]
+    };
+  }
+
+  if (moduleType === 'reading_dokkai' || pLower.includes('dokkai') || pLower.includes('passage')) {
     return {
       module: "reading_dokkai",
       data: {

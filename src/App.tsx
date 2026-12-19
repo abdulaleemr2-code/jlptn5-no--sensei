@@ -6,9 +6,12 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { FuriganaProvider } from './context/FuriganaContext';
+import { SessionGuardProvider, useSessionGuard } from './context/SessionGuardContext';
 import { Header, ActiveTab } from './components/Header';
 import { AuthModal } from './components/AuthModal';
 import { AuthScreen } from './components/AuthScreen';
+import { ExitGuardModal } from './components/ExitGuardModal';
 import { HomeModule } from './components/HomeModule';
 import { KanaModule } from './components/KanaModule';
 import { KanjiModule } from './components/KanjiModule';
@@ -23,8 +26,16 @@ import { ProfileView } from './components/ProfileView';
 const MainAppLayout: React.FC = () => {
   const { isAuthenticated, isLoading, user } = useAuth();
   const { theme } = useTheme();
+  const { guardedAction } = useSessionGuard();
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+
+  const handleTabChange = (newTab: ActiveTab) => {
+    if (newTab === activeTab) return;
+    guardedAction(() => {
+      setActiveTab(newTab);
+    });
+  };
 
   // 1. Initial loading state while verifying stored session at backend
   if (isLoading) {
@@ -58,14 +69,14 @@ const MainAppLayout: React.FC = () => {
       {/* Navigation Header */}
       <Header
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={handleTabChange}
         onOpenAuthModal={() => setIsAuthModalOpen(true)}
       />
 
       {/* Main Content Area */}
       <main className="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {activeTab === 'home' && (
-          <HomeModule onNavigate={(tab) => setActiveTab(tab)} />
+          <HomeModule onNavigate={(tab) => handleTabChange(tab)} />
         )}
         {activeTab === 'kana' && <KanaModule />}
         {activeTab === 'kanji' && <KanjiModule />}
@@ -74,7 +85,7 @@ const MainAppLayout: React.FC = () => {
         {activeTab === 'dokkai' && <DokkaiModule />}
         {activeTab === 'listening' && <ListeningModule />}
         {activeTab === 'mock_test' && (
-          <MockTestModule onNavigateHome={() => setActiveTab('home')} />
+          <MockTestModule onNavigateHome={() => handleTabChange('home')} />
         )}
         {activeTab === 'ai_engine' && <AIEngineModule />}
         {activeTab === 'profile' && (
@@ -112,6 +123,9 @@ const MainAppLayout: React.FC = () => {
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
       />
+
+      {/* Session Exit Confirmation Guard Dialog */}
+      <ExitGuardModal />
     </div>
   );
 };
@@ -119,9 +133,13 @@ const MainAppLayout: React.FC = () => {
 export default function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <MainAppLayout />
-      </AuthProvider>
+      <FuriganaProvider>
+        <AuthProvider>
+          <SessionGuardProvider>
+            <MainAppLayout />
+          </SessionGuardProvider>
+        </AuthProvider>
+      </FuriganaProvider>
     </ThemeProvider>
   );
 }

@@ -15,12 +15,16 @@ import {
   CheckCircle2,
   Volume2,
   AlertCircle,
-  Headphones
+  Headphones,
+  ShieldAlert,
+  Database
 } from 'lucide-react';
 import { FuriganaText } from '../utils/furigana';
 import { speakJapanese } from '../utils/audio';
+import { CurriculumJsonExporter } from './CurriculumJsonExporter';
 
 export const AIEngineModule: React.FC = () => {
+  const [engineView, setEngineView] = useState<'generator' | 'curriculum'>('curriculum');
   const [prompt, setPrompt] = useState<string>('Generate 5 Vocab flashcards for direction words');
   const [selectedModule, setSelectedModule] = useState<string>('vocab_flashcard');
   const [count, setCount] = useState<number>(5);
@@ -33,6 +37,36 @@ export const AIEngineModule: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const presets = [
+    {
+      title: 'Practice Quiz + Exit Guard (Schema 1)',
+      prompt: 'Generate standard practice drill quiz with embedded exit guard for N5 vocabulary',
+      module: 'vocab_quiz',
+      count: 1,
+    },
+    {
+      title: 'Reading Quiz + Exit Guard (Schema 2)',
+      prompt: 'Generate reading dokkai quiz payload with embedded exit guard and holiday notice passage',
+      module: 'reading_dokkai_quiz',
+      count: 1,
+    },
+    {
+      title: 'Full Mock Exam + Exit Guard (Schema 3)',
+      prompt: 'Generate official full-length JLPT N5 mock exam payload with 3-action exit guard',
+      module: 'full_mock_exam',
+      count: 1,
+    },
+    {
+      title: 'Dokkai Reading Drill (Dokkai Drill)',
+      prompt: 'Generate an official JLPT N5 speed reading drill with furigana text, 4 choices, and explanation breakdown',
+      module: 'reading_dokkai_drill',
+      count: 1,
+    },
+    {
+      title: 'Navigation Guard Event (Intercepted)',
+      prompt: 'Generate router navigation intercepted payload for active reading drill session',
+      module: 'router_navigation_intercepted',
+      count: 1,
+    },
     {
       title: 'Grammar Particle Quiz (文法 [ ? ])',
       prompt: 'Generate an authentic JLPT N5 grammar fill-in question testing particles with [ ? ] slot and matching particle distractors',
@@ -151,14 +185,46 @@ export const AIEngineModule: React.FC = () => {
           </p>
         </div>
 
-        {sourceEngine && (
-          <div className="px-3.5 py-2 bg-stone-900 rounded-xl text-xs font-mono text-stone-300 flex items-center gap-2 shadow-xs">
-            <Terminal className="w-3.5 h-3.5 text-purple-400" />
-            <span>Active Engine: <strong className="text-white">{sourceEngine}</strong></span>
+        <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 border border-stone-200">
+            <button
+              type="button"
+              onClick={() => setEngineView('curriculum')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                engineView === 'curriculum'
+                  ? 'bg-purple-600 text-white shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <Database className="w-3.5 h-3.5" />
+              <span>Curriculum JSON Library</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setEngineView('generator')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                engineView === 'generator'
+                  ? 'bg-purple-600 text-white shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>AI Payload Generator</span>
+            </button>
           </div>
-        )}
+          {sourceEngine && engineView === 'generator' && (
+            <div className="px-3.5 py-2 bg-stone-900 rounded-xl text-xs font-mono text-stone-300 flex items-center gap-2 shadow-xs">
+              <Terminal className="w-3.5 h-3.5 text-purple-400" />
+              <span>Active Engine: <strong className="text-white">{sourceEngine}</strong></span>
+            </div>
+          )}
+        </div>
       </div>
 
+      {engineView === 'curriculum' ? (
+        <CurriculumJsonExporter />
+      ) : (
+        <>
       {/* Preset Prompts Row */}
       <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-2">
         <label className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
@@ -197,13 +263,20 @@ export const AIEngineModule: React.FC = () => {
               onChange={(e) => setSelectedModule(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-medium text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
             >
-              <option value="quiz_grammar">Schema 6: Grammar Fill-in Quiz (文法 [ ? ])</option>
-              <option value="quiz_vocab">Schema 7: Vocab Meaning Quiz (語彙問題)</option>
-              <option value="listening_chokai">Schema 5: Listening Chōkai (聴解)</option>
-              <option value="vocab_flashcard">Schema 2: Vocab Flashcard (語彙)</option>
-              <option value="reading_dokkai">Schema 4: Reading Dokkai (読解)</option>
-              <option value="kanji_flashcard">Schema 1: Kanji Flashcard (漢字)</option>
-              <option value="grammar_lesson">Schema 3: Grammar Lesson (文法)</option>
+              <option value="vocab_quiz">Schema 1: Practice Quiz (vocab_quiz) • Exit Guard</option>
+              <option value="kanji_quiz">Schema 1: Kanji Quiz (kanji_quiz) • Exit Guard</option>
+              <option value="grammar_quiz">Schema 1: Grammar Quiz (grammar_quiz) • Exit Guard</option>
+              <option value="reading_dokkai_quiz">Schema 2: Reading Dokkai Quiz • Exit Guard</option>
+              <option value="full_mock_exam">Schema 3: Full Mock Exam • Exit Guard</option>
+              <option value="reading_dokkai_drill">Reading Dokkai Drill (reading_dokkai_drill)</option>
+              <option value="router_navigation_intercepted">Session Guard Intercept (ROUTER_INTERCEPTED)</option>
+              <option value="quiz_grammar">Grammar Fill-in Quiz (文法 [ ? ])</option>
+              <option value="quiz_vocab">Vocab Meaning Quiz (語彙問題)</option>
+              <option value="listening_chokai">Listening Chōkai (聴解)</option>
+              <option value="vocab_flashcard">Vocab Flashcard (語彙)</option>
+              <option value="reading_dokkai">Reading Dokkai (読解)</option>
+              <option value="kanji_flashcard">Kanji Flashcard (漢字)</option>
+              <option value="grammar_lesson">Grammar Lesson (文法)</option>
             </select>
           </div>
 
@@ -352,6 +425,8 @@ export const AIEngineModule: React.FC = () => {
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };
@@ -609,6 +684,403 @@ const SingleItemRenderer: React.FC<{ item: any }> = ({ item }) => {
         {data.mnemonic && (
           <div className="bg-white p-2.5 rounded-xl border border-stone-200 text-xs italic text-stone-600">
             "{data.mnemonic}"
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Schema 1: Unified Practice Quiz / Drill Payload with embedded exit_guard
+  if (item?.exit_guard && Array.isArray(item?.content) && item?.module !== 'reading_dokkai_quiz') {
+    const exitGuard = item.exit_guard;
+    const sessionMeta = item.session_meta;
+    const items = item.content;
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200 uppercase font-mono">
+              {item.module || 'PRACTICE_QUIZ'} (Schema 1)
+            </span>
+            <span className="text-xs text-stone-500 font-mono">
+              Session: {sessionMeta?.session_id}
+            </span>
+          </div>
+          <span className="text-xs font-bold text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-lg border border-stone-200">
+            Total Items: {sessionMeta?.total_items || items.length}
+          </span>
+        </div>
+
+        {/* Embedded Exit Guard Spec Card */}
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-bold text-amber-900 flex items-center gap-1.5">
+              <ShieldAlert className="w-4 h-4 text-amber-700" />
+              Embedded Exit Guard Configuration:
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-amber-200 text-amber-900 font-mono font-bold text-[10px]">
+              {exitGuard.action_on_confirm}
+            </span>
+          </div>
+          <h4 className="font-extrabold text-stone-900 text-sm">{exitGuard.modal_title}</h4>
+          <p className="text-xs text-stone-700">{exitGuard.modal_body}</p>
+          <div className="flex items-center gap-2 pt-1 text-xs">
+            <span className="px-3 py-1 rounded-xl bg-rose-600 text-white font-bold">
+              {exitGuard.confirm_button_label}
+            </span>
+            <span className="px-3 py-1 rounded-xl bg-white border border-stone-300 text-stone-700 font-bold">
+              {exitGuard.cancel_button_label}
+            </span>
+          </div>
+        </div>
+
+        {/* Quiz Items */}
+        <div className="space-y-3">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            Quiz Items ({items.length}):
+          </h4>
+          {items.map((q: any, qIdx: number) => (
+            <div key={qIdx} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2.5">
+              <div className="font-bold text-stone-900 text-sm font-jp">
+                {qIdx + 1}. {q.prompt}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {q.options?.map((opt: string, optIdx: number) => (
+                  <div
+                    key={optIdx}
+                    className={`p-2 rounded-xl border flex items-center justify-between font-jp ${
+                      optIdx === q.correct_index
+                        ? 'bg-emerald-100 border-emerald-300 text-emerald-950 font-bold'
+                        : 'bg-white border-stone-200 text-stone-700'
+                    }`}
+                  >
+                    <span>{String.fromCharCode(65 + optIdx)}. {opt}</span>
+                    {optIdx === q.correct_index && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+                  </div>
+                ))}
+              </div>
+              {q.explanation && (
+                <div className="p-2.5 rounded-xl bg-white border border-stone-200 text-stone-600 text-[11px] leading-relaxed">
+                  <strong>Explanation:</strong> {q.explanation}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Schema 2: Reading Dokkai Quiz with Exit Guard
+  if (item?.module === 'reading_dokkai_quiz' || (item?.exit_guard && item?.content?.[0]?.passage_text)) {
+    const exitGuard = item.exit_guard;
+    const sessionMeta = item.session_meta;
+    const c = item.content?.[0] || {};
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200 uppercase font-mono">
+              READING_DOKKAI_QUIZ (Schema 2)
+            </span>
+            <span className="text-xs text-stone-500 font-mono">
+              Session: {sessionMeta?.session_id}
+            </span>
+          </div>
+          <button
+            onClick={() => speakJapanese(c.passage_text || '')}
+            className="flex items-center gap-1 text-xs text-emerald-700 font-bold hover:underline"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>Listen Passage</span>
+          </button>
+        </div>
+
+        {/* Embedded Exit Guard Spec Card */}
+        {exitGuard && (
+          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-amber-900 flex items-center gap-1.5">
+                <ShieldAlert className="w-4 h-4 text-amber-700" />
+                Embedded Exit Guard Configuration:
+              </span>
+              <span className="px-2 py-0.5 rounded-md bg-amber-200 text-amber-900 font-mono font-bold text-[10px]">
+                {exitGuard.action_on_confirm}
+              </span>
+            </div>
+            <h4 className="font-extrabold text-stone-900 text-sm">{exitGuard.modal_title}</h4>
+            <p className="text-xs text-stone-700">{exitGuard.modal_body}</p>
+            <div className="flex items-center gap-2 pt-1 text-xs">
+              <span className="px-3 py-1 rounded-xl bg-rose-600 text-white font-bold">
+                {exitGuard.confirm_button_label}
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-white border border-stone-300 text-stone-700 font-bold">
+                {exitGuard.cancel_button_label}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Reading Passage */}
+        <div className="space-y-2">
+          <h3 className="text-base font-bold text-stone-900 font-jp">{c.passage_title}</h3>
+          <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-jp text-sm leading-relaxed whitespace-pre-line">
+            <FuriganaText text={c.passage_furigana || c.passage_text} />
+          </div>
+        </div>
+
+        {/* Question */}
+        <div className="p-4 rounded-2xl bg-white border border-stone-200 text-xs space-y-3">
+          <div className="font-bold text-stone-900 font-jp text-sm">
+            {c.question}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {c.options?.map((opt: string, optIdx: number) => (
+              <div
+                key={optIdx}
+                className={`p-2.5 rounded-xl border flex items-center justify-between font-jp ${
+                  optIdx === c.correct_index
+                    ? 'bg-emerald-100 border-emerald-300 text-emerald-950 font-bold'
+                    : 'bg-stone-50 border-stone-200 text-stone-700'
+                }`}
+              >
+                <span>{String.fromCharCode(65 + optIdx)}. {opt}</span>
+                {optIdx === c.correct_index && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+              </div>
+            ))}
+          </div>
+          {c.explanation && (
+            <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-600 text-[11px] leading-relaxed">
+              <strong>Explanation:</strong> {c.explanation}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Schema 3: Official Full-Length JLPT N5 Mock Exam Payload
+  if (item?.module === 'full_mock_exam' || item?.exam_sections) {
+    const exitGuard = item.exit_guard;
+    const sessionMeta = item.session_meta;
+    const sections = item.exam_sections || [];
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-purple-800 bg-purple-100 px-2.5 py-0.5 rounded-full border border-purple-200 uppercase font-mono">
+              FULL_MOCK_EXAM (Schema 3)
+            </span>
+            <span className="text-xs text-stone-500 font-mono">
+              Exam ID: {sessionMeta?.exam_id}
+            </span>
+          </div>
+          <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-lg border border-purple-200">
+            Time Limit: {sessionMeta?.time_limit_minutes || 105} mins
+          </span>
+        </div>
+
+        {/* Embedded Exit Guard Spec Card (Mode B: 3 Actions) */}
+        {exitGuard && (
+          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-amber-900 flex items-center gap-1.5">
+                <ShieldAlert className="w-4 h-4 text-amber-700" />
+                Embedded Exit Guard Configuration (Mode B):
+              </span>
+              <span className="px-2 py-0.5 rounded-md bg-amber-200 text-amber-900 font-mono font-bold text-[10px]">
+                3-Action Guard
+              </span>
+            </div>
+            <h4 className="font-extrabold text-stone-900 text-sm">{exitGuard.modal_title}</h4>
+            <p className="text-xs text-stone-700">{exitGuard.modal_body}</p>
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              {exitGuard.options?.map((opt: any, optIdx: number) => (
+                <span
+                  key={optIdx}
+                  className={`px-3 py-1.5 rounded-xl font-bold border ${
+                    opt.action === 'PAUSE_AND_SAVE'
+                      ? 'bg-amber-600 text-white border-amber-700'
+                      : opt.action === 'SUBMIT_FINAL'
+                      ? 'bg-rose-100 text-rose-800 border-rose-200'
+                      : 'bg-white text-stone-700 border-stone-300'
+                  }`}
+                >
+                  {opt.label} <span className="font-mono text-[10px] opacity-75">({opt.action})</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Exam Sections */}
+        <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            Mandatory Official Exam Sections:
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {sections.map((sec: string, sIdx: number) => (
+              <span
+                key={sIdx}
+                className="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-800 font-mono capitalize"
+              >
+                {sIdx + 1}. {sec.replace('_', ' ')}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Schema 1: Router Navigation Intercepted Event
+  if (item?.event === 'ROUTER_NAVIGATION_INTERCEPTED' || data?.event === 'ROUTER_NAVIGATION_INTERCEPTED') {
+    const payload = item?.event ? item : data;
+    const session = payload.active_session;
+    const modalCfg = payload.modal_config;
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">
+              ROUTER_NAVIGATION_INTERCEPTED
+            </span>
+            <span className="text-xs text-stone-500 font-mono">
+              Session: {session?.session_id}
+            </span>
+          </div>
+          <span className="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+            State: {session?.state || 'paused'}
+          </span>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/80 space-y-2">
+          <h3 className="font-extrabold text-stone-900 text-base flex items-center gap-2">
+            <AlertCircle className="w-5 h-5 text-amber-600" />
+            <span>{modalCfg?.title}</span>
+          </h3>
+          <p className="text-xs text-stone-700 leading-relaxed font-medium">
+            {modalCfg?.message}
+          </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs">
+            <div className="p-2 rounded-xl bg-white border border-stone-200">
+              <span className="text-stone-400 block text-[10px]">Type</span>
+              <strong className="text-stone-900 capitalize">{session?.session_type}</strong>
+            </div>
+            <div className="p-2 rounded-xl bg-white border border-stone-200">
+              <span className="text-stone-400 block text-[10px]">Module</span>
+              <strong className="text-stone-900 capitalize">{session?.module}</strong>
+            </div>
+            <div className="p-2 rounded-xl bg-white border border-stone-200">
+              <span className="text-stone-400 block text-[10px]">Progress</span>
+              <strong className="text-stone-900">{session?.completed_questions} / {session?.total_questions} Qs</strong>
+            </div>
+            <div className="p-2 rounded-xl bg-white border border-stone-200">
+              <span className="text-stone-400 block text-[10px]">Elapsed</span>
+              <strong className="text-stone-900 font-mono">{session?.elapsed_seconds}s</strong>
+            </div>
+          </div>
+
+          <div className="pt-2 flex flex-wrap gap-2">
+            {modalCfg?.actions?.map((act: any, idx: number) => (
+              <span
+                key={idx}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                  act.type === 'destructive'
+                    ? 'bg-rose-50 border-rose-300 text-rose-800'
+                    : act.type === 'primary'
+                    ? 'bg-amber-50 border-amber-300 text-amber-800'
+                    : 'bg-stone-100 border-stone-300 text-stone-700'
+                }`}
+              >
+                {act.label} <span className="font-mono text-[10px] opacity-70">({act.action_code})</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Schema 2: Reading Dokkai Drill
+  if (moduleType === 'reading_dokkai_drill' || (data?.passage && data?.question)) {
+    const drill = data;
+    const passage = drill.passage;
+    const question = drill.question;
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+              Reading Drill: {drill.drill_type?.replace('_', ' ') || 'Speed Reading'}
+            </span>
+            <span className="text-xs text-stone-500 font-mono">
+              Limit: {drill.time_limit_seconds || 120}s
+            </span>
+          </div>
+          <button
+            onClick={() => speakJapanese(passage?.text || '')}
+            className="flex items-center gap-1 text-xs text-emerald-700 font-bold hover:underline"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>Listen</span>
+          </button>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-bold text-stone-900">{passage?.title}</h3>
+          <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-sm font-jp leading-relaxed whitespace-pre-line mt-2">
+            <FuriganaText text={passage?.furigana_text || passage?.text} />
+          </div>
+        </div>
+
+        {question && (
+          <div className="bg-white p-4 rounded-2xl border border-stone-200 text-xs space-y-3">
+            <div className="font-bold text-stone-900 font-jp text-sm">
+              {question.prompt_japanese}
+            </div>
+            <div className="text-stone-500 italic text-[11px]">
+              {question.prompt_english}
+            </div>
+
+            <div className="space-y-1.5">
+              {question.options?.map((opt: any, oIdx: number) => (
+                <div
+                  key={oIdx}
+                  className={`p-2.5 rounded-xl border text-xs font-jp flex items-center justify-between ${
+                    opt.is_correct
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
+                      : 'bg-stone-50 border-stone-200 text-stone-800'
+                  }`}
+                >
+                  <span>{opt.option_id || oIdx + 1}. {opt.text}</span>
+                  {opt.is_correct && <Check className="w-4 h-4 text-emerald-600" />}
+                </div>
+              ))}
+            </div>
+
+            {question.explanation && (
+              <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 space-y-2 mt-2">
+                <p className="text-stone-700 text-xs leading-relaxed">
+                  <strong>Summary:</strong> {question.explanation.summary}
+                </p>
+                {question.explanation.key_words?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {question.explanation.key_words.map((kw: any, i: number) => (
+                      <span key={i} className="px-2 py-0.5 rounded-md bg-white border border-stone-200 text-[11px]">
+                        <strong>{kw.word}</strong> ({kw.reading}): {kw.meaning}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -2,6 +2,10 @@ import React, { useState, useMemo } from 'react';
 import { N5_GRAMMAR_LIST } from '../data/grammarList';
 import { GrammarData, TestQuestion } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { useFurigana } from '../context/FuriganaContext';
+import { useSessionGuard } from '../context/SessionGuardContext';
+import { getLessonSlice } from '../data/curriculumIndex';
+import { LessonSelectorBar } from './LessonSelectorBar';
 import { speakJapanese } from '../utils/audio';
 import { FuriganaText } from '../utils/furigana';
 import { generateGrammarQuestions } from '../utils/testGenerator';
@@ -19,15 +23,18 @@ import {
   Award,
   RotateCcw,
   CheckCircle2,
-  HelpCircle
+  HelpCircle,
+  LogOut
 } from 'lucide-react';
 
 export const GrammarModule: React.FC = () => {
   const { user, toggleGrammarCompleted } = useAuth();
+  const { furiganaMode, setFuriganaMode } = useFurigana();
+  const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
+  const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
   const [selectedGrammarId, setSelectedGrammarId] = useState<string>(N5_GRAMMAR_LIST[0].grammar_id);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [furiganaMode, setFuriganaMode] = useState<'visible' | 'hover' | 'hidden'>('visible');
   const [viewMode, setViewMode] = useState<'study' | 'drill'>('study');
 
   // Drill state
@@ -47,6 +54,29 @@ export const GrammarModule: React.FC = () => {
     setSelectedOption(null);
     setDrillFinished(false);
     setViewMode('drill');
+
+    registerSession({
+      session_id: `session_grammar_${Date.now()}`,
+      session_type: 'drill',
+      module: 'grammar',
+      total_questions: q.length,
+      completed_questions: 0,
+      elapsed_seconds: 0,
+      state: 'active',
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Quit Active Practice Session?",
+        modal_body: "You are currently in an active grammar drill. Leaving now will discard your current progress. Are you sure you want to quit?",
+        confirm_button_label: "Quit Drill",
+        cancel_button_label: "Continue Practice",
+        action_on_confirm: "DISCARD_AND_REDIRECT",
+      },
+      onDiscardAndExit: () => {
+        setViewMode('study');
+        setDrillFinished(false);
+      },
+    });
   };
 
   const handleDrillAnswer = (optionIdx: number) => {
@@ -57,6 +87,7 @@ export const GrammarModule: React.FC = () => {
       ...prev,
       [drillIndex]: optionIdx,
     }));
+    updateSessionProgress(drillIndex + 1, 0);
   };
 
   const nextDrillQuestion = () => {
@@ -66,6 +97,25 @@ export const GrammarModule: React.FC = () => {
       setSelectedOption(null);
     } else {
       setDrillFinished(true);
+      clearSession();
+    }
+  };
+
+  const handleSwitchView = (target: 'study' | 'drill') => {
+    if (viewMode === target) return;
+    if (viewMode === 'drill' && !drillFinished) {
+      requestExit(() => {
+        clearSession();
+        setViewMode(target);
+        setDrillFinished(false);
+      });
+    } else {
+      if (target === 'drill') {
+        startDrill();
+      } else {
+        setViewMode(target);
+        setDrillFinished(false);
+      }
     }
   };
 
@@ -83,7 +133,14 @@ export const GrammarModule: React.FC = () => {
   }, []);
 
   const filteredGrammar = useMemo(() => {
-    return N5_GRAMMAR_LIST.filter((g) => {
+    const baseList = selectedLesson
+      ? (() => {
+          const s = getLessonSlice('grammar', selectedLesson);
+          return N5_GRAMMAR_LIST.slice(s.start, s.end);
+        })()
+      : N5_GRAMMAR_LIST;
+
+    return baseList.filter((g) => {
       const matchesCat = selectedCategory === 'All' || g.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -95,10 +152,10 @@ export const GrammarModule: React.FC = () => {
 
       return matchesCat && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedLesson, selectedCategory, searchQuery]);
 
   const activeLesson: GrammarData | undefined =
-    N5_GRAMMAR_LIST.find((g) => g.grammar_id === selectedGrammarId) || filteredGrammar[0] || N5_GRAMMAR_LIST[0];
+    filteredGrammar.find((g) => g.grammar_id === selectedGrammarId) || filteredGrammar[0] || N5_GRAMMAR_LIST[0];
 
   return (
     <div className="space-y-6">
@@ -124,7 +181,7 @@ export const GrammarModule: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
           <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs">
             <button
-              onClick={() => setViewMode('study')}
+              onClick={() => handleSwitchView('study')}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'study'
                   ? 'bg-white text-blue-800 shadow-2xs'
@@ -135,13 +192,7 @@ export const GrammarModule: React.FC = () => {
               <span>Study (85)</span>
             </button>
             <button
-              onClick={() => {
-                if (viewMode !== 'drill' || drillQuestions.length === 0) {
-                  startDrill();
-                } else {
-                  setViewMode('drill');
-                }
-              }}
+              onClick={() => handleSwitchView('drill')}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'drill'
                   ? 'bg-blue-600 text-white shadow-2xs'
@@ -162,6 +213,23 @@ export const GrammarModule: React.FC = () => {
       {/* Mode A: Study Syllabus */}
       {viewMode === 'study' && (
         <>
+          {/* Lesson-wise Curriculum Navigation (15 Lessons × 5–6 Points) */}
+          <LessonSelectorBar
+            moduleKey="grammar"
+            selectedLesson={selectedLesson}
+            onSelectLesson={(lesson) => {
+              setSelectedLesson(lesson);
+              setSelectedCategory('All');
+              if (lesson) {
+                const s = getLessonSlice('grammar', lesson);
+                if (N5_GRAMMAR_LIST[s.start]) {
+                  setSelectedGrammarId(N5_GRAMMAR_LIST[s.start].grammar_id);
+                }
+              }
+            }}
+            accentColor="indigo"
+          />
+
           {/* Filter & Controls */}
           <div className="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
@@ -176,15 +244,15 @@ export const GrammarModule: React.FC = () => {
             />
           </div>
 
-          {/* Furigana Mode Toggle */}
+          {/* Furigana Mode Toggle (Synced Globally) */}
           <div className="flex items-center gap-1.5 self-end sm:self-center text-xs bg-stone-100 p-1 rounded-xl border border-stone-200">
             <span className="text-[11px] font-semibold text-stone-500 px-2 flex items-center gap-1">
               <Eye className="w-3 h-3" /> Furigana:
             </span>
             <button
-              onClick={() => setFuriganaMode('visible')}
+              onClick={() => setFuriganaMode('always')}
               className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
-                furiganaMode === 'visible' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
+                furiganaMode === 'always' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
               }`}
             >
               Always
@@ -198,9 +266,9 @@ export const GrammarModule: React.FC = () => {
               Hover
             </button>
             <button
-              onClick={() => setFuriganaMode('hidden')}
+              onClick={() => setFuriganaMode('hide')}
               className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
-                furiganaMode === 'hidden' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
+                furiganaMode === 'hide' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
               }`}
             >
               Hide
@@ -353,7 +421,7 @@ export const GrammarModule: React.FC = () => {
                         <div className="text-base sm:text-lg text-stone-900 font-medium">
                           <FuriganaText
                             text={sentence.furigana}
-                            furiganaMode={furiganaMode}
+                            japanese={sentence.japanese}
                           />
                         </div>
                         <button
@@ -392,9 +460,20 @@ export const GrammarModule: React.FC = () => {
                 <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold">
                   Question {drillIndex + 1} of {drillQuestions.length}
                 </span>
-                <span className="text-blue-600 font-bold">
-                  Current Score: {drillScore}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-blue-600 font-bold">
+                    Current Score: {drillScore}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => requestExit(() => { clearSession(); setViewMode('study'); setDrillFinished(false); })}
+                    className="flex items-center gap-1 text-xs text-stone-400 hover:text-rose-600 transition-colors px-2 py-1 rounded-lg hover:bg-stone-100"
+                    title="Quit grammar drill"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Quit Drill</span>
+                  </button>
+                </div>
               </div>
 
               {/* Question Content */}
@@ -417,7 +496,10 @@ export const GrammarModule: React.FC = () => {
 
                 {drillQuestions[drillIndex].subPrompt && (
                   <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 font-jp text-base text-stone-800 font-medium">
-                    {drillQuestions[drillIndex].subPrompt}
+                    <FuriganaText
+                      text={drillQuestions[drillIndex].subPromptFurigana || drillQuestions[drillIndex].subPrompt || ''}
+                      japanese={drillQuestions[drillIndex].subPrompt}
+                    />
                   </div>
                 )}
               </div>
@@ -448,7 +530,12 @@ export const GrammarModule: React.FC = () => {
                         <span className="font-mono text-xs opacity-60">
                           {String.fromCharCode(65 + optIdx)}.
                         </span>
-                        <span>{opt}</span>
+                        <span>
+                          <FuriganaText
+                            text={drillQuestions[drillIndex].optionsFurigana?.[optIdx] || opt}
+                            japanese={opt}
+                          />
+                        </span>
                       </div>
                       {drillAnswered && isCorrect && (
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />

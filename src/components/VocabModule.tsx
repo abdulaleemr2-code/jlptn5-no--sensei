@@ -1,7 +1,11 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { N5_VOCAB_LIST } from '../data/vocabList';
 import { VocabData } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { useFurigana } from '../context/FuriganaContext';
+import { useSessionGuard } from '../context/SessionGuardContext';
+import { getLessonSlice } from '../data/curriculumIndex';
+import { LessonSelectorBar } from './LessonSelectorBar';
 import { speakJapanese, getPitchPatternInfo } from '../utils/audio';
 import { FuriganaText } from '../utils/furigana';
 import { 
@@ -15,17 +19,20 @@ import {
   BookOpen,
   Eye,
   Check,
-  Award
+  Award,
+  LogOut
 } from 'lucide-react';
 
 export const VocabModule: React.FC = () => {
   const { user, toggleVocabMastered } = useAuth();
+  const { furiganaMode, setFuriganaMode } = useFurigana();
+  const { registerSession, updateSessionProgress, clearSession, requestExit, activeSession } = useSessionGuard();
+  const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
   const [selectedPos, setSelectedPos] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [viewMode, setViewMode] = useState<'study' | 'list' | 'quiz'>('study');
   const [currentCardIndex, setCurrentCardIndex] = useState<number>(0);
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
-  const [furiganaMode, setFuriganaMode] = useState<'visible' | 'hover' | 'hidden'>('visible');
   const [visibleCount, setVisibleCount] = useState<number>(60);
 
   // Quiz state
@@ -47,7 +54,14 @@ export const VocabModule: React.FC = () => {
   ];
 
   const filteredVocab = useMemo(() => {
-    return N5_VOCAB_LIST.filter((v) => {
+    const baseList = selectedLesson
+      ? N5_VOCAB_LIST.slice(...(() => {
+          const s = getLessonSlice('vocabulary', selectedLesson);
+          return [s.start, s.end] as const;
+        })())
+      : N5_VOCAB_LIST;
+
+    return baseList.filter((v) => {
       const matchesPos = selectedPos === 'All' || v.part_of_speech.includes(selectedPos) || v.part_of_speech === selectedPos;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -59,7 +73,7 @@ export const VocabModule: React.FC = () => {
 
       return matchesPos && matchesSearch;
     });
-  }, [selectedPos, searchQuery]);
+  }, [selectedLesson, selectedPos, searchQuery]);
 
   const currentVocab: VocabData | undefined = filteredVocab[currentCardIndex] || filteredVocab[0];
 
@@ -99,12 +113,18 @@ export const VocabModule: React.FC = () => {
     if (idx === quizQuestions[quizQuestionIndex].correctIndex) {
       setQuizScore((prev) => prev + 1);
     }
+    updateSessionProgress(quizQuestionIndex + 1, 0);
   };
 
   const nextQuizQuestion = () => {
     setQuizAnswered(false);
     setSelectedOption(null);
-    setQuizQuestionIndex((prev) => prev + 1);
+    if (quizQuestionIndex < quizQuestions.length - 1) {
+      setQuizQuestionIndex((prev) => prev + 1);
+    } else {
+      setQuizQuestionIndex((prev) => prev + 1);
+      clearSession();
+    }
   };
 
   const resetQuiz = () => {
@@ -112,6 +132,51 @@ export const VocabModule: React.FC = () => {
     setQuizQuestionIndex(0);
     setQuizAnswered(false);
     setSelectedOption(null);
+  };
+
+  const handleStartQuiz = () => {
+    setViewMode('quiz');
+    resetQuiz();
+    registerSession({
+      session_id: `session_vocab_${Date.now()}`,
+      session_type: 'quiz',
+      module: 'vocab',
+      total_questions: 5,
+      completed_questions: 0,
+      elapsed_seconds: 0,
+      state: 'active',
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Quit Active Practice Session?",
+        modal_body: "You are currently in an active quiz. Leaving now will discard your current progress. Are you sure you want to quit?",
+        confirm_button_label: "Quit Quiz",
+        cancel_button_label: "Continue Practice",
+        action_on_confirm: "DISCARD_AND_REDIRECT",
+      },
+      onDiscardAndExit: () => {
+        setViewMode('study');
+        resetQuiz();
+      },
+    });
+  };
+
+  const handleSwitchView = (targetMode: 'study' | 'list' | 'quiz') => {
+    if (viewMode === targetMode) return;
+    if (viewMode === 'quiz' && quizQuestionIndex < 5) {
+      requestExit(() => {
+        clearSession();
+        resetQuiz();
+        setViewMode(targetMode);
+      });
+    } else {
+      if (targetMode === 'quiz') {
+        handleStartQuiz();
+      } else {
+        setViewMode(targetMode);
+        if (targetMode === 'study') setIsFlipped(false);
+      }
+    }
   };
 
   return (
@@ -139,7 +204,7 @@ export const VocabModule: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
           <div className="bg-stone-100 p-1 rounded-xl flex items-center gap-1 border border-stone-200 text-xs font-semibold">
             <button
-              onClick={() => { setViewMode('study'); setIsFlipped(false); }}
+              onClick={() => handleSwitchView('study')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'study' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -147,7 +212,7 @@ export const VocabModule: React.FC = () => {
               Study Cards
             </button>
             <button
-              onClick={() => setViewMode('list')}
+              onClick={() => handleSwitchView('list')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'list' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -155,7 +220,7 @@ export const VocabModule: React.FC = () => {
               List View ({N5_VOCAB_LIST.length})
             </button>
             <button
-              onClick={() => { setViewMode('quiz'); resetQuiz(); }}
+              onClick={() => handleSwitchView('quiz')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'quiz' ? 'bg-white text-amber-800 shadow-xs' : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -169,6 +234,18 @@ export const VocabModule: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Lesson-wise Curriculum Navigation (40 Lessons × 20 Words) */}
+      <LessonSelectorBar
+        moduleKey="vocabulary"
+        selectedLesson={selectedLesson}
+        onSelectLesson={(lesson) => {
+          setSelectedLesson(lesson);
+          setCurrentCardIndex(0);
+          setIsFlipped(false);
+        }}
+        accentColor="amber"
+      />
 
       {/* Filter, Search & Furigana Toggle Bar */}
       <div className="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
@@ -187,15 +264,15 @@ export const VocabModule: React.FC = () => {
             />
           </div>
 
-          {/* Furigana Mode Toggle */}
+          {/* Furigana Mode Toggle (Synced Globally) */}
           <div className="flex items-center gap-1.5 self-end sm:self-center text-xs bg-stone-100 p-1 rounded-xl border border-stone-200">
             <span className="text-[11px] font-semibold text-stone-500 px-2 flex items-center gap-1">
               <Eye className="w-3 h-3" /> Furigana:
             </span>
             <button
-              onClick={() => setFuriganaMode('visible')}
+              onClick={() => setFuriganaMode('always')}
               className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
-                furiganaMode === 'visible' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
+                furiganaMode === 'always' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
               }`}
             >
               Always
@@ -209,9 +286,9 @@ export const VocabModule: React.FC = () => {
               Hover
             </button>
             <button
-              onClick={() => setFuriganaMode('hidden')}
+              onClick={() => setFuriganaMode('hide')}
               className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
-                furiganaMode === 'hidden' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
+                furiganaMode === 'hide' ? 'bg-white text-stone-900 shadow-2xs font-bold' : 'text-stone-600'
               }`}
             >
               Hide
@@ -421,7 +498,7 @@ export const VocabModule: React.FC = () => {
                         <div className="text-base text-stone-900 font-medium py-1">
                           <FuriganaText
                             text={currentVocab.example_sentence.furigana}
-                            furiganaMode={furiganaMode}
+                            japanese={currentVocab.example_sentence.japanese}
                             className="text-stone-900"
                           />
                         </div>
@@ -517,7 +594,10 @@ export const VocabModule: React.FC = () => {
                         {vocab.english_definition}
                       </div>
                       <div className="text-xs text-stone-500 mt-1 font-jp">
-                        <FuriganaText text={vocab.example_sentence.furigana} furiganaMode={furiganaMode} />
+                        <FuriganaText
+                          text={vocab.example_sentence.furigana}
+                          japanese={vocab.example_sentence.japanese}
+                        />
                       </div>
                     </div>
                   </div>
@@ -555,9 +635,26 @@ export const VocabModule: React.FC = () => {
         <div className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-md">
           {quizQuestionIndex < quizQuestions.length ? (
             <div className="space-y-6">
-              <div className="flex items-center justify-between text-xs font-semibold text-stone-500">
-                <span>Vocab Question {quizQuestionIndex + 1} of {quizQuestions.length}</span>
-                <span className="text-amber-700 font-bold">Score: {quizScore}</span>
+              <div className="flex items-center justify-between text-xs font-semibold text-stone-500 pb-2 border-b border-stone-100">
+                <div className="flex items-center gap-2">
+                  <span>Vocab Question {quizQuestionIndex + 1} of {quizQuestions.length}</span>
+                  <span className="text-stone-300">•</span>
+                  <span className="text-amber-700 font-bold">Score: {quizScore}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    requestExit(() => {
+                      clearSession();
+                      resetQuiz();
+                      setViewMode('study');
+                    });
+                  }}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-stone-500 font-bold text-xs transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Exit Quiz</span>
+                </button>
               </div>
 
               {/* Word Prompt */}

@@ -4,6 +4,7 @@ import { N5_GRAMMAR_LIST } from '../data/grammarList';
 import { N5_DOKKAI_LIST } from '../data/dokkaiList';
 import { N5_LISTENING_LIST } from '../data/listeningList';
 import { TestQuestion, TestCategory, JLPTQuizPayload } from '../types';
+import { buildInlineFurigana } from './curriculumBuilder';
 
 // Helper: Shuffle an array in-place
 function shuffleArray<T>(array: T[]): T[] {
@@ -183,9 +184,17 @@ export function generateVocabQuestions(count: number = 7): TestQuestion[] {
         category: 'vocab',
         categoryLabel: '語彙 Contextual Usage',
         questionText: `文の 【　？　】 に 入る 最も 適切な 言葉は どれですか？`,
+        questionFurigana: `文(ぶん)の 【　？　】 に 入(はい)る 最(もっと)も 適(てき)切(せつ)な 言(こと)葉(ば)は どれですか？`,
         subPrompt: promptSentence,
+        subPromptFurigana: vocab.example_sentence.furigana.includes(vocab.word)
+          ? vocab.example_sentence.furigana.replace(vocab.word, '【　？　】')
+          : promptSentence,
         audioText: vocab.example_sentence.japanese,
         options,
+        optionsFurigana: options.map((w) => {
+          const found = N5_VOCAB_LIST.find((v) => v.word === w);
+          return found ? buildInlineFurigana(found.word, found.reading) : w;
+        }),
         correctOptionIndex: correctIndex,
         explanation: `Correct: 「${vocab.word}」 fits the context: "${vocab.example_sentence.japanese}" (${vocab.example_sentence.english}). Reading: 【${vocab.reading}】.`,
         relatedItemId: vocab.vocab_id,
@@ -249,9 +258,14 @@ export function generateGrammarQuestions(count: number = 8): TestQuestion[] {
         category: 'grammar',
         categoryLabel: '文法 Sentence Structure',
         questionText: `文の [ ? ] に 入る 最も 適切な 文法は どれですか？`,
+        questionFurigana: `文(ぶん)の [ ? ] に 入(はい)る 最(もっと)も 適(てき)切(せつ)な 文(ぶん)法(ぽう)は どれですか？`,
         subPrompt: blankSentence,
+        subPromptFurigana: ex.furigana && targetInSentence
+          ? ex.furigana.replace(targetInSentence, '[ ? ]')
+          : ex.furigana || blankSentence,
         audioText: ex.japanese,
         options,
+        optionsFurigana: options.map((o) => o),
         correctOptionIndex: correctIndex,
         explanation: `Correct: The full sentence is "${ex.japanese}" (${ex.english}). Pattern: ${grammar.pattern} ("${grammar.meaning}"). Formation: ${grammar.formation_rule}. Pitfall warning: ${grammar.common_pitfalls}`,
         relatedItemId: grammar.grammar_id,
@@ -295,13 +309,16 @@ export function generateDokkaiQuestions(count: number = 5): TestQuestion[] {
         id: `q_d_${passage.exercise_id}_${q.question_id}`,
         category: 'dokkai',
         categoryLabel: `読解 Reading (${passage.title})`,
-        passageTitle: passage.title,
+        passageTitle: passage.title_japanese || passage.title,
+        passageTitleFurigana: passage.title_furigana || passage.title_japanese || passage.title,
         passageText: passage.passage_text,
         furiganaPassage: passage.furigana_text,
         questionText: q.question_text,
+        questionFurigana: q.question_furigana || q.question_text,
         subPrompt: 'Read the passage carefully and choose the best answer:',
         audioText: passage.passage_text,
         options: [...q.options],
+        optionsFurigana: q.options_furigana ? [...q.options_furigana] : [...q.options],
         correctOptionIndex: q.correct_option_index,
         explanation: q.explanation,
         relatedItemId: passage.exercise_id,
@@ -326,13 +343,16 @@ export function generateListeningQuestions(count: number = 5): TestQuestion[] {
       category: 'listening',
       categoryLabel: `聴解 Listening (${ex.category.replace('_', ' ')})`,
       questionText: ex.question_prompt.japanese,
+      questionFurigana: ex.question_prompt.furigana || ex.question_prompt.japanese,
       subPrompt: `Situation: ${ex.context_setup.japanese} (${ex.context_setup.english})`,
+      subPromptFurigana: ex.context_setup.furigana || ex.context_setup.japanese,
       passageTitle: `Listening Prompt (${ex.category})`,
       passageText: ex.dialogue_transcript.map((t) => `${t.speaker}: ${t.japanese}`).join('\n'),
       furiganaPassage: ex.dialogue_transcript.map((t) => `${t.furigana}`).join('\n'),
       audioText: ex.dialogue_transcript.map((t) => t.japanese).join(' '),
       listeningData: ex,
-      options: ex.options.map((o) => o.text),
+      options: ex.options.map((o) => o.japanese || o.text),
+      optionsFurigana: ex.options.map((o) => o.furigana || o.japanese || o.text),
       correctOptionIndex: correctIdx,
       explanation: `${ex.explanation.summary_english} Dialogue context: ${ex.context_setup.english}. Question: ${ex.question_prompt.english}`,
       relatedItemId: ex.exercise_id,

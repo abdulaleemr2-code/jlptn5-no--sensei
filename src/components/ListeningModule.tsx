@@ -3,6 +3,9 @@ import { N5_LISTENING_LIST } from '../data/listeningList';
 import { ListeningExerciseData, ListeningCategory } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useFurigana } from '../context/FuriganaContext';
+import { useSessionGuard } from '../context/SessionGuardContext';
+import { LessonSelectorBar } from './LessonSelectorBar';
 import { FuriganaText } from '../utils/furigana';
 import { globalChokaiPlayer, speakJapanese, ChokaiPlaybackItem } from '../utils/audio';
 import {
@@ -28,17 +31,21 @@ import {
   Search,
   Sliders,
   User,
-  Clock
+  Clock,
+  LogOut
 } from 'lucide-react';
 
 export const ListeningModule: React.FC = () => {
   const { user, recordDokkaiScore } = useAuth();
   const { theme } = useTheme();
+  const { furiganaMode, setFuriganaMode } = useFurigana();
+  const { registerSession, updateSessionProgress, clearSession, requestExit } = useSessionGuard();
 
   // Mode: 'browse' (interactive study) | 'drill' (speed test mode)
   const [viewMode, setViewMode] = useState<'browse' | 'drill'>('browse');
 
   // Filter & Search
+  const [selectedLesson, setSelectedLesson] = useState<number | null>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -48,7 +55,6 @@ export const ListeningModule: React.FC = () => {
   const [isAnswerSubmitted, setIsAnswerSubmitted] = useState<boolean>(false);
   const [showTranscript, setShowTranscript] = useState<boolean>(false);
   const [showSsmlCode, setShowSsmlCode] = useState<boolean>(false);
-  const [furiganaMode, setFuriganaMode] = useState<'visible' | 'hover' | 'hidden'>('visible');
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(0.85);
 
   // Audio Playback State
@@ -72,6 +78,7 @@ export const ListeningModule: React.FC = () => {
   // Filtered exercises
   const filteredExercises = useMemo(() => {
     return N5_LISTENING_LIST.filter((ex) => {
+      const matchesLesson = !selectedLesson || ex.lesson_number === selectedLesson;
       const matchesCat = selectedCategory === 'all' || ex.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -82,9 +89,9 @@ export const ListeningModule: React.FC = () => {
         ex.question_prompt.english.toLowerCase().includes(q) ||
         ex.dialogue_transcript.some((t) => t.japanese.toLowerCase().includes(q) || t.english.toLowerCase().includes(q));
 
-      return matchesCat && matchesSearch;
+      return matchesLesson && matchesCat && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedLesson, selectedCategory, searchQuery]);
 
   const activeExercise: ListeningExerciseData = useMemo(() => {
     return filteredExercises.find((e) => e.exercise_id === activeExerciseId) || filteredExercises[0] || N5_LISTENING_LIST[0];
@@ -189,6 +196,50 @@ export const ListeningModule: React.FC = () => {
     setDrillAnswered(false);
     setDrillFinished(false);
     setViewMode('drill');
+
+    registerSession({
+      session_id: `drill_listening_${Date.now()}`,
+      session_type: 'drill',
+      module: 'listening',
+      total_questions: 5,
+      completed_questions: 0,
+      elapsed_seconds: 0,
+      state: 'active',
+      exit_guard: {
+        enabled: true,
+        trigger_on_section_switch: true,
+        modal_title: "Quit Active Practice Session?",
+        modal_body: "You are currently in an active listening drill. Leaving now will discard your current progress. Are you sure you want to quit?",
+        confirm_button_label: "Quit Drill",
+        cancel_button_label: "Continue Practice",
+        action_on_confirm: "DISCARD_AND_REDIRECT",
+      },
+      onDiscardAndExit: () => {
+        globalChokaiPlayer.stop();
+        setIsPlayingAudio(false);
+        setViewMode('browse');
+        setDrillFinished(false);
+      },
+    });
+  };
+
+  const handleSwitchView = (target: 'browse' | 'drill') => {
+    if (viewMode === target) return;
+    if (viewMode === 'drill' && !drillFinished) {
+      requestExit(() => {
+        globalChokaiPlayer.stop();
+        setIsPlayingAudio(false);
+        clearSession();
+        setViewMode('browse');
+        setDrillFinished(false);
+      });
+    } else {
+      if (target === 'drill') {
+        startDrill();
+      } else {
+        setViewMode('browse');
+      }
+    }
   };
 
   const handleDrillOption = (optId: number) => {
@@ -198,6 +249,7 @@ export const ListeningModule: React.FC = () => {
       [drillIndex]: optId,
     }));
     setDrillAnswered(true);
+    updateSessionProgress(drillIndex + 1, 0);
   };
 
   const nextDrillQuestion = () => {
@@ -208,6 +260,7 @@ export const ListeningModule: React.FC = () => {
       setDrillAnswered(false);
     } else {
       setDrillFinished(true);
+      clearSession();
     }
   };
 
@@ -277,11 +330,11 @@ export const ListeningModule: React.FC = () => {
               </div>
             </div>
 
-            {/* Furigana Mode Toggle */}
+            {/* Furigana Mode Toggle (Synced Globally) */}
             <div className="flex items-center justify-between gap-3 pt-1 border-t border-stone-200 dark:border-stone-700">
               <span className="font-semibold text-stone-700 dark:text-stone-300">Furigana:</span>
               <div className="flex items-center gap-1 bg-stone-200 dark:bg-stone-700 p-0.5 rounded-lg text-[10px]">
-                {(['visible', 'hover', 'hidden'] as const).map((mode) => (
+                {(['always', 'hover', 'hide'] as const).map((mode) => (
                   <button
                     key={mode}
                     onClick={() => setFuriganaMode(mode)}
@@ -300,7 +353,7 @@ export const ListeningModule: React.FC = () => {
             {/* Mode Switcher */}
             <div className="flex items-center gap-1.5 pt-1 border-t border-stone-200 dark:border-stone-700">
               <button
-                onClick={() => setViewMode('browse')}
+                onClick={() => handleSwitchView('browse')}
                 className={`flex-1 py-1.5 px-2.5 rounded-xl font-bold transition-all flex items-center justify-center gap-1 ${
                   viewMode === 'browse'
                     ? 'bg-indigo-600 text-white shadow-2xs'
@@ -311,7 +364,7 @@ export const ListeningModule: React.FC = () => {
                 <span>Exercises</span>
               </button>
               <button
-                onClick={startDrill}
+                onClick={() => handleSwitchView('drill')}
                 className={`flex-1 py-1.5 px-2.5 rounded-xl font-bold transition-all flex items-center justify-center gap-1 ${
                   viewMode === 'drill'
                     ? 'bg-indigo-600 text-white shadow-2xs'
@@ -329,6 +382,21 @@ export const ListeningModule: React.FC = () => {
       {/* 2. MODE A: BROWSE & STUDY EXERCISES */}
       {viewMode === 'browse' && (
         <div className="space-y-6">
+          {/* Lesson-wise Curriculum Navigation (10 Lessons × 3 Items) */}
+          <LessonSelectorBar
+            moduleKey="listening"
+            selectedLesson={selectedLesson}
+            onSelectLesson={(lesson) => {
+              setSelectedLesson(lesson);
+              setSelectedCategory('all');
+              if (lesson) {
+                const match = N5_LISTENING_LIST.find((e) => e.lesson_number === lesson);
+                if (match) handleSelectExercise(match.exercise_id);
+              }
+            }}
+            accentColor="indigo"
+          />
+
           {/* Categories & Search */}
           <div className={`p-4 rounded-2xl border shadow-xs space-y-3 ${theme.cardClass} ${theme.borderClass}`}>
             <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
@@ -577,7 +645,10 @@ export const ListeningModule: React.FC = () => {
                     </button>
                   </div>
                   <div className="text-base sm:text-lg font-jp font-semibold text-stone-900 dark:text-stone-100">
-                    <FuriganaText text={activeExercise.context_setup.furigana} furiganaMode={furiganaMode} />
+                    <FuriganaText
+                      text={activeExercise.context_setup.furigana}
+                      japanese={activeExercise.context_setup.japanese}
+                    />
                   </div>
                   <p className="text-xs text-stone-600 dark:text-stone-400 italic">
                     "{activeExercise.context_setup.english}"
@@ -598,7 +669,10 @@ export const ListeningModule: React.FC = () => {
                     </button>
                   </div>
                   <div className="text-base sm:text-lg font-jp font-bold text-stone-900 dark:text-stone-100">
-                    <FuriganaText text={activeExercise.question_prompt.furigana} furiganaMode={furiganaMode} />
+                    <FuriganaText
+                      text={activeExercise.question_prompt.furigana}
+                      japanese={activeExercise.question_prompt.japanese}
+                    />
                   </div>
                   <p className="text-xs text-stone-600 dark:text-stone-400 italic">
                     "{activeExercise.question_prompt.english}"
@@ -636,7 +710,12 @@ export const ListeningModule: React.FC = () => {
                             <span className="w-6 h-6 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs font-mono font-bold flex items-center justify-center shrink-0">
                               {opt.option_id}
                             </span>
-                            <span>{opt.text}</span>
+                            <span>
+                              <FuriganaText
+                                text={opt.furigana || opt.japanese || opt.text}
+                                japanese={opt.japanese || opt.text}
+                              />
+                            </span>
                           </div>
 
                           {isAnswerSubmitted && opt.is_correct && (
@@ -702,7 +781,7 @@ export const ListeningModule: React.FC = () => {
                               </div>
 
                               <div className="text-sm font-jp font-semibold text-stone-900 dark:text-stone-100">
-                                <FuriganaText text={turn.furigana} furiganaMode={furiganaMode} />
+                                <FuriganaText text={turn.furigana} japanese={turn.japanese} />
                               </div>
 
                               <p className="text-xs text-stone-500 dark:text-stone-400 italic">
@@ -774,12 +853,30 @@ export const ListeningModule: React.FC = () => {
             <div className="space-y-6">
               {/* Drill Progress Bar */}
               <div className="flex items-center justify-between text-xs font-semibold text-stone-500 border-b pb-3 border-stone-200 dark:border-stone-700">
-                <span className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">
-                  Listening Question {drillIndex + 1} of {drillQuestions.length}
-                </span>
-                <span className="text-indigo-600 dark:text-indigo-400 font-bold">
-                  Score: {drillScore} / {drillQuestions.length}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">
+                    Listening Question {drillIndex + 1} of {drillQuestions.length}
+                  </span>
+                  <span className="text-indigo-600 dark:text-indigo-400 font-bold">
+                    Score: {drillScore} / {drillQuestions.length}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    requestExit(() => {
+                      globalChokaiPlayer.stop();
+                      setIsPlayingAudio(false);
+                      setViewMode('browse');
+                      setDrillFinished(false);
+                    });
+                  }}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-rose-950/40 text-stone-500 text-xs font-bold transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Exit Drill</span>
+                </button>
               </div>
 
               {/* Drill Question Deck */}
@@ -808,7 +905,10 @@ export const ListeningModule: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 space-y-1">
                   <div className="text-xs font-bold text-stone-500">Question Prompt (質問):</div>
                   <div className="text-base font-bold font-jp text-stone-900 dark:text-stone-100">
-                    <FuriganaText text={drillQuestions[drillIndex].question_prompt.furigana} furiganaMode={furiganaMode} />
+                    <FuriganaText
+                      text={drillQuestions[drillIndex].question_prompt.furigana}
+                      japanese={drillQuestions[drillIndex].question_prompt.japanese}
+                    />
                   </div>
                 </div>
 
@@ -839,7 +939,12 @@ export const ListeningModule: React.FC = () => {
                           <span className="w-6 h-6 rounded-full bg-stone-200 dark:bg-stone-700 text-xs font-mono font-bold flex items-center justify-center shrink-0">
                             {opt.option_id}
                           </span>
-                          <span>{opt.text}</span>
+                          <span>
+                            <FuriganaText
+                              text={opt.furigana || opt.japanese || opt.text}
+                              japanese={opt.japanese || opt.text}
+                            />
+                          </span>
                         </div>
                         {drillAnswered && opt.is_correct && (
                           <CheckCircle2 className="w-5 h-5 text-emerald-600" />
